@@ -1,0 +1,41 @@
+/* [LAB5][Ex 1.1] 100dvh scroll-snap feed, object-fit: cover (CLS 0), GPU marquee, reduced motion */
+.reel-feed {
+  height: calc(100dvh - var(--header-h) - var(--tabs-h));
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  background: #000;
+}
+.reel {
+  position: relative;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  color: #fff;
+}
+.reel__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel__overlay {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 1rem 5.5rem 1.25rem 1rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+}
+.reel__overlay h3 { font-size: 1.05rem; }
+.reel__controls {
+  position: absolute; right: 1rem; bottom: 1.25rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+}
+.reel__ticker {
+  position: absolute; top: 0; left: 0; right: 0;
+  overflow: hidden; white-space: nowrap;
+  background: rgb(0 0 0 / 0.6); color: #a7f3d0;
+  font: 600 0.8rem / 2 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.reel__ticker-track { display: inline-block; animation: marquee 20s linear infinite; will-change: transform; }
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel__ticker-track { animation: none; transform: none; }
+}
