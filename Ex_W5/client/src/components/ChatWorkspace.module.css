@@ -1,0 +1,31 @@
+/* [LAB5][Sprint 3] CSS Modules + @container 600px drawer, touch target 44px, contrast bubble ≥ 4.5:1 */
+.shell {
+  container-type: inline-size;
+  container-name: chatWorkspace;
+  height: calc(100dvh - var(--header-h) - var(--tabs-h));
+}
+.workspace { display: grid; grid-template-columns: 15rem 1fr; height: 100%; }
+.drawer { padding: 1rem; overflow-y: auto; border-right: 1px solid var(--border); background: var(--surface); }
+.rooms { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.roomBtn { width: 100%; justify-content: flex-start; text-align: left; }
+.thread { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
+.threadHeader { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-bottom: 1px solid var(--border); }
+.threadHeader h3 { font-size: 1rem; }
+.drawerToggle { display: none; }
+.messages { list-style: none; margin: 0; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; }
+.empty { color: var(--muted); }
+.bubble { align-self: flex-start; max-width: min(36rem, 85%); padding: 0.6rem 0.9rem; border-radius: 12px; background: #161f30; color: #f8fafc; overflow-wrap: anywhere; }
+.bubble[data-mine='true'] { align-self: flex-end; background: #075985; }
+.meta { display: block; font-size: 0.75rem; color: #cbd5e1; }
+.composer { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; padding: 0.75rem 1rem; border-top: 1px solid var(--border); }
+.composer label { grid-column: 1 / -1; font-size: 0.85rem; color: var(--muted); }
+.composer input { min-height: 44px; padding: 0 0.75rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); }
+.sendBtn { min-width: 44px; }
+.error { grid-column: 1 / -1; font-size: 0.85rem; }
+
+@container chatWorkspace (max-width: 600px) {
+  .workspace { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .drawerToggle { display: inline-flex; }
+  .drawer { display: none; border-right: 0; border-bottom: 1px solid var(--border); }
+  .drawer[data-open='true'] { display: block; }
+}
