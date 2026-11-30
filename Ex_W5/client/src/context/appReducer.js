@@ -29,6 +29,24 @@ export function appReducer(state, action) {
       return { ...state, filterTag: action.payload, currentPage: 1 };
     case 'SET_PAGE':
       return { ...state, currentPage: action.payload };
+        // [LAB5][Ex 2.1] Auth + phòng chat realtime (dedupe theo _id)
+    case 'SET_USER':
+      return { ...state, user: action.payload };
+    case 'SET_ROOM':
+      return { ...state, activeRoom: action.payload };
+    case 'SET_MESSAGES': {
+      const { roomId, messages } = action.payload;
+      const current = state.messagesByRoom[roomId] ?? [];
+      const ids = new Set(messages.map((m) => m._id));
+      const merged = [...messages, ...current.filter((m) => !ids.has(m._id))];
+      return { ...state, messagesByRoom: { ...state.messagesByRoom, [roomId]: merged } };
+    }
+    case 'APPEND_MESSAGE': {
+      const message = action.payload;
+      const current = state.messagesByRoom[message.roomId] ?? [];
+      if (current.some((m) => m._id === message._id)) return state;
+      return { ...state, messagesByRoom: { ...state.messagesByRoom, [message.roomId]: [...current, message] } };
+    }
     default:
       throw new Error(`Unknown action: ${action.type}`);
   }

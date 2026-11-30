@@ -92,3 +92,9 @@ button, input { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
+
+/* [LAB5][Ex 2.1] Khối auth trên header */
+.auth { display: inline-flex; align-items: center; gap: 0.5rem; }
+.auth__name { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; }
+.auth-hint { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 30rem) { .auth__name { display: none; } }
