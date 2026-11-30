@@ -1,6 +1,7 @@
-// [LAB5][Setup] Entry — React 19 createRoot + StrictMode
+// [LAB5][Setup + Ex 0.1] Entry — bọc App trong AppProvider (Split Context)
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { AppProvider } from './context/AppProvider.jsx';
 import { App } from './App.jsx';
 import './styles/global.css';
 
@@ -9,6 +10,8 @@ if (!rootEl) throw new Error('Missing #root mount container');
 
 createRoot(rootEl).render(
   <StrictMode>
-    <App />
+    <AppProvider>
+      <App />
+    </AppProvider>
   </StrictMode>,
 );
