@@ -1,4 +1,4 @@
-// [LAB5][Ex 1.1] ReelFeed — FSM LOADING | SUCCESS | ERROR + AbortController, key ổn định _id
+// [LAB5][Ex 1.1] ReelFeed — LOADING | SUCCESS | ERROR state machine + AbortController, stable _id keys
 import { useEffect, useState } from 'react';
 import { getJSON } from '../lib/api.js';
 import { ReelCard } from './ReelCard.jsx';
@@ -22,24 +22,24 @@ export function ReelFeed() {
 
   if (view.status === 'LOADING') {
     return (
-      <section className="reel-feed state-panel skeleton" aria-busy="true" aria-label="Đang tải reels">
-        <p>Đang tải handcam reels…</p>
+      <section className="reel-feed state-panel skeleton" aria-busy="true" aria-label="Loading reels">
+        <p>Loading handcam reels…</p>
       </section>
     );
   }
   if (view.status === 'ERROR') {
     return (
       <section className="reel-feed state-panel" role="alert">
-        <p className="error-text">Không tải được reels: {view.error}</p>
-        <p>Kiểm tra server đang chạy (<code>npm run dev</code>) và đã <code>npm run seed</code>.</p>
-        <button type="button" className="btn" onClick={() => setRetryTick((t) => t + 1)}>Thử lại</button>
+        <p className="error-text">Could not load reels: {view.error}</p>
+        <p>Make sure the server is running (<code>npm run dev</code>) and you have run <code>npm run seed</code>.</p>
+        <button type="button" className="btn" onClick={() => setRetryTick((t) => t + 1)}>Retry</button>
       </section>
     );
   }
   if (view.data.length === 0) {
     return (
       <section className="reel-feed state-panel">
-        <p>Chưa có reel nào — chạy <code>npm run seed</code> trong thư mục server.</p>
+        <p>No reels yet — run <code>npm run seed</code> in the server folder.</p>
       </section>
     );
   }

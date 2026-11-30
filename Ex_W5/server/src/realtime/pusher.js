@@ -1,7 +1,7 @@
-// [LAB5][Ex 2.2] Pusher server client — key chỉ đọc từ process.env
+// [LAB5][Ex 2.2] Pusher server client — keys read only from process.env
 import Pusher from 'pusher';
 
-export const CHAT_EVENT = 'chat-message'; // MỘT tên event duy nhất cho cả server và client
+export const CHAT_EVENT = 'chat-message'; // ONE event name shared by server and client
 let client = null;
 
 export function getPusher() {

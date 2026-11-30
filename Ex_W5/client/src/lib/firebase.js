@@ -1,4 +1,4 @@
-// [LAB5][Ex 2.1] Firebase v10+ Modular SDK — thay firebase.initializeApp / firebase.auth() (v8)
+// [LAB5][Ex 2.1] Firebase v10+ Modular SDK — replaces firebase.initializeApp / firebase.auth() (v8)
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 

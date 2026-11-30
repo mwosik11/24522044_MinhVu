@@ -1,4 +1,4 @@
-// [LAB5][Ex 0.1 + Ex 0.2] Dữ liệu mẫu cho kho bằng chứng (client-side, phục vụ Sprint 1)
+// [LAB5][Ex 0.1 + Ex 0.2] Sample evidence data (client-side, used by Sprint 1)
 const STAGES = ['PGS Qualifier', 'PVS Phase 1', 'PVS Finals'];
 const FPS_SAMPLES = [60, 59.6, 58.2, 54.8];
 

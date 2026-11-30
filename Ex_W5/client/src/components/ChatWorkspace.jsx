@@ -1,4 +1,4 @@
-// [LAB5][Sprint 3] Workspace chat realtime — 2 phòng, drawer @container 600px, aria-live, label useId
+// [LAB5][Sprint 3] Real-time chat workspace — 2 rooms, @container 600px drawer, aria-live, useId labels
 import { useEffect, useId, useRef, useState } from 'react';
 import { Menu, Send } from 'lucide-react';
 import { ROOMS } from '../context/appReducer.js';
@@ -8,7 +8,7 @@ import { useRoomHistory } from '../hooks/useRoomHistory.js';
 import { postChatMessage } from '../lib/chatApi.js';
 import styles from './ChatWorkspace.module.css';
 
-const timeFormat = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit' });
+const timeFormat = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
 
 export function ChatWorkspace() {
   const { activeRoom, messagesByRoom, user } = useAppState();
@@ -39,11 +39,11 @@ export function ChatWorkspace() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const text = draft.trim();
-    if (!text || send.status === 'SUBMITTING') return; // chống double-submit
+    if (!text || send.status === 'SUBMITTING') return; // double-submit guard
     setSend({ status: 'SUBMITTING', error: null });
     try {
       const saved = await postChatMessage(activeRoom, text);
-      dispatch({ type: 'APPEND_MESSAGE', payload: saved }); // dedupe nếu Pusher tới trước
+      dispatch({ type: 'APPEND_MESSAGE', payload: saved }); // deduped if Pusher arrives first
       setDraft('');
       setSend({ status: 'IDLE', error: null });
     } catch (err) {
@@ -53,9 +53,9 @@ export function ChatWorkspace() {
 
   return (
     <section className={styles.shell} aria-labelledby="chat-title">
-      <h2 id="chat-title" className="visually-hidden">Phòng chat thời gian thực</h2>
-      <section className={styles.workspace} aria-label="Không gian chat">
-        <nav id={drawerId} className={styles.drawer} data-open={drawerOpen} aria-label="Danh sách phòng">
+      <h2 id="chat-title" className="visually-hidden">Real-time chat rooms</h2>
+      <section className={styles.workspace} aria-label="Chat workspace">
+        <nav id={drawerId} className={styles.drawer} data-open={drawerOpen} aria-label="Room list">
           <ul className={styles.rooms}>
             {ROOMS.map((r) => (
               <li key={r.id}>
@@ -79,7 +79,7 @@ export function ChatWorkspace() {
               className={`icon-btn ${styles.drawerToggle}`}
               aria-expanded={drawerOpen}
               aria-controls={drawerId}
-              aria-label="Mở danh sách phòng"
+              aria-label="Open room list"
               onClick={() => setDrawerOpen((o) => !o)}
             >
               <Menu aria-hidden="true" size={20} />
@@ -89,13 +89,13 @@ export function ChatWorkspace() {
 
           <ol ref={listRef} className={styles.messages} aria-live="polite" aria-relevant="additions">
             {messages.length === 0 ? (
-              <li className={styles.empty}>Chưa có tin nhắn trong phòng này.</li>
+              <li className={styles.empty}>No messages in this room yet.</li>
             ) : (
               messages.map((m) => (
                 <li key={m._id} className={styles.bubble} data-mine={m.senderUid === user?.uid}>
                   <span className={styles.meta}>
                     {m.senderName}
-                    {m.role === 'agent' && ' · gửi qua AI agent'}
+                    {m.role === 'agent' && ' · sent via AI agent'}
                     {' · '}
                     <time dateTime={m.createdAt}>{timeFormat.format(new Date(m.createdAt))}</time>
                   </span>
@@ -106,7 +106,7 @@ export function ChatWorkspace() {
           </ol>
 
           <form className={styles.composer} onSubmit={handleSubmit}>
-            <label htmlFor={inputId}>Tin nhắn {user ? '' : '(đăng nhập để gửi)'}</label>
+            <label htmlFor={inputId}>Message {user ? '' : '(sign in to send)'}</label>
             <input
               id={inputId}
               type="text"
@@ -120,7 +120,7 @@ export function ChatWorkspace() {
             />
             <button type="submit" className={`btn ${styles.sendBtn}`} disabled={!user || send.status === 'SUBMITTING'}>
               <Send aria-hidden="true" size={18} />
-              <span>{send.status === 'SUBMITTING' ? 'Đang gửi…' : 'Gửi'}</span>
+              <span>{send.status === 'SUBMITTING' ? 'Sending…' : 'Send'}</span>
             </button>
             {send.error && (
               <p id={`${inputId}-error`} role="alert" className={`error-text ${styles.error}`}>{send.error}</p>

@@ -1,4 +1,4 @@
-/* [LAB5][Ex 0.2] Container queries thay cho khung 800px cứng của legacy React 7 */
+/* [LAB5][Ex 0.2] Container queries replace the rigid 800px wrapper from legacy React 7 */
 .evidence { container-type: inline-size; container-name: evidence; display: grid; gap: 1rem; }
 .filter-bar { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .evidence-grid { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; }

@@ -1,4 +1,4 @@
-// [LAB5][Sprint 1–3 + Ex 3.1/3.2] App shell hoàn chỉnh
+// [LAB5][Sprint 1–3 + Ex 3.1/3.2] Complete app shell
 // Sprint 1: Ex 0.1 + 0.2 | Sprint 2: Ex 1.1 + 1.2 | Sprint 3: Ex 2.1 + 2.2 + 3.1 + 3.2
 import { ThemeToggle } from './components/ThemeToggle.jsx';
 import { TabNav } from './components/TabNav.jsx';
@@ -14,7 +14,7 @@ import { useEvidenceMcp } from './hooks/useEvidenceMcp.js';
 import { useWebMcpChatTools } from './hooks/useWebMcpChatTools.js';
 
 const TABS = [
-  { id: 'evidence', label: 'Sprint 1 · Bằng chứng', Panel: EvidenceGrid },
+  { id: 'evidence', label: 'Sprint 1 · Evidence', Panel: EvidenceGrid },
   { id: 'reels', label: 'Sprint 2 · Reels', Panel: ReelFeed, flush: true },
   { id: 'chat', label: 'Sprint 3 · Chat', Panel: ChatWorkspace, flush: true },
 ];
@@ -30,7 +30,7 @@ export function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+      <a className="skip-link" href="#main">Skip to main content</a>
       <header className="app-header">
         <h1>#JusticeForHimassTanVuu</h1>
         <p className="header-actions">

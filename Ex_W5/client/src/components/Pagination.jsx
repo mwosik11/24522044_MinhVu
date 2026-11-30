@@ -1,4 +1,4 @@
-// [LAB5][Ex 0.2] Điều hướng trang — chỉ nhận số liệu đã derive từ cha, chỉ dispatch
+// [LAB5][Ex 0.2] Page navigation — receives derived numbers from the parent, only dispatches
 import { useAppDispatch } from '../context/AppProvider.jsx';
 
 export function Pagination({ page, totalPages }) {
@@ -7,15 +7,15 @@ export function Pagination({ page, totalPages }) {
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
-    <nav className="pagination" aria-label="Phân trang bằng chứng">
-      <button type="button" className="btn" onClick={() => goTo(page - 1)} disabled={page <= 1}>Trước</button>
+    <nav className="pagination" aria-label="Evidence pagination">
+      <button type="button" className="btn" onClick={() => goTo(page - 1)} disabled={page <= 1}>Previous</button>
       <ol className="pagination__pages">
         {pages.map((p) => (
           <li key={p}>
             <button
               type="button"
               className="btn"
-              aria-label={`Trang ${p}`}
+              aria-label={`Page ${p}`}
               aria-current={p === page ? 'page' : undefined}
               onClick={() => goTo(p)}
             >
@@ -24,7 +24,7 @@ export function Pagination({ page, totalPages }) {
           </li>
         ))}
       </ol>
-      <button type="button" className="btn" onClick={() => goTo(page + 1)} disabled={page >= totalPages}>Sau</button>
+      <button type="button" className="btn" onClick={() => goTo(page + 1)} disabled={page >= totalPages}>Next</button>
     </nav>
   );
 }

@@ -1,4 +1,4 @@
-// [LAB5][Ex 3.1] Tool READ-ONLY searchEvidenceClips — đăng ký 1 lần, đọc state mới nhất qua ref, gỡ khi unmount
+// [LAB5][Ex 3.1] READ-ONLY tool searchEvidenceClips — registered once, reads latest state via ref, removed on unmount
 import { useEffect, useRef } from 'react';
 import { useAppState } from '../context/AppProvider.jsx';
 import { registerWebMcpTool } from '../lib/modelContext.js';
@@ -17,17 +17,17 @@ export function useEvidenceMcp() {
     () =>
       registerWebMcpTool({
         name: 'searchEvidenceClips',
-        description: 'Tìm clip handcam và số liệu FPS/recoil theo người chơi (Himass, TanVuu) và giai đoạn giải.',
+        description: 'Search handcam clips and FPS/recoil telemetry by player (Himass, TanVuu) and tournament stage.',
         inputSchema: {
           type: 'object',
           properties: {
-            player: { type: 'string', enum: PLAYERS, description: 'Tên người chơi' },
-            stage: { type: 'string', description: 'Một phần tên giai đoạn, ví dụ "PVS"' },
+            player: { type: 'string', enum: PLAYERS, description: 'Player name' },
+            stage: { type: 'string', description: 'Part of the stage name, e.g. "PVS"' },
           },
         },
         annotations: { readOnlyHint: true },
         async execute(input) {
-          // Trình duyệt KHÔNG tự validate theo inputSchema, nên phải tự kiểm tra
+          // The browser does NOT validate input against inputSchema, so validate here
           const player = typeof input?.player === 'string' ? input.player.trim() : '';
           const stage = typeof input?.stage === 'string' ? input.stage.trim().toLowerCase() : '';
           if (player && !PLAYERS.includes(player)) {

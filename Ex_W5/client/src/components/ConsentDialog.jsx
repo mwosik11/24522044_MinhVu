@@ -1,4 +1,4 @@
-// [LAB5][Ex 3.2] Human-in-the-loop: <dialog> native thay window.confirm; nội dung hiển thị qua JSX (tự escape, chống XSS)
+// [LAB5][Ex 3.2] Human-in-the-loop: native <dialog> instead of window.confirm; content rendered via JSX (auto-escaped, XSS-safe)
 import { useEffect, useId, useRef, useState } from 'react';
 import { subscribeConsent } from '../lib/consent.js';
 import './ConsentDialog.css';
@@ -13,7 +13,7 @@ export function ConsentDialog() {
       subscribeConsent((incoming) => {
         setRequest((current) => {
           if (current) {
-            incoming.resolve(false); // đang có yêu cầu khác thì từ chối yêu cầu mới
+            incoming.resolve(false); // another request is pending → reject the new one
             return current;
           }
           return incoming;
@@ -41,14 +41,14 @@ export function ConsentDialog() {
       aria-labelledby={titleId}
       onCancel={(e) => {
         e.preventDefault();
-        settle(false); // phím Esc = từ chối
+        settle(false); // Esc key = decline
       }}
     >
-      <h2 id={titleId}>AI agent cần bạn xác nhận</h2>
+      <h2 id={titleId}>The AI agent needs your confirmation</h2>
       <p className="consent__message">{request?.message}</p>
       <p className="consent__actions">
-        <button type="button" className="btn" autoFocus onClick={() => settle(false)}>Từ chối</button>
-        <button type="button" className="btn consent__approve" onClick={() => settle(true)}>Đồng ý gửi</button>
+        <button type="button" className="btn" autoFocus onClick={() => settle(false)}>Decline</button>
+        <button type="button" className="btn consent__approve" onClick={() => settle(true)}>Approve &amp; send</button>
       </p>
     </dialog>
   );

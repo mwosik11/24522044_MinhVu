@@ -1,4 +1,4 @@
-// [LAB5][Ex 1.1] Fetch helper dùng chung — ném lỗi có message, hỗ trợ AbortSignal và Bearer token
+// [LAB5][Ex 1.1] Shared fetch helpers — throw errors with a message, support AbortSignal and Bearer token
 async function parse(res) {
   const data = await res.json().catch(() => null);
   if (!res.ok) throw new Error(data?.error ?? `HTTP ${res.status}`);

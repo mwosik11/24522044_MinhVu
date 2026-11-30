@@ -1,4 +1,4 @@
-// [LAB5][Ex 2.2] Firebase Admin (modular) — khởi tạo lười từ process.env
+// [LAB5][Ex 2.2] Firebase Admin (modular) — lazily initialized from process.env
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 

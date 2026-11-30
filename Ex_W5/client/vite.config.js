@@ -1,4 +1,4 @@
-// [LAB5][Setup] Vite config — proxy /api sang Express (cổng 5000) để client gọi đường dẫn tương đối
+// [LAB5][Setup] Vite config — proxy /api to Express (port 5001; macOS AirPlay occupies 5000)
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 

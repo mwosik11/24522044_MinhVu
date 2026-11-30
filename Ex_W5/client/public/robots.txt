@@ -1,4 +1,4 @@
-# [LAB5][Ex 3.2] Chính sách crawler — cho phép trang công khai, chặn API
+# [LAB5][Ex 3.2] Crawler policy — allow public pages, block the API
 User-agent: *
 Allow: /
 Disallow: /api/

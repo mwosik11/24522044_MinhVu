@@ -1,4 +1,4 @@
-// [LAB5][Ex 2.2] DTO dùng chung cho REST và Change Stream — _id dạng string làm React key ổn định
+// [LAB5][Ex 2.2] DTO shared by REST and Change Stream — string _id for stable React keys
 export function toMessageDto(doc) {
   return {
     _id: String(doc._id),

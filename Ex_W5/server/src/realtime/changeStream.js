@@ -1,4 +1,4 @@
-// [LAB5][Ex 2.2] Theo dõi insert trên collection messages → broadcast qua Pusher, tự kết nối lại (backoff)
+// [LAB5][Ex 2.2] Watch inserts on the messages collection → broadcast via Pusher, auto-reconnect with backoff
 import { Message } from '../models/Message.js';
 import { CHAT_EVENT, getPusher } from './pusher.js';
 import { toMessageDto } from './messageDto.js';

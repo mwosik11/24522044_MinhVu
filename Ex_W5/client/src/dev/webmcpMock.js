@@ -1,7 +1,7 @@
-// [LAB5][Ex 3.1 + Ex 3.2] DEV ONLY — giả lập document.modelContext để kiểm thử tool khi trình duyệt chưa hỗ trợ WebMCP.
-// Chỉ bật khi mở: http://localhost:5173/?mock-webmcp
+// [LAB5][Ex 3.1 + Ex 3.2] DEV ONLY — mocks document.modelContext to test tools when the browser lacks WebMCP.
+// Enabled only via: http://localhost:5173/?mock-webmcp
 export function installWebMcpMock() {
-  if (document.modelContext || navigator.modelContext) return; // trình duyệt có thật thì không giả lập
+  if (document.modelContext || navigator.modelContext) return; // real implementation present → no mock
 
   const tools = new Map();
   const modelContext = {
@@ -16,7 +16,7 @@ export function installWebMcpMock() {
   };
   Object.defineProperty(document, 'modelContext', { value: modelContext, configurable: true });
 
-  // "Agent" giả: requestUserInteraction chạy callback hỏi người dùng, giống spec
+  // Fake agent: requestUserInteraction runs the callback that asks the user, as in the spec
   const client = { requestUserInteraction: (callback) => callback() };
 
   window.__webmcp = {
@@ -33,5 +33,5 @@ export function installWebMcpMock() {
       }
     },
   };
-  console.info('[webmcp-mock] installed — dùng __webmcp.list() và __webmcp.call(name, input)');
+  console.info('[webmcp-mock] installed — use __webmcp.list() and __webmcp.call(name, input)');
 }

@@ -1,4 +1,4 @@
-/* [LAB5][Sprint 3] CSS Modules + @container 600px drawer, touch target 44px, contrast bubble ≥ 4.5:1 */
+/* [LAB5][Sprint 3] CSS Modules + @container 600px drawer, 44px touch targets, bubble contrast ≥ 4.5:1 */
 .shell {
   container-type: inline-size;
   container-name: chatWorkspace;

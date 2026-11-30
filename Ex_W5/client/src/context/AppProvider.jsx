@@ -1,4 +1,4 @@
-// [LAB5][Ex 0.1] Split Context: State và Dispatch tách riêng để consumer chỉ-dispatch không re-render
+// [LAB5][Ex 0.1] Split Context: State and Dispatch are separated so dispatch-only consumers never re-render
 import { createContext, useContext, useEffect, useReducer } from 'react';
 import { appReducer, initialState } from './appReducer.js';
 
@@ -8,7 +8,7 @@ const AppDispatchContext = createContext(null);
 export function AppProvider({ children }) {
   const [state, dispatch] = useReducer(appReducer, initialState);
 
-  // Side-effect DOM nằm ở đây, KHÔNG nằm trong reducer
+  // DOM side effect lives here, NOT inside the reducer
   useEffect(() => {
     document.documentElement.dataset.theme = state.theme;
   }, [state.theme]);

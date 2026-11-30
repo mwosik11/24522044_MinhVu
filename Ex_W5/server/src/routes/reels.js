@@ -1,4 +1,4 @@
-// [LAB5][Ex 1.2] GET danh sách + PATCH endorse bằng $inc nguyên tử (cấm findById → ++ → save)
+// [LAB5][Ex 1.2] GET list + PATCH endorse via atomic $inc (read → ++ → save is forbidden)
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import { EvidenceReel } from '../models/EvidenceReel.js';

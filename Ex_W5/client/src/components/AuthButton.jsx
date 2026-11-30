@@ -1,4 +1,4 @@
-// [LAB5][Ex 2.1] Đăng nhập / đăng xuất Google bằng API modular signInWithPopup / signOut
+// [LAB5][Ex 2.1] Google sign-in / sign-out with the modular signInWithPopup / signOut API
 import { useState } from 'react';
 import { LogIn, LogOut } from 'lucide-react';
 import { signInWithPopup, signOut } from 'firebase/auth';
@@ -9,7 +9,7 @@ export function AuthButton() {
   const { user } = useAppState();
   const [error, setError] = useState(null);
 
-  if (!isFirebaseConfigured) return <span className="auth-hint">Chưa cấu hình Firebase (.env)</span>;
+  if (!isFirebaseConfigured) return <span className="auth-hint">Firebase not configured (.env)</span>;
 
   const signIn = () => {
     setError(null);
@@ -20,7 +20,7 @@ export function AuthButton() {
     return (
       <span className="auth">
         <span className="auth__name">{user.displayName}</span>
-        <button type="button" className="icon-btn" aria-label="Đăng xuất" onClick={() => signOut(auth)}>
+        <button type="button" className="icon-btn" aria-label="Sign out" onClick={() => signOut(auth)}>
           <LogOut aria-hidden="true" size={20} />
         </button>
       </span>
@@ -29,7 +29,7 @@ export function AuthButton() {
   return (
     <span className="auth">
       <button type="button" className="btn" onClick={signIn}>
-        <LogIn aria-hidden="true" size={18} /> Đăng nhập Google
+        <LogIn aria-hidden="true" size={18} /> Sign in with Google
       </button>
       {error && <span role="alert" className="error-text">{error}</span>}
     </span>

@@ -1,4 +1,4 @@
-// [LAB5][Ex 2.2] Schema tin nhắn chuẩn hoá: roomId, senderUid, senderName, role, timestamps
+// [LAB5][Ex 2.2] Normalized message schema: roomId, senderUid, senderName, role, timestamps
 import mongoose from 'mongoose';
 
 export const ROOM_IDS = ['appeal-hub', 'hen-ho-khong-yeu'];

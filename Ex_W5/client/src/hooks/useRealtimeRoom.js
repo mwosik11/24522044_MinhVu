@@ -1,10 +1,10 @@
-// [LAB5][Ex 2.1] Sửa WebSocket leak của legacy Slide 16:
-// deps CHỈ [roomId, dispatch] (không có messages) + cleanup unbind_all → unsubscribe → disconnect
+// [LAB5][Ex 2.1] Fixes the legacy Slide 16 WebSocket leak:
+// deps are ONLY [roomId, dispatch] (never messages) + cleanup unbind_all → unsubscribe → disconnect
 import { useEffect } from 'react';
 import Pusher from 'pusher-js';
 import { useAppDispatch } from '../context/AppProvider.jsx';
 
-export const CHAT_EVENT = 'chat-message'; // phải trùng server/src/realtime/pusher.js
+export const CHAT_EVENT = 'chat-message'; // must match server/src/realtime/pusher.js
 
 export function useRealtimeRoom(roomId) {
   const dispatch = useAppDispatch();

@@ -1,4 +1,4 @@
-// [LAB5][Ex 2.2] GET lịch sử phòng (50 tin gần nhất) + POST có token guard và validate payload
+// [LAB5][Ex 2.2] GET room history (50 latest) + POST guarded by token verification and payload validation
 import { Router } from 'express';
 import { Message, ROOM_IDS } from '../models/Message.js';
 import { verifyFirebaseToken } from '../middleware/verifyFirebaseToken.js';
@@ -26,7 +26,7 @@ messagesRouter.post('/:roomId/messages', verifyFirebaseToken, async (req, res) =
     roomId,
     text,
     senderUid: req.user.uid,
-    senderName: req.user.name ?? req.user.email ?? 'Ẩn danh',
+    senderName: req.user.name ?? req.user.email ?? 'Anonymous',
     role: req.body.via === 'webmcp' ? 'agent' : 'member',
   });
   res.status(201).json(toMessageDto(doc.toObject()));

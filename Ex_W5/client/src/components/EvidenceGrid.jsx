@@ -1,5 +1,5 @@
-// [LAB5][Ex 0.2] Zero-effect derived pagination — sửa legacy React 8:
-// useState("") cho mảng, useEffect thứ hai để slice, key bằng index
+// [LAB5][Ex 0.2] Zero-effect derived pagination — fixes legacy React 8:
+// useState("") for an array, a second useEffect for slicing, index keys
 import { useMemo } from 'react';
 import { useAppState } from '../context/AppProvider.jsx';
 import { EvidenceCard } from './EvidenceCard.jsx';
@@ -23,10 +23,10 @@ export function EvidenceGrid() {
 
   return (
     <section className="evidence" aria-labelledby="evidence-title">
-      <h2 id="evidence-title">Kho bằng chứng handcam</h2>
+      <h2 id="evidence-title">Handcam evidence archive</h2>
       <FilterBar value={filterTag} />
       <p role="status" aria-live="polite">
-        Hiển thị {visibleItems.length}/{filtered.length} clip — trang {page}/{totalPages}
+        Showing {visibleItems.length}/{filtered.length} clips — page {page}/{totalPages}
       </p>
       <ul className="evidence-grid">
         {visibleItems.map((clip) => (

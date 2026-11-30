@@ -1,4 +1,4 @@
-// [LAB5][Setup server + Ex 1.2 + Ex 2.2] Express 5 app — CORS, JSON limit, routers, error handler
+// [LAB5][Setup server + Ex 1.2 + Ex 2.2] Express 5 app — CORS, JSON body limit, routers, centralized error handler
 import express from 'express';
 import cors from 'cors';
 import { reelsRouter } from './routes/reels.js';
@@ -14,6 +14,7 @@ export function createApp() {
   app.use('/api/v2/rooms', messagesRouter);
 
   app.use((req, res) => res.status(404).json({ error: 'Not found' }));
+  // Express 5 forwards async handler rejections here — no try/catch + next(err) needed
   app.use((err, req, res, _next) => {
     const status = err.status ?? (err.name === 'ValidationError' ? 400 : 500);
     if (status >= 500) console.error('[api]', err);

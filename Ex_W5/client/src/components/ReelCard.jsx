@@ -1,8 +1,8 @@
-// [LAB5][Ex 1.1] ReelCard — IntersectionObserver(0.75) auto play/pause, play().catch(), disconnect khi unmount
-// Thay react-ticker (dead) + MUI v4 bằng CSS marquee + nút ngữ nghĩa
+// [LAB5][Ex 1.1 + Sprint 2] ReelCard — IntersectionObserver(0.75) auto play/pause, guarded play().catch(),
+// disconnect on unmount. Replaces react-ticker (dead) + MUI v4 with a CSS marquee + semantic buttons
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
-import { EndorseButton } from './EndorseButton.jsx'; 
+import { EndorseButton } from './EndorseButton.jsx';
 
 export function ReelCard({ reel }) {
   const containerRef = useRef(null);
@@ -22,9 +22,9 @@ export function ReelCard({ reel }) {
         const video = videoRef.current;
         if (!video) return;
         if (entry.isIntersecting) {
-          video.play().catch(() => setMuted(true)); // trình duyệt chặn autoplay có tiếng
+          video.play().catch(() => setMuted(true)); // browser blocked unmuted autoplay
         } else {
-          video.pause(); // giải phóng decoder khi ra khỏi viewport
+          video.pause(); // free the hardware decoder when off-screen
         }
       },
       { threshold: 0.75 },
@@ -65,10 +65,10 @@ export function ReelCard({ reel }) {
       </header>
       <footer className="reel__controls">
         <EndorseButton reelId={reel._id} initialCount={reel.endorsements} />
-        <button type="button" className="icon-btn" aria-pressed={isPlaying} aria-label="Phát hoặc tạm dừng reel" onClick={togglePlay}>
+        <button type="button" className="icon-btn" aria-pressed={isPlaying} aria-label="Play or pause reel" onClick={togglePlay}>
           {isPlaying ? <Pause aria-hidden="true" size={20} /> : <Play aria-hidden="true" size={20} />}
         </button>
-        <button type="button" className="icon-btn" aria-pressed={!muted} aria-label="Bật âm thanh" onClick={() => setMuted((m) => !m)}>
+        <button type="button" className="icon-btn" aria-pressed={!muted} aria-label="Toggle sound" onClick={() => setMuted((m) => !m)}>
           {muted ? <VolumeX aria-hidden="true" size={20} /> : <Volume2 aria-hidden="true" size={20} />}
         </button>
       </footer>

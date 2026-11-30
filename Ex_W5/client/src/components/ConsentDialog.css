@@ -1,4 +1,4 @@
-/* [LAB5][Ex 3.2] Hộp thoại đồng ý */
+/* [LAB5][Ex 3.2] Consent dialog */
 .consent { max-width: min(32rem, 92vw); padding: 1.25rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); }
 .consent::backdrop { background: rgb(0 0 0 / 0.6); }
 .consent h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }

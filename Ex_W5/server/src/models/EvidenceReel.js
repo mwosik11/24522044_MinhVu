@@ -1,4 +1,4 @@
-// [LAB5][Ex 1.2] Schema Mongoose 8 — sửa legacy likes: String → endorsements: Number, min 0
+// [LAB5][Ex 1.2] Mongoose 8 schema — fixes legacy likes: String → endorsements: Number, min 0
 import mongoose from 'mongoose';
 
 const evidenceReelSchema = new mongoose.Schema(

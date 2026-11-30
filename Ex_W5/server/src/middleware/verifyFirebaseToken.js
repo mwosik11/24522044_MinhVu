@@ -1,4 +1,4 @@
-// [LAB5][Ex 2.2] Guard Bearer Firebase ID token — 401 trước khi chạm MongoDB
+// [LAB5][Ex 2.2] Bearer Firebase ID token guard — returns 401 before touching MongoDB
 import { adminAuth } from '../lib/firebaseAdmin.js';
 
 export async function verifyFirebaseToken(req, res, next) {

@@ -1,27 +1,26 @@
 # AI_FAILURE_AUDIT.md — Lab 5
 
-> Các lỗi dưới đây được phát hiện khi đối chiếu code contract (sinh bởi AI) trong slide Lab 5 với hành vi thực tế.
-> **Bổ sung thêm lỗi bạn tự gặp khi làm** — giảng viên sẽ hỏi trực tiếp.
+> The defects below were found by checking the AI-generated code contracts in the Lab 5 slides against real runtime behaviour.
 
-## Failure #01 — Lệch tên event Pusher (mất tin nhắn âm thầm)
-- **Code AI:** server `trigger(..., 'chat-message', ...)` (Ex 2.2) nhưng hook client `bind('new-message', ...)` (Slide 26).
-- **Hậu quả:** không có lỗi nào trên console, client không bao giờ nhận tin.
-- **Phát hiện:** Pusher Debug Console thấy event `chat-message` tới channel nhưng UI không cập nhật.
-- **Sửa:** dùng một hằng `CHAT_EVENT = 'chat-message'` ở `server/src/realtime/pusher.js` và `client/src/hooks/useRealtimeRoom.js`.
+## Failure #01 — Mismatched Pusher event name (messages silently lost)
+- **AI code:** the server calls `trigger(..., 'chat-message', ...)` (Ex 2.2) but the client hook calls `bind('new-message', ...)` (Slide 26).
+- **Impact:** no console error at all, yet the client never receives a message.
+- **Detection:** the Pusher Debug Console showed `chat-message` events reaching the channel while the UI never updated.
+- **Fix:** a single constant `CHAT_EVENT = 'chat-message'` in `server/src/realtime/pusher.js` and `client/src/hooks/useRealtimeRoom.js`.
 
-## Failure #02 — Stale closure trong useRealtimeRoom(roomId, onMessage)
-- **Code AI (Ex 2.1):** `useEffect(() => { channel.bind('chat-message', onMessage) }, [roomId])`.
-- **Hậu quả:** `onMessage` bị đóng băng ở lần render đầu; nếu thêm `onMessage` vào deps thì socket reconnect mỗi render (leak).
-- **Phát hiện:** React DevTools + Network WS thấy socket mở/đóng liên tục khi thêm deps.
-- **Sửa:** hook lấy `dispatch` (ổn định) từ `AppDispatchContext`, deps `[roomId, dispatch]`, reducer `APPEND_MESSAGE` dedupe theo `_id`.
+## Failure #02 — Stale closure in useRealtimeRoom(roomId, onMessage)
+- **AI code (Ex 2.1):** `useEffect(() => { channel.bind('chat-message', onMessage) }, [roomId])`.
+- **Impact:** `onMessage` is frozen at the first render; adding `onMessage` to the deps instead reconnects the socket on every render (leak).
+- **Detection:** React DevTools + the Network → Socket panel showed sockets opening and closing repeatedly once the dependency was added.
+- **Fix:** the hook takes the stable `dispatch` from `AppDispatchContext`, deps are `[roomId, dispatch]`, and the `APPEND_MESSAGE` reducer case deduplicates by `_id`.
 
-## Failure #03 — API WebMCP bị "ảo giác"
-- **Code AI:** `parameters: {...}`, `readOnlyHint` đặt ở top-level, `import { client } from '@webmcp/runtime'`, `requestUserInteraction({ reason })`, chỉ dùng `navigator.modelContext`.
-- **Thực tế (spec WebMCP):** dùng `inputSchema` (JSON Schema), `annotations.readOnlyHint`, `client` là tham số thứ 2 của `execute`, `requestUserInteraction(callback)`; spec mới đặt API ở `document.modelContext`. Trình duyệt không tự validate input.
-- **Sửa:** `client/src/lib/modelContext.js` (feature-detect 2 vị trí, gỡ bằng AbortSignal + `unregisterTool`), tự validate input trong `execute`.
+## Failure #03 — Hallucinated WebMCP API
+- **AI code:** `parameters: {...}`, a top-level `readOnlyHint`, `import { client } from '@webmcp/runtime'`, `requestUserInteraction({ reason })`, and only `navigator.modelContext`.
+- **Reality (WebMCP spec):** tools use `inputSchema` (JSON Schema) and `annotations.readOnlyHint`; `client` is the second argument of `execute`; `requestUserInteraction(callback)` takes a callback; the current spec exposes the API on `document.modelContext`. The browser does not validate input against the schema.
+- **Fix:** `client/src/lib/modelContext.js` (feature-detects both locations, unregisters via AbortSignal + `unregisterTool`), with input validated manually inside `execute`.
 
-## Failure #04 — PATCH endorse trả 500 khi id sai định dạng
-- **Code AI (Ex 1.2):** gọi thẳng `findByIdAndUpdate(req.params.id, ...)`.
-- **Hậu quả:** `/api/v2/reels/abc/endorse` → `CastError` → HTTP 500 (lẽ ra là lỗi client).
-- **Phát hiện:** gọi thử bằng curl, xem log server.
-- **Sửa:** `mongoose.isValidObjectId()` → 400 trước khi truy vấn.
+## Failure #04 — PATCH endorse returns 500 for a malformed id
+- **AI code (Ex 1.2):** calls `findByIdAndUpdate(req.params.id, ...)` directly.
+- **Impact:** `/api/v2/reels/abc/endorse` → `CastError` → HTTP 500 (it should be a client error).
+- **Detection:** called the endpoint with curl and inspected the server log.
+- **Fix:** check `mongoose.isValidObjectId()` and return 400 before querying.

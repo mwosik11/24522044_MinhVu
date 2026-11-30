@@ -1,4 +1,4 @@
-// [LAB5][Ex 3.2] Cầu nối Promise giữa tool WebMCP (chạy ngoài React) và <ConsentDialog/>
+// [LAB5][Ex 3.2] Promise bridge between WebMCP tools (running outside React) and <ConsentDialog/>
 let listener = null;
 
 export function subscribeConsent(fn) {
@@ -11,7 +11,7 @@ export function subscribeConsent(fn) {
 export function requestConsent(message) {
   return new Promise((resolve) => {
     if (!listener) {
-      resolve(false); // không có UI để hỏi thì mặc định TỪ CHỐI
+      resolve(false); // no UI to ask → DENY by default
       return;
     }
     listener({ message, resolve });

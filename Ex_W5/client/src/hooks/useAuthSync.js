@@ -1,4 +1,4 @@
-// [LAB5][Ex 2.1] Đồng bộ trạng thái đăng nhập vào reducer — có unsubscribe khi unmount
+// [LAB5][Ex 2.1] Sync sign-in state into the reducer — unsubscribes on unmount
 import { useEffect } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../lib/firebase.js';
@@ -11,7 +11,7 @@ export function useAuthSync() {
     return onAuthStateChanged(auth, (user) => {
       dispatch({
         type: 'SET_USER',
-        payload: user ? { uid: user.uid, displayName: user.displayName ?? user.email ?? 'Người dùng' } : null,
+        payload: user ? { uid: user.uid, displayName: user.displayName ?? user.email ?? 'User' } : null,
       });
     });
   }, [dispatch]);

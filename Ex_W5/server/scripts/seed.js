@@ -1,4 +1,4 @@
-// [LAB5][Ex 1.2] Seed dữ liệu reels mẫu (video CC0 của MDN làm placeholder cho handcam)
+// [LAB5][Ex 1.2] Seed sample reels (MDN CC0 videos as placeholders for handcam footage)
 import mongoose from 'mongoose';
 import { EvidenceReel } from '../src/models/EvidenceReel.js';
 

@@ -1,4 +1,4 @@
-// [LAB5][Ex 3.2] Tool GHI dữ liệu sendSupportMessage — validate + làm sạch input, BẮT BUỘC người dùng đồng ý
+// [LAB5][Ex 3.2] MUTATING tool sendSupportMessage — validates + sanitizes input, user consent is REQUIRED
 import { useEffect } from 'react';
 import { ROOMS } from '../context/appReducer.js';
 import { useAppDispatch } from '../context/AppProvider.jsx';
@@ -16,7 +16,7 @@ export function useWebMcpChatTools() {
     () =>
       registerWebMcpTool({
         name: 'sendSupportMessage',
-        description: 'Đăng một tin nhắn ủng hộ/kháng nghị vào phòng chat công khai. Luôn yêu cầu người dùng xác nhận.',
+        description: 'Post a support/appeal message to a public chat room. Always requires user confirmation.',
         inputSchema: {
           type: 'object',
           properties: {
@@ -32,7 +32,7 @@ export function useWebMcpChatTools() {
           const message = sanitize(input?.message);
           if (!message) throw new Error('message must not be empty');
 
-          const ask = () => requestConsent(`Agent muốn đăng vào phòng “${room.name}”:\n\n${message}`);
+          const ask = () => requestConsent(`The agent wants to post in “${room.name}”:\n\n${message}`);
           const approved =
             typeof client?.requestUserInteraction === 'function'
               ? await client.requestUserInteraction(ask)
