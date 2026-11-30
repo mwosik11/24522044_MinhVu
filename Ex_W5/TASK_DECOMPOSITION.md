@@ -22,3 +22,4 @@
 | T-18 | README ánh xạ + AI_FAILURE_AUDIT                                | Docs         | —                                                | 18     |
 
 > Quy tắc: mỗi lần prompt AI chỉ cho đúng 1 dòng trong bảng.
+| T-19 | Dev-only WebMCP mock để kiểm thử tool khi trình duyệt chưa hỗ trợ | Ex 3.1 + 3.2 | __webmcp.call() + consent dialog | 19 |
