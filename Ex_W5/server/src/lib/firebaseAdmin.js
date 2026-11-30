@@ -1,0 +1,23 @@
+// [LAB5][Ex 2.2] Firebase Admin (modular) — khởi tạo lười từ process.env
+import { cert, getApps, initializeApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+
+function getAdminApp() {
+  const existing = getApps();
+  if (existing.length > 0) return existing[0];
+  const { FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY } = process.env;
+  if (!FIREBASE_PROJECT_ID || !FIREBASE_CLIENT_EMAIL || !FIREBASE_PRIVATE_KEY) {
+    throw new Error('Firebase Admin env vars missing (FIREBASE_PROJECT_ID / CLIENT_EMAIL / PRIVATE_KEY)');
+  }
+  return initializeApp({
+    credential: cert({
+      projectId: FIREBASE_PROJECT_ID,
+      clientEmail: FIREBASE_CLIENT_EMAIL,
+      privateKey: FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
+    }),
+  });
+}
+
+export function adminAuth() {
+  return getAuth(getAdminApp());
+}

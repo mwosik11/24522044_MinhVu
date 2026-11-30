@@ -1,7 +1,8 @@
-// [LAB5][Setup server] Express 5 app — CORS, JSON body limit, 404 + error handler tập trung
+// [LAB5][Setup server + Ex 1.2 + Ex 2.2] Express 5 app — CORS, JSON limit, routers, error handler
 import express from 'express';
 import cors from 'cors';
 import { reelsRouter } from './routes/reels.js';
+import { messagesRouter } from './routes/messages.js';
 
 export function createApp() {
   const app = express();
@@ -10,9 +11,9 @@ export function createApp() {
 
   app.get('/api/health', (req, res) => res.json({ ok: true }));
   app.use('/api/v2/reels', reelsRouter);
+  app.use('/api/v2/rooms', messagesRouter);
 
   app.use((req, res) => res.status(404).json({ error: 'Not found' }));
-  // Express 5 tự chuyển lỗi của async handler vào đây — không cần try/catch + next(err)
   app.use((err, req, res, _next) => {
     const status = err.status ?? (err.name === 'ValidationError' ? 400 : 500);
     if (status >= 500) console.error('[api]', err);
