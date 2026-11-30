@@ -2,6 +2,7 @@
 // Thay react-ticker (dead) + MUI v4 bằng CSS marquee + nút ngữ nghĩa
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { EndorseButton } from './EndorseButton.jsx'; 
 
 export function ReelCard({ reel }) {
   const containerRef = useRef(null);
@@ -63,6 +64,7 @@ export function ReelCard({ reel }) {
         <p>{reel.player} · {reel.stage}</p>
       </header>
       <footer className="reel__controls">
+        <EndorseButton reelId={reel._id} initialCount={reel.endorsements} />
         <button type="button" className="icon-btn" aria-pressed={isPlaying} aria-label="Phát hoặc tạm dừng reel" onClick={togglePlay}>
           {isPlaying ? <Pause aria-hidden="true" size={20} /> : <Play aria-hidden="true" size={20} />}
         </button>

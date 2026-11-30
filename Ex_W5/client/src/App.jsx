@@ -3,9 +3,11 @@ import { ThemeToggle } from './components/ThemeToggle.jsx';
 import { TabNav } from './components/TabNav.jsx';
 import { EvidenceGrid } from './components/EvidenceGrid.jsx';
 import { useAppState } from './context/AppProvider.jsx';
+import { ReelFeed } from './components/ReelFeed.jsx';
 
 const TABS = [
   { id: 'evidence', label: 'Sprint 1 · Bằng chứng', Panel: EvidenceGrid },
+  { id: 'reels', label: 'Sprint 2 · Reels', Panel: ReelFeed, flush: true },
 ];
 
 export function App() {
