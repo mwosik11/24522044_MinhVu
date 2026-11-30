@@ -1,7 +1,7 @@
 // [LAB5][Ex 0.2] Zero-effect derived pagination — fixes legacy React 8:
 // useState("") for an array, a second useEffect for slicing, index keys
 import { useMemo } from 'react';
-import { useAppState } from '../context/AppProvider.jsx';
+import { useAppState } from '../context/appContext.js';
 import { EvidenceCard } from './EvidenceCard.jsx';
 import { FilterBar } from './FilterBar.jsx';
 import { Pagination } from './Pagination.jsx';

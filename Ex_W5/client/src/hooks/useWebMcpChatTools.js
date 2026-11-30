@@ -1,7 +1,7 @@
 // [LAB5][Ex 3.2] MUTATING tool sendSupportMessage — validates + sanitizes input, user consent is REQUIRED
 import { useEffect } from 'react';
 import { ROOMS } from '../context/appReducer.js';
-import { useAppDispatch } from '../context/AppProvider.jsx';
+import { useAppDispatch } from '../context/appContext.js';
 import { postChatMessage } from '../lib/chatApi.js';
 import { requestConsent } from '../lib/consent.js';
 import { registerWebMcpTool } from '../lib/modelContext.js';

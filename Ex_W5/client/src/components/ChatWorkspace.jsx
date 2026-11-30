@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Menu, Send } from 'lucide-react';
 import { ROOMS } from '../context/appReducer.js';
-import { useAppDispatch, useAppState } from '../context/AppProvider.jsx';
+import { useAppDispatch, useAppState } from '../context/appContext.js';
 import { useRealtimeRoom } from '../hooks/useRealtimeRoom.js';
 import { useRoomHistory } from '../hooks/useRoomHistory.js';
 import { postChatMessage } from '../lib/chatApi.js';

@@ -1,5 +1,5 @@
 // [LAB5][Ex 0.2] Page navigation — receives derived numbers from the parent, only dispatches
-import { useAppDispatch } from '../context/AppProvider.jsx';
+import { useAppDispatch } from '../context/appContext.js';
 
 export function Pagination({ page, totalPages }) {
   const dispatch = useAppDispatch();

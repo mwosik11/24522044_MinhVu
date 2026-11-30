@@ -1,5 +1,5 @@
 // [LAB5][Sprint 1] Sprint tab bar — dispatches SET_TAB only
-import { useAppDispatch } from '../context/AppProvider.jsx';
+import { useAppDispatch } from '../context/appContext.js';
 
 export function TabNav({ tabs, activeTab }) {
   const dispatch = useAppDispatch();

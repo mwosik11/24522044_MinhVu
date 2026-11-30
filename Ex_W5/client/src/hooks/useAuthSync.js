@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../lib/firebase.js';
-import { useAppDispatch } from '../context/AppProvider.jsx';
+import { useAppDispatch } from '../context/appContext.js';
 
 export function useAuthSync() {
   const dispatch = useAppDispatch();

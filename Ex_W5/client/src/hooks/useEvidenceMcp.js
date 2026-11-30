@@ -1,6 +1,6 @@
 // [LAB5][Ex 3.1] READ-ONLY tool searchEvidenceClips — registered once, reads latest state via ref, removed on unmount
 import { useEffect, useRef } from 'react';
-import { useAppState } from '../context/AppProvider.jsx';
+import { useAppState } from '../context/appContext.js';
 import { registerWebMcpTool } from '../lib/modelContext.js';
 
 const PLAYERS = ['Himass', 'TanVuu'];

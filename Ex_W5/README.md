@@ -11,7 +11,7 @@ Monorepo: `client/` (React 19 + Vite) and `server/` (Express 5 + Mongoose 8).
 
 | Exercise | Scope | Files |
 |---|---|---|
-| **Ex 0.1** | Pure `useReducer` + Split Context, ThemeToggle | `client/src/context/appReducer.js`, `client/src/context/AppProvider.jsx`, `client/src/components/ThemeToggle.jsx`, `client/src/data/evidenceSeed.js` |
+| **Ex 0.1** | Pure `useReducer` + Split Context, ThemeToggle | `client/src/context/appReducer.js`, `client/src/context/AppProvider.jsx`, `client/src/context/appContext.js`, `client/src/components/ThemeToggle.jsx`, `client/src/data/evidenceSeed.js` |
 | **Ex 0.2** | Zero-effect derived pagination, container queries | `client/src/components/EvidenceGrid.jsx` (+ `.css`), `EvidenceCard.jsx`, `FilterBar.jsx`, `Pagination.jsx`, `client/src/styles/global.css` |
 | **Sprint 1** | Evidence Dashboard Shell | `client/src/App.jsx`, `client/src/components/TabNav.jsx` |
 | **Ex 1.1** | 60fps reels, IntersectionObserver, CSS marquee | `client/src/components/ReelFeed.jsx`, `ReelCard.jsx`, `client/src/styles/Reels.css`, `client/src/lib/api.js` |

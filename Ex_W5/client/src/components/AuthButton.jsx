@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { LogIn, LogOut } from 'lucide-react';
 import { signInWithPopup, signOut } from 'firebase/auth';
 import { auth, googleProvider, isFirebaseConfigured } from '../lib/firebase.js';
-import { useAppState } from '../context/AppProvider.jsx';
+import { useAppState } from '../context/appContext.js';
 
 export function AuthButton() {
   const { user } = useAppState();

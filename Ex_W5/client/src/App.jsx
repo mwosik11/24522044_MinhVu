@@ -8,7 +8,7 @@ import { ChatWorkspace } from './components/ChatWorkspace.jsx';
 import { AuthButton } from './components/AuthButton.jsx';
 import { AgentStatus } from './components/AgentStatus.jsx';
 import { ConsentDialog } from './components/ConsentDialog.jsx';
-import { useAppState } from './context/AppProvider.jsx';
+import { useAppState } from './context/appContext.js';
 import { useAuthSync } from './hooks/useAuthSync.js';
 import { useEvidenceMcp } from './hooks/useEvidenceMcp.js';
 import { useWebMcpChatTools } from './hooks/useWebMcpChatTools.js';

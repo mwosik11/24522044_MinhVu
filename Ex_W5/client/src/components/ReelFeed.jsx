@@ -10,7 +10,6 @@ export function ReelFeed() {
 
   useEffect(() => {
     const controller = new AbortController();
-    setView({ status: 'LOADING', data: null, error: null });
     getJSON('/api/v2/reels', { signal: controller.signal })
       .then((data) => setView({ status: 'SUCCESS', data, error: null }))
       .catch((err) => {
@@ -19,6 +18,12 @@ export function ReelFeed() {
       });
     return () => controller.abort();
   }, [retryTick]);
+
+  // Reset to LOADING in the event handler (not inside the effect) to avoid a cascading render
+  const retry = () => {
+    setView({ status: 'LOADING', data: null, error: null });
+    setRetryTick((t) => t + 1);
+  };
 
   if (view.status === 'LOADING') {
     return (
@@ -32,7 +37,7 @@ export function ReelFeed() {
       <section className="reel-feed state-panel" role="alert">
         <p className="error-text">Could not load reels: {view.error}</p>
         <p>Make sure the server is running (<code>npm run dev</code>) and you have run <code>npm run seed</code>.</p>
-        <button type="button" className="btn" onClick={() => setRetryTick((t) => t + 1)}>Retry</button>
+        <button type="button" className="btn" onClick={retry}>Retry</button>
       </section>
     );
   }

@@ -2,7 +2,7 @@
 // Legacy fixes: class= → className, inverted toggle, side effect inside reducer
 import { memo } from 'react';
 import { SunMoon } from 'lucide-react';
-import { useAppDispatch } from '../context/AppProvider.jsx';
+import { useAppDispatch } from '../context/appContext.js';
 
 export const ThemeToggle = memo(function ThemeToggle() {
   const dispatch = useAppDispatch();

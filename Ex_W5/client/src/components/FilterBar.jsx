@@ -1,5 +1,5 @@
 // [LAB5][Ex 0.2] Player filter — dispatches SET_FILTER (the reducer resets page to 1)
-import { useAppDispatch } from '../context/AppProvider.jsx';
+import { useAppDispatch } from '../context/appContext.js';
 
 const TAGS = [
   { value: '', label: 'All' },

@@ -2,7 +2,7 @@
 // deps are ONLY [roomId, dispatch] (never messages) + cleanup unbind_all → unsubscribe → disconnect
 import { useEffect } from 'react';
 import Pusher from 'pusher-js';
-import { useAppDispatch } from '../context/AppProvider.jsx';
+import { useAppDispatch } from '../context/appContext.js';
 
 export const CHAT_EVENT = 'chat-message'; // must match server/src/realtime/pusher.js
 
