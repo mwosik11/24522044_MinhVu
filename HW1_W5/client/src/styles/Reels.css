@@ -1,0 +1,202 @@
+/* ===== Vertical reels feed: 100dvh + scroll-snap ===== */
+.reels-feed {
+  height: 100dvh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  background: #000;
+}
+
+.reels-feed--center {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.feed-alert {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.reel {
+  position: relative;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Zero CLS: video fills the frame with object-fit: cover (fill would distort the image) */
+.reel__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel--skeleton {
+  display: grid;
+  place-items: center;
+  color: #cbd5e1;
+  background: linear-gradient(90deg, #0f172a 25%, #1e293b 50%, #0f172a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* ===== Overlay (always light text on a dark scrim → enough contrast in either theme) ===== */
+.reel__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  gap: 0.5rem;
+  padding: 3rem 1rem 1.25rem;
+  color: #f8fafc;
+  background: linear-gradient(to top, rgb(2 6 23 / 0.92) 55%, rgb(2 6 23 / 0));
+}
+
+.reel__title {
+  font-size: clamp(1rem, 0.9rem + 0.8vw, 1.35rem);
+  line-height: 1.3;
+}
+
+.reel__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  font-size: 0.8rem;
+}
+
+.reel__tags li {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.85);
+  border: 1px solid #334155;
+}
+
+.reel__tags .tag--warn {
+  background: #713f12;
+  border-color: #a16207;
+  color: #fef9c3;
+}
+
+.reel__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.reel__controls .icon-btn {
+  background: rgb(15 23 42 / 0.85);
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+.reel__controls .icon-btn[aria-pressed='true'] {
+  border-color: #f5b400;
+}
+
+.endorse .btn--primary {
+  background: #f5b400;
+  color: #111827;
+}
+
+.endorse .btn[aria-pressed='true'] {
+  background: #14532d;
+  color: #dcfce7;
+}
+
+/* ===== Recoil Telemetry HUD ===== */
+.hud {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  min-width: 9.5rem;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #f8fafc;
+  background: rgb(2 6 23 / 0.8);
+  border: 1px solid #334155;
+  border-radius: var(--radius);
+  backdrop-filter: blur(4px);
+}
+
+.hud__badge {
+  justify-self: start;
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+
+.hud__badge--nominal { background: #14532d; color: #dcfce7; }
+.hud__badge--marginal { background: #713f12; color: #fef9c3; }
+.hud__badge--desync { background: #7f1d1d; color: #fee2e2; }
+
+.hud__metrics {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.hud__metrics div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hud__metrics dt {
+  color: #b6c2d6;
+}
+
+/* ===== GPU-accelerated ticker (pure-CSS marquee) ===== */
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  color: #fde68a;
+}
+
+.ticker__track {
+  display: inline-flex;
+  will-change: transform;
+  animation: marquee 18s linear infinite;
+}
+
+.ticker__track span {
+  padding-right: 3rem; /* gap between the two copies — trailing whitespace in a flex item is trimmed */
+}
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ===== WCAG 2.2: respect prefers-reduced-motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track,
+  .reel--skeleton {
+    animation: none;
+    transform: none;
+  }
+
+  .reels-feed {
+    scroll-behavior: auto;
+  }
+}
