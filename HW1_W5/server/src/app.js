@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import { reelsRouter } from './routes/reels.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 
 export function createApp({ clientOrigin }) {
@@ -13,6 +14,7 @@ export function createApp({ clientOrigin }) {
   app.use(express.json({ limit: '10kb' }));
 
   app.get('/api/health', (req, res) => res.json({ ok: true, uptimeSec: Math.round(process.uptime()) }));
+  app.use('/api/v2/reels', reelsRouter);
 
   app.use(notFound);
   app.use(errorHandler);
