@@ -1,0 +1,21 @@
+# S3T Rooms — multi-room real-time chat
+
+> UIT S3T Lab 5, HW3. Two chat rooms behind Google sign-in: "Community Appeal Hub" (#JusticeForHimassTanVuu evidence verification) and "Hen Ho Nhung Khong Yeu" (Khiem & Huong Giang tactical debate). Messages are stored in MongoDB and pushed live through Pusher private channels by a MongoDB Change Stream.
+
+## WebMCP tool
+
+- sendSupportMessage (readOnlyHint: false, consequentialHint: true): posts a message as the signed-in user, labelled "via AI agent". Input: { roomId: "appeal-hub" | "hen-ho", messageContent: string (1–1000 chars) }. Unknown keys are rejected. Registered only while a user is signed in.
+
+## Endpoints
+
+- GET /api/v2/rooms: public room directory
+- GET /api/v2/rooms/{roomId}/messages?before=&limit=: history (Bearer Firebase ID token required)
+- POST /api/v2/rooms/{roomId}/messages: post a message (Bearer token required; identity is taken from the token)
+- POST /api/pusher/auth: private-channel authorization (Bearer token required)
+
+## Safety policies
+
+- Mutation restriction: every agent message requires explicit human approval in an on-page dialog; declined requests post nothing.
+- Authentication: all reads and writes of messages need a valid Firebase ID token (HTTP 401 otherwise).
+- Rate limits: 120 reads and 30 messages per minute per IP.
+- Untrusted content: message text is sanitized (HTML, control and invisible characters removed) server-side and rendered as plain text.

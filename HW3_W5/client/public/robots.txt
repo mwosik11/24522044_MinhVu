@@ -1,0 +1,16 @@
+# Crawler policy for S3T Rooms (UIT S3T Lab 5, HW3)
+# Agent directory and policies: /llms.txt
+
+# AI training crawlers: no access (chat messages must not end up in training sets)
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: anthropic-ai
+User-agent: ClaudeBot
+Disallow: /
+
+# Everyone else: the landing page and the agent directory, never the API
+User-agent: *
+Allow: /$
+Allow: /llms.txt
+Disallow: /api/
