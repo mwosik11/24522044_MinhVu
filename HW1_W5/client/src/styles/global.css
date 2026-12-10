@@ -229,6 +229,7 @@ select {
 }
 
 .filter-bar__count {
+  min-height: 1.5em; /* reserve one line so the sidebar height never changes (CLS) */
   font-size: 0.9rem;
   color: var(--text-muted);
 }

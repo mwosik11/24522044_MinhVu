@@ -43,8 +43,8 @@ export function ReelsFeed() {
 
   return (
     <section id="feed" className="reels-feed" aria-label="Evidence reels" tabIndex={-1}>
-      {visibleReels.map((reel) => (
-        <ReelCard key={reel._id} reel={reel} />
+      {visibleReels.map((reel, index) => (
+        <ReelCard key={reel._id} reel={reel} isFirst={index === 0} />
       ))}
     </section>
   )

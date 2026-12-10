@@ -46,7 +46,12 @@ export function FilterBar() {
       </button>
 
       <output className="filter-bar__count" role="status" aria-live="polite">
-        {feed.status === 'SUCCESS' ? `Showing ${visibleCount}/${feed.items.length} clips` : ''}
+        {/* Always render text so the line keeps its height → no layout shift (CLS) when data arrives */}
+        {feed.status === 'SUCCESS'
+          ? `Showing ${visibleCount}/${feed.items.length} clips`
+          : feed.status === 'ERROR'
+            ? 'Clips unavailable'
+            : 'Loading clips…'}
       </output>
     </form>
   )

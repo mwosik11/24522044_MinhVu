@@ -3,7 +3,7 @@ import { RecoilTelemetryHud } from './RecoilTelemetryHud.jsx'
 import { TelemetryTicker } from './TelemetryTicker.jsx'
 import { EndorseButton } from './EndorseButton.jsx'
 
-export function ReelCard({ reel }) {
+export function ReelCard({ reel, isFirst = false }) {
   const containerRef = useRef(null)
   const videoRef = useRef(null)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -64,7 +64,7 @@ export function ReelCard({ reel }) {
         muted={isMuted}
         loop
         playsInline
-        preload="metadata"
+        preload={isFirst ? 'metadata' : 'none'}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
