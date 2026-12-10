@@ -1,11 +1,13 @@
 import { useMemo } from 'react'
 import { useAppDispatch, useAppState } from '../context/useApp.js'
 import { selectVisibleReels } from '../context/selectors.js'
+import { useReelsFeed } from '../hooks/useReelsFeed.js'
 import { ReelCard } from './ReelCard.jsx'
 
 export function ReelsFeed() {
   const { feed, filters } = useAppState()
   const dispatch = useAppDispatch()
+  useReelsFeed(feed.reloadToken)
 
   // Zero-effect derived filtering: filter during render, memoized on [items, filters]
   const visibleReels = useMemo(() => selectVisibleReels(feed.items, filters), [feed.items, filters])

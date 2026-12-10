@@ -24,12 +24,12 @@
 - **Detection:** Zoomed screenshot of the ticker line.
 - **Fix:** Remove the trailing whitespace from the text and give each `span` `padding-right: 3rem`.
 
-## Failure #04 — (fill in your own)
-- **Prompt:**
-- **AI code:**
-- **Root cause:**
-- **Detection:**
-- **Fix:**
+## Failure #04 — Split Context did not stop ThemeToggle from re-rendering
+- **Prompt:** "Split state/dispatch contexts so ThemeToggle never re-renders on filter changes."
+- **AI code:** `App` called `useAppState()` to read `feed.reloadToken` for `useReelsFeed`, and rendered `<ThemeToggle />` as a child.
+- **Root cause:** Split Context only prevents re-renders *caused by context*. Because `App` subscribed to the state context, every filter change re-rendered `App`, and a parent re-render re-renders all of its children — including the dispatch-only `ThemeToggle`.
+- **Detection:** React DevTools Profiler → ThemeToggle "Rendered at" 2s / 2.7s / 3.4s (once per filter click); "Why did this render?" → "The parent component rendered". Render counter: 8 renders during 4 filter changes (StrictMode dev).
+- **Fix:** Moved `useReelsFeed(feed.reloadToken)` from `App` into `ReelsFeed` (the component that owns the feed). `App` no longer reads state → ThemeToggle renders 0 times on filter changes.
 
 ## Common Lab 5 hallucinations checklist (use when reviewing AI code)
 - [ ] `useEffect` used for filtering/pagination instead of derived state
