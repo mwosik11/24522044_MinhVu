@@ -1,9 +1,16 @@
 import { env } from './config/env.js';
 import { connectDb } from './config/db.js';
+import { createTokenVerifier } from './config/firebaseAdmin.js';
 import { createApp } from './app.js';
+import { Message } from './models/Message.js';
 
 await connectDb(env.mongoUri);
-const app = createApp({ clientOrigins: env.clientOrigins });
+await Message.init();
+
+const app = createApp({
+  clientOrigins: env.clientOrigins,
+  verifyIdToken: createTokenVerifier(env.firebaseProjectId),
+});
 
 // Express 5: listen errors (e.g. EADDRINUSE) are passed to this callback.
 app.listen(env.port, (error) => {
