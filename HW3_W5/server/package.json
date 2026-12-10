@@ -1,0 +1,21 @@
+{
+  "name": "hw3-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "firebase-admin": "^13.10.0",
+    "mongoose": "^8.24.13",
+    "pusher": "^5.3.4",
+    "zod": "^4.6.7"
+  }
+}
