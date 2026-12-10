@@ -4,6 +4,7 @@ import { reelsRouter } from './routes/reels.js';
 import { caseRouter } from './routes/case.js';
 import { readLimiter, writeLimiter } from './middleware/rateLimits.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
+import { appealsRouter } from './routes/appeals.js';
 
 export function createApp({ clientOrigin }) {
   const app = express();
@@ -21,6 +22,7 @@ export function createApp({ clientOrigin }) {
   app.use('/api/v2', (req, res, next) => (req.method === 'GET' ? readLimiter : writeLimiter)(req, res, next))
   app.use('/api/v2/reels', reelsRouter);
   app.use('/api/v2/case', caseRouter);;
+  app.use('/api/v2/appeals', appealsRouter);
 
   app.use(notFound);
   app.use(errorHandler);
