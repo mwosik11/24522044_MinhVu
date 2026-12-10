@@ -4,8 +4,8 @@ Lab 5 · UIT S3T. Two rooms behind Google sign-in — **Community Appeal Hub** (
 verification) and **Hen Ho Nhung Khong Yeu** (Khiem & Huong Giang tactical debate).
 
 ## Live deployment
-- Client: `https://<your-app>.vercel.app`  ← fill in after deploying
-- API: `https://<your-api>.onrender.com/api/health`
+- Client: https://hw3-chat-minhvu.vercel.app
+- API: https://hw3-chat-minhvu.onrender.com/api/health
 
 ## Architecture
 ```
