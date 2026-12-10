@@ -1,0 +1,245 @@
+/* ===== Design tokens (shared look with HW1/HW2) ===== */
+:root {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --surface-2: #161f30;
+  --border: #263450;
+  --text: #f8fafc;
+  --text-muted: #b6c2d6; /* >= 4.5:1 contrast on --surface and --surface-2 */
+  --accent: #f5b400;
+  --accent-text: #111827;
+  --focus: #38bdf8;
+  --ok: #86efac;
+  --danger: #fca5a5;
+  --radius: 12px;
+  --touch: 44px; /* WCAG 2.2 AA target size */
+  --header-h: 64px;
+}
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+a {
+  color: var(--focus);
+}
+
+code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* ===== Header ===== */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--header-h);
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: nowrap; /* one row at every width → stable height, no layout shift */
+}
+
+.app-header h1 {
+  font-size: 1.2rem;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.auth-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.auth-bar__btn {
+  min-width: 11.5rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .auth-bar__name {
+    display: none; /* the avatar + Sign out button are enough on small screens */
+  }
+}
+
+.auth-bar__name {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar {
+  border-radius: 50%;
+}
+
+.connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.connection__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.connection--connected .connection__dot { background: var(--ok); }
+.connection--connecting .connection__dot,
+.connection--unavailable .connection__dot { background: var(--accent); }
+
+/* ===== Buttons ===== */
+.btn {
+  min-height: var(--touch);
+  min-width: var(--touch);
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+/* ===== Signed-out / loading gate ===== */
+.gate {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  max-width: 60ch;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+.gate p {
+  color: var(--text-muted);
+}
+
+.note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ===== Consent dialog ===== */
+.consent {
+  margin: auto;
+  width: min(520px, calc(100vw - 2rem));
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.consent:not([open]) {
+  display: none;
+}
+
+.consent::backdrop {
+  background: rgb(2 6 23 / 0.75);
+}
+
+.consent__payload {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background: var(--surface-2);
+  border-radius: 8px;
+}
+
+.consent__payload dt {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.consent__text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.consent__actions {
+  list-style: none;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
