@@ -1,17 +1,22 @@
 {
-  "name": "ex0-w6",
+  "name": "lab6-ex0-react19-hygiene",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
-  },
+  "dev": "vite",
+  "build": "tsc -b && vite build",
+  "typecheck": "tsc -b",
+  "lint": "oxlint",
+  "test": "vitest run",
+  "preview": "vite preview"
+},
   "dependencies": {
+    "firebase": "^13.5.0",
+    "pusher-js": "^8.6.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -28,6 +33,7 @@
     "globals": "^17.14.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }
