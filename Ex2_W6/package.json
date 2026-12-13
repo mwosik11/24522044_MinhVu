@@ -1,0 +1,37 @@
+{
+    "name": "lab6-ex2-mcp-audit-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "mcp:stdio": "tsx src/stdio.ts",
+    "mcp:http": "tsx src/http.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts",
+    "agent": "tsx --env-file=.env src/agent/run.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.139",
+    "@ai-sdk/mcp": "^2.0.115",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "ai": "^7.1.5",
+    "ignore": "^7.0.17",
+    "typescript": "~6.0.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "tsx": "^4.23.16",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
