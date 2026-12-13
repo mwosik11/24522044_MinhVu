@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     // Express 5 API will run on port 5000 (Exercise 1.2)
-    proxy: { '/api': 'http://localhost:5000' },
+    proxy: { '/api': 'http://localhost:5001' },
   },
   test: {
     environment: 'node',
