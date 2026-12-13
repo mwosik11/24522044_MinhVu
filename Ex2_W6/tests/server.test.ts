@@ -51,6 +51,15 @@ describe('mcp-audit-server', () => {
     expect(report.findings).toContainEqual(expect.objectContaining({ rule: 'clickable-non-interactive', line: 4 }))
   })
 
+  it('repeats the findings as JSON in the text block (hosts may forward only `content`)', async () => {
+    const root = await createWorkspace({ 'src/PostActions.tsx': LEGACY_COMPONENT })
+    const result = await (await connect(root)).callTool({ name: 'audit_wcag_buttons', arguments: { dir: 'src' } })
+    const [block] = result.content as Array<{ type: string; text: string }>
+
+    expect(block?.text).toContain('"file": "src/PostActions.tsx"')
+    expect(block?.text).toContain('"line": 4')
+  })
+
   it('returns isError (not a crash) for path traversal, so the LLM can self-correct', async () => {
     const result = await (await connect(await createWorkspace({}))).callTool({
       name: 'check_env_leaks',

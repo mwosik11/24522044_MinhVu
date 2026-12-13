@@ -71,6 +71,23 @@ describe('QA agent ↔ real MCP server over stdio', () => {
   })
 })
 
+describe('what the model actually sees', () => {
+  it('receives the real file and line of each finding, not just a summary', async () => {
+    const root = await createWorkspace({ 'src/PostActions.tsx': LEGACY_COMPONENT })
+    toolset = await connectToolset({ workspaceRoot: root })
+    const model = new MockLanguageModelV4({
+      doGenerate: [callTool('c1', 'audit_wcag_buttons', { dir: 'src' }), answer('done')],
+    })
+
+    await createQaAgent({ model, tools: toolset.tools }).generate({ prompt: 'Audit' })
+
+    // Second model call = the prompt that contains the tool result
+    const promptSeenByModel = JSON.stringify(model.doGenerateCalls[1]?.prompt)
+    expect(promptSeenByModel).toContain('src/PostActions.tsx')
+    expect(promptSeenByModel).toContain('clickable-non-interactive')
+  })
+})
+
 describe('pickTools', () => {
   it('drops every browser tool that is not allow-listed', () => {
     const fake = { browser_snapshot: {}, browser_click: {}, browser_run_code_unsafe: {} }

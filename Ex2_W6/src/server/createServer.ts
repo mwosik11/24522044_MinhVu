@@ -52,6 +52,18 @@ function toolError(error: unknown) {
   return { isError: true, content: [{ type: 'text' as const, text: message }] }
 }
 
+/**
+ * Returns the report twice: `structuredContent` for programmatic clients and the same JSON
+ * inside the text block. Many hosts (e.g. @ai-sdk/mcp) forward ONLY `content` to the model,
+ * so a summary-only text would hide every file/line and invite the LLM to guess.
+ */
+function jsonResult<T extends Record<string, unknown>>(summary: string, report: T) {
+  return {
+    content: [{ type: 'text' as const, text: `${summary}\n${JSON.stringify(report, null, 2)}` }],
+    structuredContent: report,
+  }
+}
+
 /** Factory: a fresh server per stdio connection or per stateless HTTP request. */
 export function createAuditServer({ root }: AuditServerOptions): McpServer {
   const server = new McpServer({ name: 'mcp-audit-server', version: '2.0.0' })
@@ -72,7 +84,7 @@ export function createAuditServer({ root }: AuditServerOptions): McpServer {
       try {
         const report = await scanSecrets(root, dir)
         const summary = `${report.findings.length} leak(s), ${report.unignoredEnvFiles.length} unignored .env file(s) in ${report.scannedFiles} file(s)`
-        return { content: [{ type: 'text', text: summary }], structuredContent: report }
+        return jsonResult(summary, report)
       } catch (error) {
         return toolError(error)
       }
@@ -95,7 +107,7 @@ export function createAuditServer({ root }: AuditServerOptions): McpServer {
       try {
         const report = await auditWcagButtons(root, dir)
         const summary = `${report.findings.length} accessibility issue(s) in ${report.scannedFiles} component file(s)`
-        return { content: [{ type: 'text', text: summary }], structuredContent: report }
+        return jsonResult(summary, report)
       } catch (error) {
         return toolError(error)
       }
@@ -117,10 +129,7 @@ export function createAuditServer({ root }: AuditServerOptions): McpServer {
       log(`apply_a11y_patch file=${file} line=${line}`)
       try {
         const result = await applyA11yPatch(root, file, line)
-        return {
-          content: [{ type: 'text', text: `Patched ${result.file}:${result.line}` }],
-          structuredContent: result,
-        }
+        return jsonResult(`Patched ${result.file}:${result.line}`, result)
       } catch (error) {
         return toolError(error)
       }
