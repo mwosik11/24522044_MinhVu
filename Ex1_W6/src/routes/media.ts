@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { Router, type RequestHandler } from 'express'
-import { EXTENSION_BY_TYPE } from '../lib/imageSignature.js'
+import { HttpError } from '../lib/httpError.js'
+import { detectImageType, EXTENSION_BY_TYPE } from '../lib/imageSignature.js'
+import { avatarUpload } from '../middleware/avatarUpload.js'
 import { currentUser } from '../middleware/requireAuth.js'
 import { SignRequestSchema } from '../schemas/media.js'
 import type { MediaStorage } from '../types/domain.js'
@@ -23,6 +25,22 @@ export function createMediaRouter({ auth, storage }: MediaRouterDeps): Router {
     const signed = await storage.signUpload({ key, contentType: mimeType, contentLength: size })
 
     res.json(signed)
+  })
+
+  // auth runs BEFORE multer: anonymous requests are rejected without reading the body
+  router.post('/avatar', auth, avatarUpload.single('avatar'), async (req, res) => {
+    const user = currentUser(req)
+    const file = req.file
+    if (!file) throw new HttpError(400, 'FILE_REQUIRED', 'Form field "avatar" must contain an image')
+
+    const detected = detectImageType(file.buffer)
+    if (!detected || detected !== file.mimetype) {
+      throw new HttpError(400, 'SIGNATURE_MISMATCH', 'File content does not match its declared image type')
+    }
+
+    const key = `avatars/${user.uid}/${randomUUID()}.${EXTENSION_BY_TYPE[detected]}`
+    const avatarUrl = await storage.putObject({ key, body: file.buffer, contentType: detected })
+    res.status(201).json({ avatarUrl })
   })
 
   return router
