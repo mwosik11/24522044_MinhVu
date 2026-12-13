@@ -10,5 +10,6 @@ export default defineConfig({
     // Playwright specs live in e2e/ and must never be picked up by Vitest
     exclude: ['e2e/**', 'node_modules/**'],
     restoreMocks: true,
+    unstubGlobals: true,
   },
 })
