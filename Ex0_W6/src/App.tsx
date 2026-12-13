@@ -1,11 +1,39 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useReducer, useState } from 'react'
 import { AuthDialog, type AuthMode } from './components/AuthDialog'
+import { Feed } from './components/Feed'
+import { PostComposer } from './components/PostComposer'
+import { feedReducer, initialFeedState } from './features/feed/feedReducer'
 import { useAuth } from './hooks/useAuth'
+import { usePusherDelta } from './hooks/usePusherDelta'
+import { fetchPosts } from './lib/api'
 import { logout } from './lib/authService'
+import type { Post } from './schemas/post'
 
 export default function App() {
   const auth = useAuth()
+  const [feed, dispatch] = useReducer(feedReducer, initialFeedState)
+  const [retryTick, setRetryTick] = useState(0)
   const [dialogMode, setDialogMode] = useState<AuthMode | null>(null)
+
+  // Initial feed load (once, or when the user presses "Retry")
+  useEffect(() => {
+    const controller = new AbortController()
+    dispatch({ type: 'FETCH_START' })
+    fetchPosts(controller.signal)
+      .then((posts) => dispatch({ type: 'FETCH_SUCCESS', posts }))
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) return
+        dispatch({ type: 'FETCH_ERROR', error: err instanceof Error ? err.message : 'Unknown error' })
+      })
+    return () => controller.abort()
+  }, [retryTick])
+
+  // Afterwards only realtime deltas are merged — no full refetch
+  usePusherDelta('posts', dispatch)
+
+  const handleCreated = useCallback((post: Post) => {
+    dispatch({ type: 'POST_UPSERTED', post })
+  }, [])
 
   return (
     <>
@@ -31,7 +59,8 @@ export default function App() {
       </header>
 
       <main id="main" className="app-main">
-        <p>The evidence feed arrives in Exercise 0.2.</p>
+        {auth.status === 'signed-in' && <PostComposer user={auth.user} onCreated={handleCreated} />}
+        <Feed state={feed} onRetry={() => setRetryTick((t) => t + 1)} />
       </main>
 
       {dialogMode && (
