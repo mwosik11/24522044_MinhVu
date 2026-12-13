@@ -1,6 +1,8 @@
 import cors from 'cors'
 import express, { type Express } from 'express'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
+import { requireAuth } from './middleware/requireAuth.js'
+import { createMediaRouter } from './routes/media.js'
 import type { MediaStorage, PostRepository, TokenVerifier } from './types/domain.js'
 
 /** Every external system is injected, so tests run without Firebase, R2 or MongoDB. */
@@ -22,6 +24,9 @@ export function createApp(deps: AppDeps): Express {
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' })
   })
+
+  const auth = requireAuth(deps.verifyToken)
+  app.use('/api/v2/media', createMediaRouter({ auth, storage: deps.storage }))
 
   app.use(notFound)
   app.use(errorHandler)
