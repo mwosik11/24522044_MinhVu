@@ -59,3 +59,36 @@ describe('buildStreakReport', () => {
     expect(() => buildStreakReport(season)).not.toThrow()
   })
 })
+
+describe('buildStreakReport — match order', () => {
+  it('regression: a result recorded late for an earlier date does not end the current streak', () => {
+    // A fixture played in August is entered after three September losses
+    const win = match('3-0', { id: 'late', kickoff: '2026-08-01' })
+    const losses = [
+      match('0-1', { kickoff: '2026-09-05' }),
+      match('0-2', { kickoff: '2026-09-12' }),
+      match('1-2', { kickoff: '2026-09-19' }),
+    ]
+
+    const report = buildStreakReport([...losses, win])
+
+    expect(report.currentLosing).toBe(3)
+    expect(report.currentWinless).toBe(3)
+    expect(report.form.map((entry) => entry.id).at(0)).toBe('late')
+  })
+
+  it('regression: the longest streak is measured in kickoff order, not entry order', () => {
+    const report = buildStreakReport([
+      match('0-1', { kickoff: '2026-09-01' }),
+      match('2-0', { kickoff: '2026-09-15' }),
+      match('0-1', { kickoff: '2026-09-08' }),
+    ])
+    expect(report.longestLosing).toBe(2)
+  })
+
+  it('breaks kickoff ties by id so the result is deterministic', () => {
+    const a = match('0-1', { id: 'a', kickoff: '2026-09-01' })
+    const b = match('1-0', { id: 'b', kickoff: '2026-09-01' })
+    expect(buildStreakReport([b, a])).toEqual(buildStreakReport([a, b]))
+  })
+})

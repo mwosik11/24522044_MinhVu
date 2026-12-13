@@ -1,4 +1,5 @@
 import { type Match, resultOf } from '../domain/match.ts'
+import { byKickoff } from '../domain/streak.ts'
 import { formatKickoff } from '../lib/formatDate.ts'
 import { ResultBadge } from './ResultBadge.tsx'
 
@@ -7,9 +8,7 @@ interface MatchTableProps {
 }
 
 export function MatchTable({ matches }: MatchTableProps) {
-  const newestFirst = matches.toSorted(
-    (a, b) => b.kickoff.localeCompare(a.kickoff) || b.id.localeCompare(a.id),
-  )
+    const newestFirst = matches.toSorted((a, b) => byKickoff(b, a))
 
   return (
     <section className="card">

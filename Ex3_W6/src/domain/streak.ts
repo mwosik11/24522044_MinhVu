@@ -20,8 +20,15 @@ export interface StreakReport {
 
 export const FORM_LENGTH = 5
 
+/** Chronological order: kickoff date first, then id so equal dates stay deterministic. */
+export function byKickoff(a: Match, b: Match): number {
+  return a.kickoff.localeCompare(b.kickoff) || a.id.localeCompare(b.id)
+}
+
 export function buildStreakReport(matches: readonly Match[]): StreakReport {
-  const results = matches.map(resultOf)
+  // Entry order is not match order: a result can be recorded late for an earlier date
+  const chronological = matches.toSorted(byKickoff)
+  const results = chronological.map(resultOf)
 
   const record: Record<Result, number> = { W: 0, D: 0, L: 0 }
   let run = 0
@@ -38,8 +45,7 @@ export function buildStreakReport(matches: readonly Match[]): StreakReport {
     currentLosing: trailingCount(results, (result) => result === 'L'),
     longestLosing,
     currentWinless: trailingCount(results, (result) => result !== 'W'),
-    form: matches.slice(-FORM_LENGTH).map((match) => ({ id: match.id, result: resultOf(match) })),
-  }
+    form: chronological.slice(-FORM_LENGTH).map((match) => ({ id: match.id, result: resultOf(match) })),  }
 }
 
 function trailingCount(results: readonly Result[], matches: (result: Result) => boolean): number {
