@@ -1,0 +1,95 @@
+# Quality gates for Lab 6 · Exercise 3 (Ex3_W6).
+# GitHub only reads workflows from the repository root, so this file lives in
+# Practical_Web/.github/workflows/ but is scoped to the Ex3_W6 folder:
+# it triggers only on Ex3_W6 changes and every `run` step executes inside it.
+name: Ex3 CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Ex3_W6/**'
+      - '.github/workflows/ex3-ci.yml'
+  pull_request:
+    paths:
+      - 'Ex3_W6/**'
+      - '.github/workflows/ex3-ci.yml'
+  workflow_dispatch:
+
+# Least privilege: the jobs only need to read the code
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older, now-irrelevant run
+concurrency:
+  group: ex3-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: Ex3_W6
+
+jobs:
+  quality:
+    name: Typecheck, lint, unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Ex3_W6/package-lock.json
+
+      - name: Install exact dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint (zero warnings)
+        run: npm run lint
+
+      - name: Unit and component tests
+        run: npm test
+
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  e2e:
+    name: Playwright E2E and axe
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Ex3_W6/package-lock.json
+
+      - name: Install exact dependencies
+        run: npm ci
+
+      - name: Install Chromium and its system libraries
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end and accessibility tests
+        run: npm run e2e
+
+      # `uses` steps ignore defaults.run, so the path starts at the repo root
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: ex3-playwright-report
+          path: Ex3_W6/playwright-report/
+          retention-days: 14
