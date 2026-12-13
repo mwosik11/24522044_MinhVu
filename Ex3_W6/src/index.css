@@ -43,3 +43,137 @@ h1 {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.masthead {
+  margin-bottom: 1.5rem;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.error {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--loss);
+  background: #fdecec;
+  color: var(--loss);
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.stat {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.stat dt {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.stat-alert {
+  border-color: var(--loss);
+}
+
+.stat-alert dd {
+  color: var(--loss);
+}
+
+/* Result badges: the word or letter is always shown, colour is only a hint */
+.badge {
+  display: inline-block;
+  min-width: 2rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+}
+
+.badge-W {
+  background: var(--win);
+}
+
+.badge-D {
+  background: var(--draw);
+}
+
+.badge-L {
+  background: var(--loss);
+}
+
+.form-guide {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Results table */
+.results {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.results caption {
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.results th,
+.results td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.results tbody th {
+  font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

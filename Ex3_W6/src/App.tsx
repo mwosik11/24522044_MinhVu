@@ -1,8 +1,32 @@
+import { MatchTable } from './components/MatchTable.tsx'
+import { StreakSummary } from './components/StreakSummary.tsx'
+import { buildStreakReport } from './domain/streak.ts'
+import { useMatches } from './features/matches/useMatches.ts'
+
 export default function App() {
+  const { state } = useMatches()
+
   return (
     <main className="page">
-      <h1>Man Dan FC — Streak Tracker</h1>
-      <p>Scaffold ready. Domain logic and UI arrive in the next commits.</p>
+      <header className="masthead">
+        <h1>Man Dan FC — Streak Tracker</h1>
+        <p className="tagline">Every result, every streak, validated end to end.</p>
+      </header>
+
+      {state.status === 'loading' && <p>Loading results…</p>}
+
+      {state.status === 'error' && (
+        <p className="error" role="alert">
+          Could not load results. {state.message}
+        </p>
+      )}
+
+      {state.status === 'ready' && (
+        <>
+          <StreakSummary report={buildStreakReport(state.matches)} />
+          <MatchTable matches={state.matches} />
+        </>
+      )}
     </main>
   )
 }

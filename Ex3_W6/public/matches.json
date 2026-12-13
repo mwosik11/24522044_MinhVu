@@ -1,0 +1,9 @@
+[
+  { "id": "m01", "kickoff": "2026-08-15", "opponent": "Riverside Rovers", "venue": "home", "goalsFor": 1, "goalsAgainst": 1 },
+  { "id": "m02", "kickoff": "2026-08-22", "opponent": "Harbor City", "venue": "away", "goalsFor": 0, "goalsAgainst": 2 },
+  { "id": "m03", "kickoff": "2026-08-29", "opponent": "Northgate United", "venue": "home", "goalsFor": 2, "goalsAgainst": 1 },
+  { "id": "m04", "kickoff": "2026-09-05", "opponent": "Eastbrook Athletic", "venue": "away", "goalsFor": 0, "goalsAgainst": 3 },
+  { "id": "m05", "kickoff": "2026-09-12", "opponent": "Kingsway Town", "venue": "home", "goalsFor": 1, "goalsAgainst": 2 },
+  { "id": "m06", "kickoff": "2026-09-19", "opponent": "Westfield Wanderers", "venue": "away", "goalsFor": 0, "goalsAgainst": 1 },
+  { "id": "m07", "kickoff": "2026-09-26", "opponent": "Ashford Albion", "venue": "home", "goalsFor": 2, "goalsAgainst": 4 }
+]
