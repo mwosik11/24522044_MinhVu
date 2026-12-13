@@ -1,10 +1,11 @@
+import { AddMatchForm } from './components/AddMatchForm.tsx'
 import { MatchTable } from './components/MatchTable.tsx'
 import { StreakSummary } from './components/StreakSummary.tsx'
 import { buildStreakReport } from './domain/streak.ts'
 import { useMatches } from './features/matches/useMatches.ts'
 
 export default function App() {
-  const { state } = useMatches()
+  const { state, addMatch } = useMatches()
 
   return (
     <main className="page">
@@ -24,6 +25,7 @@ export default function App() {
       {state.status === 'ready' && (
         <>
           <StreakSummary report={buildStreakReport(state.matches)} />
+          <AddMatchForm onAdd={addMatch} />
           <MatchTable matches={state.matches} />
         </>
       )}
