@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+  --ink: #1b1f24;
+  --muted: #4a5360;
+  --surface: #ffffff;
+  --canvas: #f3f5f8;
+  --line: #d5dbe3;
+  --brand: #1f3a5f;
+  --loss: #a4161a;
+  --draw: #6b5900;
+  --win: #1b6e3a;
+  --focus: #0b5fff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  color: var(--brand);
+}
+
+/* WCAG 2.2 SC 2.4.7 / 2.4.11: a visible focus ring that is never hidden */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
