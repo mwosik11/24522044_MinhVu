@@ -56,7 +56,7 @@ export const PostCard = memo(function PostCard({ post }: PostCardProps) {
           onClick={handleShare}>
           Share
         </button>
-        <span role="status" className="visually-hidden">{shareStatus}</span>
+          <output className="visually-hidden">{shareStatus}</output>
       </footer>
     </article>
   )
