@@ -1,0 +1,140 @@
+.panel {
+  display: grid;
+  gap: 1rem;
+  padding: var(--space);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+@media (min-width: 56rem) {
+  .panel {
+    position: sticky;
+    inset-block-start: 1rem;
+  }
+}
+
+.heading {
+  font-size: 1.125rem;
+}
+
+.form,
+.signedOut {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.file,
+.form textarea {
+  inline-size: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.file {
+  min-block-size: 44px;
+  padding: 0.5rem;
+}
+
+.file::file-selector-button {
+  min-block-size: 36px;
+  margin-inline-end: 0.75rem;
+  padding-inline: 0.875rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.form textarea {
+  padding: 0.625rem 0.75rem;
+  resize: vertical;
+}
+
+.form textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.preview {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.preview img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.primary,
+.secondary {
+  min-block-size: 44px;
+  padding-inline: 1.125rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+}
+
+.primary {
+  border: 0;
+  background: var(--accent-strong);
+  color: var(--on-accent);
+}
+
+.secondary {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+}
+
+.progress {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.progress progress {
+  inline-size: 100%;
+  block-size: 0.75rem;
+  accent-color: var(--accent);
+}
+
+.status {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.status:empty {
+  display: none;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.note {
+  color: var(--text-muted);
+}
