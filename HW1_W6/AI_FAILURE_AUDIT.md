@@ -26,7 +26,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
 4. **Fix:** read the loader through `useEffectEvent` so it is always the latest function but not a
    dependency; the effect depends only on `[reloadTick]`.
    Regression test: `tests/useSocialFeed.test.tsx › loads the feed once…` asserts `load` is called once.
-   Fix commit: `________`
+   Fix commit: `6b8b22e`
 
 ## F-02 · Synchronous `setState` inside an effect for the image preview
 1. **Prompt:** "Show a preview of the selected image and revoke the object URL to avoid leaks."
@@ -42,7 +42,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
    causes an extra render on every selection. Caught by `eslint-plugin-react-hooks` v7
    (`react-hooks/set-state-in-effect`).
 4. **Fix:** create the URL in the `onChange` handler and store it with the selection; the effect only
-   revokes it in its cleanup (no state update). Fix commit: `________`
+   revokes it in its cleanup (no state update). Fix commit: `49ae6b0`
 
 ## F-03 · Disabled "next" button drops keyboard focus out of the story dialog
 1. **Prompt:** "Add Prev/Next buttons to the story viewer, disabled at the ends, plus arrow-key navigation."
@@ -52,7 +52,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
    The model applied "disable unavailable actions" without modelling focus.
    Caught by `tests/StoriesStrip.test.tsx` (ArrowLeft had no effect).
 4. **Fix:** `aria-disabled={!hasNext}` + guarded `onClick`; focus stays on the button and the state is
-   still announced. Fix commit: `________`
+   still announced. Fix commit: `ab3c0c6`
 
 ## F-04 · Focus returned to the wrong element after closing the dialog
 1. **Prompt:** "Return focus to the story thumbnail when the viewer closes."
@@ -62,7 +62,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
    pressed; WCAG 2.4.3 expects focus to go back to the invoking control. Found by the Playwright run
    (focus landed on a different thumbnail).
 4. **Fix:** remember the opener element (`openerRef = e.currentTarget`) when opening and focus it on close.
-   Regression test: `StoriesStrip focus management › returns focus to the opener…`. Fix commit: `________`
+   Regression test: `StoriesStrip focus management › returns focus to the opener…`. Fix commit: `ab3c0c6`
 
 ## F-05 · Test setup assumed jsdom has no `URL.createObjectURL`
 1. **Prompt:** "Polyfill browser APIs missing in jsdom for the tests."
@@ -70,7 +70,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
 3. **Root cause:** recent jsdom versions already implement it, so the spy was never installed and the
    assertion `expect(URL.revokeObjectURL).toHaveBeenCalled()` crashed ("not a spy"). The model relied
    on outdated knowledge of the test environment.
-4. **Fix:** always replace both functions with spies in `tests/setup.ts`. Fix commit: `________`
+4. **Fix:** always replace both functions with spies in `tests/setup.ts`. Fix commit: `662a112`
 
 
 ## F-06 · Revocation check made every real request fail with 401
@@ -83,7 +83,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
    (`base-auth.js › verifyDecodedJWTNotRevokedOrDisabled`) before the first live run.
 4. **Fix:** call `verifyIdToken(idToken)` (signature, audience, issuer and expiry are still checked).
    Regression test: `server/tests/firebaseAdmin.test.ts` fails on the old call and passes on the fix.
-   Fix commit: `________`
+   Fix commit: `f5adea0`
 ---
 
 ## Patterns from the Lab 6 slides that the AI was explicitly prevented from generating
