@@ -19,7 +19,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
    The model assumed the function text sent to the browser equals the text it wrote.
 4. **Fix:** the in-page code is a plain JavaScript string `DOM_FACTS_SCRIPT` evaluated as an expression
    (`src/a11y/auditRoute.ts`). Regression: `tests/a11y.test.ts › auditRoute in a real browser`.
-   Fix commit: `________` (commit 5)
+   Fix commit: `2bd80cf`
 
 ## F-02 · Target-size rule flagged every default form control (false positives)
 1. **Prompt:** "Add WCAG 2.2 target size: report interactive elements smaller than 24×24 px."
@@ -31,7 +31,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
 4. **Fix:** spacing check (`circleHitsRect`, radius 12, centre distance < 24) inside `DOM_FACTS_SCRIPT`;
    demo page now plants two adjacent 16×16 links so the rule still has a true positive.
    Regression: `fixed.html` reports **0** violations; `index.html` reports `target-size`.
-   Fix commit: `________` (commit 5)
+   Fix commit: `2bd80cf`
 
 ## F-03 · Lab contract uses a removed Playwright API: `page.accessibility.snapshot()`
 1. **Prompt (lab slide 31, HW5 contract):** "`audit_wcag_route` … uses `page.accessibility.snapshot()`."
@@ -40,7 +40,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
    in 1.66 the property does not exist (`tsc`: *Property 'accessibility' does not exist on type 'Page'*).
 4. **Fix:** `page.locator('body').ariaSnapshot()` (YAML accessibility tree) parsed by
    `parseAriaSnapshot()` → rules in `violationsFromAriaTree()`. Tests: `tests/a11y.test.ts › aria snapshot rules`.
-   Fix commit: `________` (commit 5)
+   Fix commit: `2bd80cf`
 
 ## F-04 · MCP SDK v1 API in examples (`server.tool`, `@modelcontextprotocol/sdk`)
 1. **Prompt:** "Create an MCP server with three tools."
@@ -52,7 +52,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
    started with `serveStdio()`.
 4. **Fix:** v2 packages + ESLint `no-restricted-imports` banning `@modelcontextprotocol/sdk`.
    Verified through the real v2 client: `tests/mcpServer.test.ts`.
-   Fix commit: `________` (commit 2 lint rule, commit 6 server)
+   Fix commit: `8174f52` (lint rule), `5f4273d` (server)
 
 ## F-05 · Outdated model id and deprecated per-tool `needsApproval`
 1. **Prompt (lab slide 27):** "`model: 'anthropic/claude-3-5-sonnet-20241022'` … tool `needsApproval: true`."
@@ -62,7 +62,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
    MCP tools come from `@ai-sdk/mcp` so the client cannot edit their definitions anyway.
 4. **Fix:** `QA_TOOL_APPROVAL` in `src/agent/qaAgent.ts`, model chosen from `QA_AGENT_MODEL`
    (`anthropic:claude-sonnet-5-5` default). Tests: `tests/agent.test.ts` (approve / deny / crash).
-   Fix commit: `________` (commit 10)
+   Fix commit: `a9dc7f7`
 
 ## F-06 · Trusting MCP annotations to decide what needs approval
 1. **Prompt:** "Require approval for any tool that is not read-only."
@@ -71,7 +71,7 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
    malicious or buggy server could mark a writer as read-only and skip the human.
 4. **Fix:** the policy is pinned by tool name on the client side (`QA_TOOL_APPROVAL`) and asserted in
    `tests/agent.test.ts › pins the approval policy`.
-   Fix commit: `________` (commit 10)
+   Fix commit: `a9dc7f7`
 
 ## F-07 · CLI crashed with a stack trace when no API key was set
 1. **Prompt:** "CLI: connect to the MCP server, build the agent, run it."
@@ -79,4 +79,4 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
 3. **Root cause:** fail-fast validation was placed after side effects.
 4. **Fix:** resolve the model before spawning the server and print `✖ ANTHROPIC_API_KEY is not set`
    with exit code 1. Verified by running `npm run agent` without a key.
-   Fix commit: `________` (commit 11)
+   Fix commit: `68a4576`
