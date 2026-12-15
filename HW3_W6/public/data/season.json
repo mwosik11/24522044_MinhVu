@@ -1,0 +1,3584 @@
+{
+  "revision": "91ac172cf650",
+  "league": "Giải Vô địch Hư cấu S3T",
+  "season": "2026-27",
+  "focusTeamId": "man-dan",
+  "relegationSpots": 3,
+  "teams": [
+    {
+      "id": "man-dan",
+      "name": "Man Dan FC",
+      "shortName": "MDF"
+    },
+    {
+      "id": "song-han",
+      "name": "Sông Hàn United",
+      "shortName": "SHU"
+    },
+    {
+      "id": "ha-thanh",
+      "name": "Hà Thành City",
+      "shortName": "HTC"
+    },
+    {
+      "id": "ben-nghe",
+      "name": "Bến Nghé Athletic",
+      "shortName": "BNA"
+    },
+    {
+      "id": "lam-vien",
+      "name": "Lâm Viên Rovers",
+      "shortName": "LVR"
+    },
+    {
+      "id": "truong-son",
+      "name": "Trường Sơn FC",
+      "shortName": "TSF"
+    },
+    {
+      "id": "cuu-long",
+      "name": "Cửu Long Wanderers",
+      "shortName": "CLW"
+    },
+    {
+      "id": "tay-ho",
+      "name": "Tây Hồ Albion",
+      "shortName": "THA"
+    },
+    {
+      "id": "phu-sa",
+      "name": "Phù Sa Town",
+      "shortName": "PST"
+    },
+    {
+      "id": "hai-van",
+      "name": "Hải Vân Rangers",
+      "shortName": "HVR"
+    },
+    {
+      "id": "co-do",
+      "name": "Cố Đô Sporting",
+      "shortName": "CDS"
+    },
+    {
+      "id": "bach-dang",
+      "name": "Bạch Đằng Harbour",
+      "shortName": "BDH"
+    },
+    {
+      "id": "tam-dao",
+      "name": "Tam Đảo Highlanders",
+      "shortName": "TDH"
+    },
+    {
+      "id": "vinh-ha",
+      "name": "Vịnh Hạ County",
+      "shortName": "VHC"
+    },
+    {
+      "id": "nui-chua",
+      "name": "Núi Chúa Villa",
+      "shortName": "NCV"
+    },
+    {
+      "id": "dong-thap",
+      "name": "Đồng Tháp Lotus",
+      "shortName": "DTL"
+    },
+    {
+      "id": "ca-mau",
+      "name": "Cà Mau Mariners",
+      "shortName": "CMM"
+    },
+    {
+      "id": "hoang-lien",
+      "name": "Hoàng Liên Eagles",
+      "shortName": "HLE"
+    },
+    {
+      "id": "song-lam",
+      "name": "Sông Lam Forest",
+      "shortName": "SLF"
+    },
+    {
+      "id": "pho-hien",
+      "name": "Phố Hiến Borough",
+      "shortName": "PHB"
+    }
+  ],
+  "matches": [
+    {
+      "id": "r01-man-dan-pho-hien",
+      "round": 1,
+      "kickoff": "2026-08-15T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "pho-hien",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r01-song-han-song-lam",
+      "round": 1,
+      "kickoff": "2026-08-15T11:30:00.000Z",
+      "homeId": "song-han",
+      "awayId": "song-lam",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 2
+    },
+    {
+      "id": "r01-ha-thanh-hoang-lien",
+      "round": 1,
+      "kickoff": "2026-08-15T14:00:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "hoang-lien",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 0
+    },
+    {
+      "id": "r01-ben-nghe-ca-mau",
+      "round": 1,
+      "kickoff": "2026-08-15T14:00:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "ca-mau",
+      "status": "finished",
+      "homeGoals": 5,
+      "awayGoals": 2
+    },
+    {
+      "id": "r01-lam-vien-dong-thap",
+      "round": 1,
+      "kickoff": "2026-08-15T14:00:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "dong-thap",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 2
+    },
+    {
+      "id": "r01-truong-son-nui-chua",
+      "round": 1,
+      "kickoff": "2026-08-15T16:30:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "nui-chua",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r01-cuu-long-vinh-ha",
+      "round": 1,
+      "kickoff": "2026-08-16T11:30:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "vinh-ha",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r01-tay-ho-tam-dao",
+      "round": 1,
+      "kickoff": "2026-08-16T11:30:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "tam-dao",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r01-phu-sa-bach-dang",
+      "round": 1,
+      "kickoff": "2026-08-16T14:00:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "bach-dang",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 2
+    },
+    {
+      "id": "r01-hai-van-co-do",
+      "round": 1,
+      "kickoff": "2026-08-16T16:30:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "co-do",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r02-song-lam-man-dan",
+      "round": 2,
+      "kickoff": "2026-08-22T11:30:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "man-dan",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r02-hoang-lien-pho-hien",
+      "round": 2,
+      "kickoff": "2026-08-22T11:30:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "pho-hien",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r02-ca-mau-song-han",
+      "round": 2,
+      "kickoff": "2026-08-22T14:00:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "song-han",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 5
+    },
+    {
+      "id": "r02-dong-thap-ha-thanh",
+      "round": 2,
+      "kickoff": "2026-08-22T14:00:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "ha-thanh",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r02-nui-chua-ben-nghe",
+      "round": 2,
+      "kickoff": "2026-08-22T14:00:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "ben-nghe",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r02-vinh-ha-lam-vien",
+      "round": 2,
+      "kickoff": "2026-08-22T16:30:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "lam-vien",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 3
+    },
+    {
+      "id": "r02-tam-dao-truong-son",
+      "round": 2,
+      "kickoff": "2026-08-23T11:30:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "truong-son",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r02-bach-dang-cuu-long",
+      "round": 2,
+      "kickoff": "2026-08-23T11:30:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "cuu-long",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r02-co-do-tay-ho",
+      "round": 2,
+      "kickoff": "2026-08-23T14:00:00.000Z",
+      "homeId": "co-do",
+      "awayId": "tay-ho",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 0
+    },
+    {
+      "id": "r02-hai-van-phu-sa",
+      "round": 2,
+      "kickoff": "2026-08-23T16:30:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "phu-sa",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r03-man-dan-hoang-lien",
+      "round": 3,
+      "kickoff": "2026-08-29T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "hoang-lien",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 2
+    },
+    {
+      "id": "r03-song-lam-ca-mau",
+      "round": 3,
+      "kickoff": "2026-08-29T11:30:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "ca-mau",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r03-pho-hien-dong-thap",
+      "round": 3,
+      "kickoff": "2026-08-29T14:00:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "dong-thap",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r03-song-han-nui-chua",
+      "round": 3,
+      "kickoff": "2026-08-29T14:00:00.000Z",
+      "homeId": "song-han",
+      "awayId": "nui-chua",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r03-ha-thanh-vinh-ha",
+      "round": 3,
+      "kickoff": "2026-08-29T14:00:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "vinh-ha",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 0
+    },
+    {
+      "id": "r03-ben-nghe-tam-dao",
+      "round": 3,
+      "kickoff": "2026-08-29T16:30:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "tam-dao",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r03-lam-vien-bach-dang",
+      "round": 3,
+      "kickoff": "2026-08-30T11:30:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "bach-dang",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r03-truong-son-co-do",
+      "round": 3,
+      "kickoff": "2026-08-30T11:30:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "co-do",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r03-cuu-long-hai-van",
+      "round": 3,
+      "kickoff": "2026-08-30T14:00:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "hai-van",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 3
+    },
+    {
+      "id": "r03-tay-ho-phu-sa",
+      "round": 3,
+      "kickoff": "2026-08-30T16:30:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "phu-sa",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r04-ca-mau-man-dan",
+      "round": 4,
+      "kickoff": "2026-09-05T11:30:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "man-dan",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 2
+    },
+    {
+      "id": "r04-dong-thap-hoang-lien",
+      "round": 4,
+      "kickoff": "2026-09-05T11:30:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "hoang-lien",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r04-nui-chua-song-lam",
+      "round": 4,
+      "kickoff": "2026-09-05T14:00:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "song-lam",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 3
+    },
+    {
+      "id": "r04-vinh-ha-pho-hien",
+      "round": 4,
+      "kickoff": "2026-09-05T14:00:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "pho-hien",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 0
+    },
+    {
+      "id": "r04-tam-dao-song-han",
+      "round": 4,
+      "kickoff": "2026-09-05T14:00:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "song-han",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r04-bach-dang-ha-thanh",
+      "round": 4,
+      "kickoff": "2026-09-05T16:30:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "ha-thanh",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r04-co-do-ben-nghe",
+      "round": 4,
+      "kickoff": "2026-09-06T11:30:00.000Z",
+      "homeId": "co-do",
+      "awayId": "ben-nghe",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r04-hai-van-lam-vien",
+      "round": 4,
+      "kickoff": "2026-09-06T11:30:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "lam-vien",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r04-phu-sa-truong-son",
+      "round": 4,
+      "kickoff": "2026-09-06T14:00:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "truong-son",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r04-tay-ho-cuu-long",
+      "round": 4,
+      "kickoff": "2026-09-06T16:30:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "cuu-long",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 4
+    },
+    {
+      "id": "r05-man-dan-dong-thap",
+      "round": 5,
+      "kickoff": "2026-09-12T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "dong-thap",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r05-ca-mau-nui-chua",
+      "round": 5,
+      "kickoff": "2026-09-12T11:30:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "nui-chua",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r05-hoang-lien-vinh-ha",
+      "round": 5,
+      "kickoff": "2026-09-12T14:00:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "vinh-ha",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 0
+    },
+    {
+      "id": "r05-song-lam-tam-dao",
+      "round": 5,
+      "kickoff": "2026-09-12T14:00:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "tam-dao",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 2
+    },
+    {
+      "id": "r05-pho-hien-bach-dang",
+      "round": 5,
+      "kickoff": "2026-09-12T14:00:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "bach-dang",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 2
+    },
+    {
+      "id": "r05-song-han-co-do",
+      "round": 5,
+      "kickoff": "2026-09-12T16:30:00.000Z",
+      "homeId": "song-han",
+      "awayId": "co-do",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r05-ha-thanh-hai-van",
+      "round": 5,
+      "kickoff": "2026-09-13T11:30:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "hai-van",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 0
+    },
+    {
+      "id": "r05-ben-nghe-phu-sa",
+      "round": 5,
+      "kickoff": "2026-09-13T11:30:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "phu-sa",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r05-lam-vien-tay-ho",
+      "round": 5,
+      "kickoff": "2026-09-13T14:00:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "tay-ho",
+      "status": "finished",
+      "homeGoals": 3,
+      "awayGoals": 3
+    },
+    {
+      "id": "r05-truong-son-cuu-long",
+      "round": 5,
+      "kickoff": "2026-09-13T16:30:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "cuu-long",
+      "status": "finished",
+      "homeGoals": 3,
+      "awayGoals": 2
+    },
+    {
+      "id": "r06-nui-chua-man-dan",
+      "round": 6,
+      "kickoff": "2026-09-19T11:30:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "man-dan",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 0
+    },
+    {
+      "id": "r06-vinh-ha-dong-thap",
+      "round": 6,
+      "kickoff": "2026-09-19T11:30:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "dong-thap",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 0
+    },
+    {
+      "id": "r06-tam-dao-ca-mau",
+      "round": 6,
+      "kickoff": "2026-09-19T14:00:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "ca-mau",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 0
+    },
+    {
+      "id": "r06-bach-dang-hoang-lien",
+      "round": 6,
+      "kickoff": "2026-09-19T14:00:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "hoang-lien",
+      "status": "awarded",
+      "homeGoals": 3,
+      "awayGoals": 0
+    },
+    {
+      "id": "r06-co-do-song-lam",
+      "round": 6,
+      "kickoff": "2026-09-19T14:00:00.000Z",
+      "homeId": "co-do",
+      "awayId": "song-lam",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r06-hai-van-pho-hien",
+      "round": 6,
+      "kickoff": "2026-09-19T16:30:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "pho-hien",
+      "status": "finished",
+      "homeGoals": 3,
+      "awayGoals": 0
+    },
+    {
+      "id": "r06-phu-sa-song-han",
+      "round": 6,
+      "kickoff": "2026-09-20T11:30:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "song-han",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r06-tay-ho-ha-thanh",
+      "round": 6,
+      "kickoff": "2026-09-20T11:30:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "ha-thanh",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 2
+    },
+    {
+      "id": "r06-cuu-long-ben-nghe",
+      "round": 6,
+      "kickoff": "2026-09-20T14:00:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "ben-nghe",
+      "status": "finished",
+      "homeGoals": 3,
+      "awayGoals": 2
+    },
+    {
+      "id": "r06-truong-son-lam-vien",
+      "round": 6,
+      "kickoff": "2026-09-20T16:30:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "lam-vien",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r07-man-dan-vinh-ha",
+      "round": 7,
+      "kickoff": "2026-09-26T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "vinh-ha",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 3
+    },
+    {
+      "id": "r07-nui-chua-tam-dao",
+      "round": 7,
+      "kickoff": "2026-09-26T11:30:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "tam-dao",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 2
+    },
+    {
+      "id": "r07-dong-thap-bach-dang",
+      "round": 7,
+      "kickoff": "2026-09-26T14:00:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "bach-dang",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r07-ca-mau-co-do",
+      "round": 7,
+      "kickoff": "2026-09-26T14:00:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "co-do",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r07-hoang-lien-hai-van",
+      "round": 7,
+      "kickoff": "2026-09-26T14:00:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "hai-van",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r07-song-lam-phu-sa",
+      "round": 7,
+      "kickoff": "2026-09-26T16:30:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "phu-sa",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r07-pho-hien-tay-ho",
+      "round": 7,
+      "kickoff": "2026-09-27T11:30:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "tay-ho",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r07-song-han-cuu-long",
+      "round": 7,
+      "kickoff": "2026-09-27T11:30:00.000Z",
+      "homeId": "song-han",
+      "awayId": "cuu-long",
+      "status": "finished",
+      "homeGoals": 3,
+      "awayGoals": 1
+    },
+    {
+      "id": "r07-ha-thanh-truong-son",
+      "round": 7,
+      "kickoff": "2026-09-27T14:00:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "truong-son",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r07-ben-nghe-lam-vien",
+      "round": 7,
+      "kickoff": "2026-09-27T16:30:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "lam-vien",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r08-tam-dao-man-dan",
+      "round": 8,
+      "kickoff": "2026-10-03T11:30:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "man-dan",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 2
+    },
+    {
+      "id": "r08-bach-dang-vinh-ha",
+      "round": 8,
+      "kickoff": "2026-10-03T11:30:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "vinh-ha",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 2
+    },
+    {
+      "id": "r08-co-do-nui-chua",
+      "round": 8,
+      "kickoff": "2026-10-03T14:00:00.000Z",
+      "homeId": "co-do",
+      "awayId": "nui-chua",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 3
+    },
+    {
+      "id": "r08-hai-van-dong-thap",
+      "round": 8,
+      "kickoff": "2026-10-03T14:00:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "dong-thap",
+      "status": "finished",
+      "homeGoals": 3,
+      "awayGoals": 0
+    },
+    {
+      "id": "r08-phu-sa-ca-mau",
+      "round": 8,
+      "kickoff": "2026-10-03T14:00:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "ca-mau",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r08-tay-ho-hoang-lien",
+      "round": 8,
+      "kickoff": "2026-10-03T16:30:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "hoang-lien",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r08-cuu-long-song-lam",
+      "round": 8,
+      "kickoff": "2026-10-04T11:30:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "song-lam",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 0
+    },
+    {
+      "id": "r08-truong-son-pho-hien",
+      "round": 8,
+      "kickoff": "2026-10-04T11:30:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "pho-hien",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 0
+    },
+    {
+      "id": "r08-lam-vien-song-han",
+      "round": 8,
+      "kickoff": "2026-10-04T14:00:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "song-han",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r08-ben-nghe-ha-thanh",
+      "round": 8,
+      "kickoff": "2026-10-04T16:30:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "ha-thanh",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r09-man-dan-bach-dang",
+      "round": 9,
+      "kickoff": "2026-10-10T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "bach-dang",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 0
+    },
+    {
+      "id": "r09-tam-dao-co-do",
+      "round": 9,
+      "kickoff": "2026-10-10T11:30:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "co-do",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 4
+    },
+    {
+      "id": "r09-vinh-ha-hai-van",
+      "round": 9,
+      "kickoff": "2026-10-10T14:00:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "hai-van",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 2
+    },
+    {
+      "id": "r09-nui-chua-phu-sa",
+      "round": 9,
+      "kickoff": "2026-10-10T14:00:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "phu-sa",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 2
+    },
+    {
+      "id": "r09-dong-thap-tay-ho",
+      "round": 9,
+      "kickoff": "2026-10-10T14:00:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "tay-ho",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r09-ca-mau-cuu-long",
+      "round": 9,
+      "kickoff": "2026-10-10T16:30:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "cuu-long",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r09-hoang-lien-truong-son",
+      "round": 9,
+      "kickoff": "2026-10-11T11:30:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "truong-son",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r09-song-lam-lam-vien",
+      "round": 9,
+      "kickoff": "2026-10-11T11:30:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "lam-vien",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r09-pho-hien-ben-nghe",
+      "round": 9,
+      "kickoff": "2026-10-11T14:00:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "ben-nghe",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r09-song-han-ha-thanh",
+      "round": 9,
+      "kickoff": "2026-10-11T16:30:00.000Z",
+      "homeId": "song-han",
+      "awayId": "ha-thanh",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 3
+    },
+    {
+      "id": "r10-co-do-man-dan",
+      "round": 10,
+      "kickoff": "2026-10-17T11:30:00.000Z",
+      "homeId": "co-do",
+      "awayId": "man-dan",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r10-hai-van-bach-dang",
+      "round": 10,
+      "kickoff": "2026-10-17T11:30:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "bach-dang",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 2
+    },
+    {
+      "id": "r10-phu-sa-tam-dao",
+      "round": 10,
+      "kickoff": "2026-10-17T14:00:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "tam-dao",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r10-tay-ho-vinh-ha",
+      "round": 10,
+      "kickoff": "2026-10-17T14:00:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "vinh-ha",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 2
+    },
+    {
+      "id": "r10-cuu-long-nui-chua",
+      "round": 10,
+      "kickoff": "2026-10-17T14:00:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "nui-chua",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r10-truong-son-dong-thap",
+      "round": 10,
+      "kickoff": "2026-10-17T16:30:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "dong-thap",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r10-lam-vien-ca-mau",
+      "round": 10,
+      "kickoff": "2026-10-18T11:30:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "ca-mau",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r10-ben-nghe-hoang-lien",
+      "round": 10,
+      "kickoff": "2026-10-18T11:30:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "hoang-lien",
+      "status": "finished",
+      "homeGoals": 3,
+      "awayGoals": 0
+    },
+    {
+      "id": "r10-ha-thanh-song-lam",
+      "round": 10,
+      "kickoff": "2026-10-18T14:00:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "song-lam",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 0
+    },
+    {
+      "id": "r10-song-han-pho-hien",
+      "round": 10,
+      "kickoff": "2026-10-18T16:30:00.000Z",
+      "homeId": "song-han",
+      "awayId": "pho-hien",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r11-man-dan-hai-van",
+      "round": 11,
+      "kickoff": "2026-10-24T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "hai-van",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r11-co-do-phu-sa",
+      "round": 11,
+      "kickoff": "2026-10-24T11:30:00.000Z",
+      "homeId": "co-do",
+      "awayId": "phu-sa",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 0
+    },
+    {
+      "id": "r11-bach-dang-tay-ho",
+      "round": 11,
+      "kickoff": "2026-10-24T14:00:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "tay-ho",
+      "status": "finished",
+      "homeGoals": 5,
+      "awayGoals": 2
+    },
+    {
+      "id": "r11-tam-dao-cuu-long",
+      "round": 11,
+      "kickoff": "2026-10-24T14:00:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "cuu-long",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r11-vinh-ha-truong-son",
+      "round": 11,
+      "kickoff": "2026-10-24T14:00:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "truong-son",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r11-nui-chua-lam-vien",
+      "round": 11,
+      "kickoff": "2026-10-24T16:30:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "lam-vien",
+      "status": "postponed"
+    },
+    {
+      "id": "r11-dong-thap-ben-nghe",
+      "round": 11,
+      "kickoff": "2026-10-25T11:30:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "ben-nghe",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r11-ca-mau-ha-thanh",
+      "round": 11,
+      "kickoff": "2026-10-25T11:30:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "ha-thanh",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r11-hoang-lien-song-han",
+      "round": 11,
+      "kickoff": "2026-10-25T14:00:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "song-han",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 4
+    },
+    {
+      "id": "r11-song-lam-pho-hien",
+      "round": 11,
+      "kickoff": "2026-10-25T16:30:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "pho-hien",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 0
+    },
+    {
+      "id": "r12-phu-sa-man-dan",
+      "round": 12,
+      "kickoff": "2026-10-31T11:30:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "man-dan",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r12-tay-ho-hai-van",
+      "round": 12,
+      "kickoff": "2026-10-31T11:30:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "hai-van",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r12-cuu-long-co-do",
+      "round": 12,
+      "kickoff": "2026-10-31T14:00:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "co-do",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r12-truong-son-bach-dang",
+      "round": 12,
+      "kickoff": "2026-10-31T14:00:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "bach-dang",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r12-lam-vien-tam-dao",
+      "round": 12,
+      "kickoff": "2026-10-31T14:00:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "tam-dao",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r12-ben-nghe-vinh-ha",
+      "round": 12,
+      "kickoff": "2026-10-31T16:30:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "vinh-ha",
+      "status": "finished",
+      "homeGoals": 5,
+      "awayGoals": 0
+    },
+    {
+      "id": "r12-ha-thanh-nui-chua",
+      "round": 12,
+      "kickoff": "2026-11-01T11:30:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "nui-chua",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r12-song-han-dong-thap",
+      "round": 12,
+      "kickoff": "2026-11-01T11:30:00.000Z",
+      "homeId": "song-han",
+      "awayId": "dong-thap",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r12-pho-hien-ca-mau",
+      "round": 12,
+      "kickoff": "2026-11-01T14:00:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "ca-mau",
+      "status": "finished",
+      "homeGoals": 5,
+      "awayGoals": 0
+    },
+    {
+      "id": "r12-song-lam-hoang-lien",
+      "round": 12,
+      "kickoff": "2026-11-01T16:30:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "hoang-lien",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r13-man-dan-tay-ho",
+      "round": 13,
+      "kickoff": "2026-11-07T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "tay-ho",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r13-phu-sa-cuu-long",
+      "round": 13,
+      "kickoff": "2026-11-07T11:30:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "cuu-long",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r13-hai-van-truong-son",
+      "round": 13,
+      "kickoff": "2026-11-07T14:00:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "truong-son",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 0
+    },
+    {
+      "id": "r13-co-do-lam-vien",
+      "round": 13,
+      "kickoff": "2026-11-07T14:00:00.000Z",
+      "homeId": "co-do",
+      "awayId": "lam-vien",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r13-bach-dang-ben-nghe",
+      "round": 13,
+      "kickoff": "2026-11-07T14:00:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "ben-nghe",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r13-tam-dao-ha-thanh",
+      "round": 13,
+      "kickoff": "2026-11-07T16:30:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "ha-thanh",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 3
+    },
+    {
+      "id": "r13-vinh-ha-song-han",
+      "round": 13,
+      "kickoff": "2026-11-08T11:30:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "song-han",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r13-nui-chua-pho-hien",
+      "round": 13,
+      "kickoff": "2026-11-08T11:30:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "pho-hien",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r13-dong-thap-song-lam",
+      "round": 13,
+      "kickoff": "2026-11-08T14:00:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "song-lam",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 3
+    },
+    {
+      "id": "r13-ca-mau-hoang-lien",
+      "round": 13,
+      "kickoff": "2026-11-08T16:30:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "hoang-lien",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r14-cuu-long-man-dan",
+      "round": 14,
+      "kickoff": "2026-11-14T11:30:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "man-dan",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r14-truong-son-tay-ho",
+      "round": 14,
+      "kickoff": "2026-11-14T11:30:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "tay-ho",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r14-lam-vien-phu-sa",
+      "round": 14,
+      "kickoff": "2026-11-14T14:00:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "phu-sa",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r14-ben-nghe-hai-van",
+      "round": 14,
+      "kickoff": "2026-11-14T14:00:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "hai-van",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r14-ha-thanh-co-do",
+      "round": 14,
+      "kickoff": "2026-11-14T14:00:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "co-do",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r14-song-han-bach-dang",
+      "round": 14,
+      "kickoff": "2026-11-14T16:30:00.000Z",
+      "homeId": "song-han",
+      "awayId": "bach-dang",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r14-pho-hien-tam-dao",
+      "round": 14,
+      "kickoff": "2026-11-15T11:30:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "tam-dao",
+      "status": "finished",
+      "homeGoals": 3,
+      "awayGoals": 2
+    },
+    {
+      "id": "r14-song-lam-vinh-ha",
+      "round": 14,
+      "kickoff": "2026-11-15T11:30:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "vinh-ha",
+      "status": "abandoned"
+    },
+    {
+      "id": "r14-hoang-lien-nui-chua",
+      "round": 14,
+      "kickoff": "2026-11-15T14:00:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "nui-chua",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r14-ca-mau-dong-thap",
+      "round": 14,
+      "kickoff": "2026-11-15T16:30:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "dong-thap",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r15-man-dan-truong-son",
+      "round": 15,
+      "kickoff": "2026-11-21T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "truong-son",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 3
+    },
+    {
+      "id": "r15-cuu-long-lam-vien",
+      "round": 15,
+      "kickoff": "2026-11-21T11:30:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "lam-vien",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 2
+    },
+    {
+      "id": "r15-tay-ho-ben-nghe",
+      "round": 15,
+      "kickoff": "2026-11-21T14:00:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "ben-nghe",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 1
+    },
+    {
+      "id": "r15-phu-sa-ha-thanh",
+      "round": 15,
+      "kickoff": "2026-11-21T14:00:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "ha-thanh",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 3
+    },
+    {
+      "id": "r15-hai-van-song-han",
+      "round": 15,
+      "kickoff": "2026-11-21T14:00:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "song-han",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 4
+    },
+    {
+      "id": "r15-co-do-pho-hien",
+      "round": 15,
+      "kickoff": "2026-11-21T16:30:00.000Z",
+      "homeId": "co-do",
+      "awayId": "pho-hien",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 0
+    },
+    {
+      "id": "r15-bach-dang-song-lam",
+      "round": 15,
+      "kickoff": "2026-11-22T11:30:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "song-lam",
+      "status": "finished",
+      "homeGoals": 3,
+      "awayGoals": 0
+    },
+    {
+      "id": "r15-tam-dao-hoang-lien",
+      "round": 15,
+      "kickoff": "2026-11-22T11:30:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "hoang-lien",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 0
+    },
+    {
+      "id": "r15-vinh-ha-ca-mau",
+      "round": 15,
+      "kickoff": "2026-11-22T14:00:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "ca-mau",
+      "status": "finished",
+      "homeGoals": 3,
+      "awayGoals": 1
+    },
+    {
+      "id": "r15-nui-chua-dong-thap",
+      "round": 15,
+      "kickoff": "2026-11-22T16:30:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "dong-thap",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r16-lam-vien-man-dan",
+      "round": 16,
+      "kickoff": "2026-11-28T11:30:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "man-dan",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 1
+    },
+    {
+      "id": "r16-ben-nghe-truong-son",
+      "round": 16,
+      "kickoff": "2026-11-28T11:30:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "truong-son",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r16-ha-thanh-cuu-long",
+      "round": 16,
+      "kickoff": "2026-11-28T14:00:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "cuu-long",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 2
+    },
+    {
+      "id": "r16-song-han-tay-ho",
+      "round": 16,
+      "kickoff": "2026-11-28T14:00:00.000Z",
+      "homeId": "song-han",
+      "awayId": "tay-ho",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r16-pho-hien-phu-sa",
+      "round": 16,
+      "kickoff": "2026-11-28T14:00:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "phu-sa",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": "r16-song-lam-hai-van",
+      "round": 16,
+      "kickoff": "2026-11-28T16:30:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "hai-van",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "id": "r16-hoang-lien-co-do",
+      "round": 16,
+      "kickoff": "2026-11-29T11:30:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "co-do",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 0
+    },
+    {
+      "id": "r16-ca-mau-bach-dang",
+      "round": 16,
+      "kickoff": "2026-11-29T11:30:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "bach-dang",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 0
+    },
+    {
+      "id": "r16-dong-thap-tam-dao",
+      "round": 16,
+      "kickoff": "2026-11-29T14:00:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "tam-dao",
+      "status": "finished",
+      "homeGoals": 2,
+      "awayGoals": 1
+    },
+    {
+      "id": "r16-nui-chua-vinh-ha",
+      "round": 16,
+      "kickoff": "2026-11-29T16:30:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "vinh-ha",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r17-man-dan-ben-nghe",
+      "round": 17,
+      "kickoff": "2026-12-05T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "ben-nghe",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 2
+    },
+    {
+      "id": "r17-lam-vien-ha-thanh",
+      "round": 17,
+      "kickoff": "2026-12-05T11:30:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "ha-thanh",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r17-truong-son-song-han",
+      "round": 17,
+      "kickoff": "2026-12-05T14:00:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "song-han",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r17-cuu-long-pho-hien",
+      "round": 17,
+      "kickoff": "2026-12-05T14:00:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "pho-hien",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 2
+    },
+    {
+      "id": "r17-tay-ho-song-lam",
+      "round": 17,
+      "kickoff": "2026-12-05T14:00:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "song-lam",
+      "status": "finished",
+      "homeGoals": 1,
+      "awayGoals": 0
+    },
+    {
+      "id": "r17-phu-sa-hoang-lien",
+      "round": 17,
+      "kickoff": "2026-12-05T16:30:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "hoang-lien",
+      "status": "finished",
+      "homeGoals": 4,
+      "awayGoals": 2
+    },
+    {
+      "id": "r17-hai-van-ca-mau",
+      "round": 17,
+      "kickoff": "2026-12-06T11:30:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "ca-mau",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r17-co-do-dong-thap",
+      "round": 17,
+      "kickoff": "2026-12-06T11:30:00.000Z",
+      "homeId": "co-do",
+      "awayId": "dong-thap",
+      "status": "finished",
+      "homeGoals": 3,
+      "awayGoals": 0
+    },
+    {
+      "id": "r17-bach-dang-nui-chua",
+      "round": 17,
+      "kickoff": "2026-12-06T14:00:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "nui-chua",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "id": "r17-tam-dao-vinh-ha",
+      "round": 17,
+      "kickoff": "2026-12-06T16:30:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "vinh-ha",
+      "status": "finished",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "id": "r18-ha-thanh-man-dan",
+      "round": 18,
+      "kickoff": "2026-12-12T11:30:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "man-dan",
+      "status": "scheduled"
+    },
+    {
+      "id": "r18-song-han-ben-nghe",
+      "round": 18,
+      "kickoff": "2026-12-12T11:30:00.000Z",
+      "homeId": "song-han",
+      "awayId": "ben-nghe",
+      "status": "scheduled"
+    },
+    {
+      "id": "r18-pho-hien-lam-vien",
+      "round": 18,
+      "kickoff": "2026-12-12T14:00:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "lam-vien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r18-song-lam-truong-son",
+      "round": 18,
+      "kickoff": "2026-12-12T14:00:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "truong-son",
+      "status": "scheduled"
+    },
+    {
+      "id": "r18-hoang-lien-cuu-long",
+      "round": 18,
+      "kickoff": "2026-12-12T14:00:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "cuu-long",
+      "status": "scheduled"
+    },
+    {
+      "id": "r18-ca-mau-tay-ho",
+      "round": 18,
+      "kickoff": "2026-12-12T16:30:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "tay-ho",
+      "status": "scheduled"
+    },
+    {
+      "id": "r18-dong-thap-phu-sa",
+      "round": 18,
+      "kickoff": "2026-12-13T11:30:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "phu-sa",
+      "status": "scheduled"
+    },
+    {
+      "id": "r18-nui-chua-hai-van",
+      "round": 18,
+      "kickoff": "2026-12-13T11:30:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "hai-van",
+      "status": "scheduled"
+    },
+    {
+      "id": "r18-vinh-ha-co-do",
+      "round": 18,
+      "kickoff": "2026-12-13T14:00:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "co-do",
+      "status": "scheduled"
+    },
+    {
+      "id": "r18-tam-dao-bach-dang",
+      "round": 18,
+      "kickoff": "2026-12-13T16:30:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "bach-dang",
+      "status": "scheduled"
+    },
+    {
+      "id": "r19-man-dan-song-han",
+      "round": 19,
+      "kickoff": "2026-12-19T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "song-han",
+      "status": "scheduled"
+    },
+    {
+      "id": "r19-ha-thanh-pho-hien",
+      "round": 19,
+      "kickoff": "2026-12-19T11:30:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "pho-hien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r19-ben-nghe-song-lam",
+      "round": 19,
+      "kickoff": "2026-12-19T14:00:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "song-lam",
+      "status": "scheduled"
+    },
+    {
+      "id": "r19-lam-vien-hoang-lien",
+      "round": 19,
+      "kickoff": "2026-12-19T14:00:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "hoang-lien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r19-truong-son-ca-mau",
+      "round": 19,
+      "kickoff": "2026-12-19T14:00:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "ca-mau",
+      "status": "scheduled"
+    },
+    {
+      "id": "r19-cuu-long-dong-thap",
+      "round": 19,
+      "kickoff": "2026-12-19T16:30:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "dong-thap",
+      "status": "scheduled"
+    },
+    {
+      "id": "r19-tay-ho-nui-chua",
+      "round": 19,
+      "kickoff": "2026-12-20T11:30:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "nui-chua",
+      "status": "scheduled"
+    },
+    {
+      "id": "r19-phu-sa-vinh-ha",
+      "round": 19,
+      "kickoff": "2026-12-20T11:30:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "vinh-ha",
+      "status": "scheduled"
+    },
+    {
+      "id": "r19-hai-van-tam-dao",
+      "round": 19,
+      "kickoff": "2026-12-20T14:00:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "tam-dao",
+      "status": "scheduled"
+    },
+    {
+      "id": "r19-co-do-bach-dang",
+      "round": 19,
+      "kickoff": "2026-12-20T16:30:00.000Z",
+      "homeId": "co-do",
+      "awayId": "bach-dang",
+      "status": "scheduled"
+    },
+    {
+      "id": "r20-pho-hien-man-dan",
+      "round": 20,
+      "kickoff": "2026-12-26T11:30:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "man-dan",
+      "status": "scheduled"
+    },
+    {
+      "id": "r20-song-lam-song-han",
+      "round": 20,
+      "kickoff": "2026-12-26T11:30:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "song-han",
+      "status": "scheduled"
+    },
+    {
+      "id": "r20-hoang-lien-ha-thanh",
+      "round": 20,
+      "kickoff": "2026-12-26T14:00:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "ha-thanh",
+      "status": "scheduled"
+    },
+    {
+      "id": "r20-ca-mau-ben-nghe",
+      "round": 20,
+      "kickoff": "2026-12-26T14:00:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "ben-nghe",
+      "status": "scheduled"
+    },
+    {
+      "id": "r20-dong-thap-lam-vien",
+      "round": 20,
+      "kickoff": "2026-12-26T14:00:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "lam-vien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r20-nui-chua-truong-son",
+      "round": 20,
+      "kickoff": "2026-12-26T16:30:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "truong-son",
+      "status": "scheduled"
+    },
+    {
+      "id": "r20-vinh-ha-cuu-long",
+      "round": 20,
+      "kickoff": "2026-12-27T11:30:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "cuu-long",
+      "status": "scheduled"
+    },
+    {
+      "id": "r20-tam-dao-tay-ho",
+      "round": 20,
+      "kickoff": "2026-12-27T11:30:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "tay-ho",
+      "status": "scheduled"
+    },
+    {
+      "id": "r20-bach-dang-phu-sa",
+      "round": 20,
+      "kickoff": "2026-12-27T14:00:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "phu-sa",
+      "status": "scheduled"
+    },
+    {
+      "id": "r20-co-do-hai-van",
+      "round": 20,
+      "kickoff": "2026-12-27T16:30:00.000Z",
+      "homeId": "co-do",
+      "awayId": "hai-van",
+      "status": "scheduled"
+    },
+    {
+      "id": "r21-man-dan-song-lam",
+      "round": 21,
+      "kickoff": "2027-01-02T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "song-lam",
+      "status": "scheduled"
+    },
+    {
+      "id": "r21-pho-hien-hoang-lien",
+      "round": 21,
+      "kickoff": "2027-01-02T11:30:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "hoang-lien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r21-song-han-ca-mau",
+      "round": 21,
+      "kickoff": "2027-01-02T14:00:00.000Z",
+      "homeId": "song-han",
+      "awayId": "ca-mau",
+      "status": "scheduled"
+    },
+    {
+      "id": "r21-ha-thanh-dong-thap",
+      "round": 21,
+      "kickoff": "2027-01-02T14:00:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "dong-thap",
+      "status": "scheduled"
+    },
+    {
+      "id": "r21-ben-nghe-nui-chua",
+      "round": 21,
+      "kickoff": "2027-01-02T14:00:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "nui-chua",
+      "status": "scheduled"
+    },
+    {
+      "id": "r21-lam-vien-vinh-ha",
+      "round": 21,
+      "kickoff": "2027-01-02T16:30:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "vinh-ha",
+      "status": "scheduled"
+    },
+    {
+      "id": "r21-truong-son-tam-dao",
+      "round": 21,
+      "kickoff": "2027-01-03T11:30:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "tam-dao",
+      "status": "scheduled"
+    },
+    {
+      "id": "r21-cuu-long-bach-dang",
+      "round": 21,
+      "kickoff": "2027-01-03T11:30:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "bach-dang",
+      "status": "scheduled"
+    },
+    {
+      "id": "r21-tay-ho-co-do",
+      "round": 21,
+      "kickoff": "2027-01-03T14:00:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "co-do",
+      "status": "scheduled"
+    },
+    {
+      "id": "r21-phu-sa-hai-van",
+      "round": 21,
+      "kickoff": "2027-01-03T16:30:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "hai-van",
+      "status": "scheduled"
+    },
+    {
+      "id": "r22-hoang-lien-man-dan",
+      "round": 22,
+      "kickoff": "2027-01-09T11:30:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "man-dan",
+      "status": "scheduled"
+    },
+    {
+      "id": "r22-ca-mau-song-lam",
+      "round": 22,
+      "kickoff": "2027-01-09T11:30:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "song-lam",
+      "status": "scheduled"
+    },
+    {
+      "id": "r22-dong-thap-pho-hien",
+      "round": 22,
+      "kickoff": "2027-01-09T14:00:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "pho-hien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r22-nui-chua-song-han",
+      "round": 22,
+      "kickoff": "2027-01-09T14:00:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "song-han",
+      "status": "scheduled"
+    },
+    {
+      "id": "r22-vinh-ha-ha-thanh",
+      "round": 22,
+      "kickoff": "2027-01-09T14:00:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "ha-thanh",
+      "status": "scheduled"
+    },
+    {
+      "id": "r22-tam-dao-ben-nghe",
+      "round": 22,
+      "kickoff": "2027-01-09T16:30:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "ben-nghe",
+      "status": "scheduled"
+    },
+    {
+      "id": "r22-bach-dang-lam-vien",
+      "round": 22,
+      "kickoff": "2027-01-10T11:30:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "lam-vien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r22-co-do-truong-son",
+      "round": 22,
+      "kickoff": "2027-01-10T11:30:00.000Z",
+      "homeId": "co-do",
+      "awayId": "truong-son",
+      "status": "scheduled"
+    },
+    {
+      "id": "r22-hai-van-cuu-long",
+      "round": 22,
+      "kickoff": "2027-01-10T14:00:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "cuu-long",
+      "status": "scheduled"
+    },
+    {
+      "id": "r22-phu-sa-tay-ho",
+      "round": 22,
+      "kickoff": "2027-01-10T16:30:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "tay-ho",
+      "status": "scheduled"
+    },
+    {
+      "id": "r23-man-dan-ca-mau",
+      "round": 23,
+      "kickoff": "2027-01-16T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "ca-mau",
+      "status": "scheduled"
+    },
+    {
+      "id": "r23-hoang-lien-dong-thap",
+      "round": 23,
+      "kickoff": "2027-01-16T11:30:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "dong-thap",
+      "status": "scheduled"
+    },
+    {
+      "id": "r23-song-lam-nui-chua",
+      "round": 23,
+      "kickoff": "2027-01-16T14:00:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "nui-chua",
+      "status": "scheduled"
+    },
+    {
+      "id": "r23-pho-hien-vinh-ha",
+      "round": 23,
+      "kickoff": "2027-01-16T14:00:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "vinh-ha",
+      "status": "scheduled"
+    },
+    {
+      "id": "r23-song-han-tam-dao",
+      "round": 23,
+      "kickoff": "2027-01-16T14:00:00.000Z",
+      "homeId": "song-han",
+      "awayId": "tam-dao",
+      "status": "scheduled"
+    },
+    {
+      "id": "r23-ha-thanh-bach-dang",
+      "round": 23,
+      "kickoff": "2027-01-16T16:30:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "bach-dang",
+      "status": "scheduled"
+    },
+    {
+      "id": "r23-ben-nghe-co-do",
+      "round": 23,
+      "kickoff": "2027-01-17T11:30:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "co-do",
+      "status": "scheduled"
+    },
+    {
+      "id": "r23-lam-vien-hai-van",
+      "round": 23,
+      "kickoff": "2027-01-17T11:30:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "hai-van",
+      "status": "scheduled"
+    },
+    {
+      "id": "r23-truong-son-phu-sa",
+      "round": 23,
+      "kickoff": "2027-01-17T14:00:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "phu-sa",
+      "status": "scheduled"
+    },
+    {
+      "id": "r23-cuu-long-tay-ho",
+      "round": 23,
+      "kickoff": "2027-01-17T16:30:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "tay-ho",
+      "status": "scheduled"
+    },
+    {
+      "id": "r24-dong-thap-man-dan",
+      "round": 24,
+      "kickoff": "2027-01-23T11:30:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "man-dan",
+      "status": "scheduled"
+    },
+    {
+      "id": "r24-nui-chua-ca-mau",
+      "round": 24,
+      "kickoff": "2027-01-23T11:30:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "ca-mau",
+      "status": "scheduled"
+    },
+    {
+      "id": "r24-vinh-ha-hoang-lien",
+      "round": 24,
+      "kickoff": "2027-01-23T14:00:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "hoang-lien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r24-tam-dao-song-lam",
+      "round": 24,
+      "kickoff": "2027-01-23T14:00:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "song-lam",
+      "status": "scheduled"
+    },
+    {
+      "id": "r24-bach-dang-pho-hien",
+      "round": 24,
+      "kickoff": "2027-01-23T14:00:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "pho-hien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r24-co-do-song-han",
+      "round": 24,
+      "kickoff": "2027-01-23T16:30:00.000Z",
+      "homeId": "co-do",
+      "awayId": "song-han",
+      "status": "scheduled"
+    },
+    {
+      "id": "r24-hai-van-ha-thanh",
+      "round": 24,
+      "kickoff": "2027-01-24T11:30:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "ha-thanh",
+      "status": "scheduled"
+    },
+    {
+      "id": "r24-phu-sa-ben-nghe",
+      "round": 24,
+      "kickoff": "2027-01-24T11:30:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "ben-nghe",
+      "status": "scheduled"
+    },
+    {
+      "id": "r24-tay-ho-lam-vien",
+      "round": 24,
+      "kickoff": "2027-01-24T14:00:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "lam-vien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r24-cuu-long-truong-son",
+      "round": 24,
+      "kickoff": "2027-01-24T16:30:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "truong-son",
+      "status": "scheduled"
+    },
+    {
+      "id": "r25-man-dan-nui-chua",
+      "round": 25,
+      "kickoff": "2027-01-30T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "nui-chua",
+      "status": "scheduled"
+    },
+    {
+      "id": "r25-dong-thap-vinh-ha",
+      "round": 25,
+      "kickoff": "2027-01-30T11:30:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "vinh-ha",
+      "status": "scheduled"
+    },
+    {
+      "id": "r25-ca-mau-tam-dao",
+      "round": 25,
+      "kickoff": "2027-01-30T14:00:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "tam-dao",
+      "status": "scheduled"
+    },
+    {
+      "id": "r25-hoang-lien-bach-dang",
+      "round": 25,
+      "kickoff": "2027-01-30T14:00:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "bach-dang",
+      "status": "scheduled"
+    },
+    {
+      "id": "r25-song-lam-co-do",
+      "round": 25,
+      "kickoff": "2027-01-30T14:00:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "co-do",
+      "status": "scheduled"
+    },
+    {
+      "id": "r25-pho-hien-hai-van",
+      "round": 25,
+      "kickoff": "2027-01-30T16:30:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "hai-van",
+      "status": "scheduled"
+    },
+    {
+      "id": "r25-song-han-phu-sa",
+      "round": 25,
+      "kickoff": "2027-01-31T11:30:00.000Z",
+      "homeId": "song-han",
+      "awayId": "phu-sa",
+      "status": "scheduled"
+    },
+    {
+      "id": "r25-ha-thanh-tay-ho",
+      "round": 25,
+      "kickoff": "2027-01-31T11:30:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "tay-ho",
+      "status": "scheduled"
+    },
+    {
+      "id": "r25-ben-nghe-cuu-long",
+      "round": 25,
+      "kickoff": "2027-01-31T14:00:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "cuu-long",
+      "status": "scheduled"
+    },
+    {
+      "id": "r25-lam-vien-truong-son",
+      "round": 25,
+      "kickoff": "2027-01-31T16:30:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "truong-son",
+      "status": "scheduled"
+    },
+    {
+      "id": "r26-vinh-ha-man-dan",
+      "round": 26,
+      "kickoff": "2027-02-06T11:30:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "man-dan",
+      "status": "scheduled"
+    },
+    {
+      "id": "r26-tam-dao-nui-chua",
+      "round": 26,
+      "kickoff": "2027-02-06T11:30:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "nui-chua",
+      "status": "scheduled"
+    },
+    {
+      "id": "r26-bach-dang-dong-thap",
+      "round": 26,
+      "kickoff": "2027-02-06T14:00:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "dong-thap",
+      "status": "scheduled"
+    },
+    {
+      "id": "r26-co-do-ca-mau",
+      "round": 26,
+      "kickoff": "2027-02-06T14:00:00.000Z",
+      "homeId": "co-do",
+      "awayId": "ca-mau",
+      "status": "scheduled"
+    },
+    {
+      "id": "r26-hai-van-hoang-lien",
+      "round": 26,
+      "kickoff": "2027-02-06T14:00:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "hoang-lien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r26-phu-sa-song-lam",
+      "round": 26,
+      "kickoff": "2027-02-06T16:30:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "song-lam",
+      "status": "scheduled"
+    },
+    {
+      "id": "r26-tay-ho-pho-hien",
+      "round": 26,
+      "kickoff": "2027-02-07T11:30:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "pho-hien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r26-cuu-long-song-han",
+      "round": 26,
+      "kickoff": "2027-02-07T11:30:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "song-han",
+      "status": "scheduled"
+    },
+    {
+      "id": "r26-truong-son-ha-thanh",
+      "round": 26,
+      "kickoff": "2027-02-07T14:00:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "ha-thanh",
+      "status": "scheduled"
+    },
+    {
+      "id": "r26-lam-vien-ben-nghe",
+      "round": 26,
+      "kickoff": "2027-02-07T16:30:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "ben-nghe",
+      "status": "scheduled"
+    },
+    {
+      "id": "r27-man-dan-tam-dao",
+      "round": 27,
+      "kickoff": "2027-02-13T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "tam-dao",
+      "status": "scheduled"
+    },
+    {
+      "id": "r27-vinh-ha-bach-dang",
+      "round": 27,
+      "kickoff": "2027-02-13T11:30:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "bach-dang",
+      "status": "scheduled"
+    },
+    {
+      "id": "r27-nui-chua-co-do",
+      "round": 27,
+      "kickoff": "2027-02-13T14:00:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "co-do",
+      "status": "scheduled"
+    },
+    {
+      "id": "r27-dong-thap-hai-van",
+      "round": 27,
+      "kickoff": "2027-02-13T14:00:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "hai-van",
+      "status": "scheduled"
+    },
+    {
+      "id": "r27-ca-mau-phu-sa",
+      "round": 27,
+      "kickoff": "2027-02-13T14:00:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "phu-sa",
+      "status": "scheduled"
+    },
+    {
+      "id": "r27-hoang-lien-tay-ho",
+      "round": 27,
+      "kickoff": "2027-02-13T16:30:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "tay-ho",
+      "status": "scheduled"
+    },
+    {
+      "id": "r27-song-lam-cuu-long",
+      "round": 27,
+      "kickoff": "2027-02-14T11:30:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "cuu-long",
+      "status": "scheduled"
+    },
+    {
+      "id": "r27-pho-hien-truong-son",
+      "round": 27,
+      "kickoff": "2027-02-14T11:30:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "truong-son",
+      "status": "scheduled"
+    },
+    {
+      "id": "r27-song-han-lam-vien",
+      "round": 27,
+      "kickoff": "2027-02-14T14:00:00.000Z",
+      "homeId": "song-han",
+      "awayId": "lam-vien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r27-ha-thanh-ben-nghe",
+      "round": 27,
+      "kickoff": "2027-02-14T16:30:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "ben-nghe",
+      "status": "scheduled"
+    },
+    {
+      "id": "r28-bach-dang-man-dan",
+      "round": 28,
+      "kickoff": "2027-02-20T11:30:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "man-dan",
+      "status": "scheduled"
+    },
+    {
+      "id": "r28-co-do-tam-dao",
+      "round": 28,
+      "kickoff": "2027-02-20T11:30:00.000Z",
+      "homeId": "co-do",
+      "awayId": "tam-dao",
+      "status": "scheduled"
+    },
+    {
+      "id": "r28-hai-van-vinh-ha",
+      "round": 28,
+      "kickoff": "2027-02-20T14:00:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "vinh-ha",
+      "status": "scheduled"
+    },
+    {
+      "id": "r28-phu-sa-nui-chua",
+      "round": 28,
+      "kickoff": "2027-02-20T14:00:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "nui-chua",
+      "status": "scheduled"
+    },
+    {
+      "id": "r28-tay-ho-dong-thap",
+      "round": 28,
+      "kickoff": "2027-02-20T14:00:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "dong-thap",
+      "status": "scheduled"
+    },
+    {
+      "id": "r28-cuu-long-ca-mau",
+      "round": 28,
+      "kickoff": "2027-02-20T16:30:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "ca-mau",
+      "status": "scheduled"
+    },
+    {
+      "id": "r28-truong-son-hoang-lien",
+      "round": 28,
+      "kickoff": "2027-02-21T11:30:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "hoang-lien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r28-lam-vien-song-lam",
+      "round": 28,
+      "kickoff": "2027-02-21T11:30:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "song-lam",
+      "status": "scheduled"
+    },
+    {
+      "id": "r28-ben-nghe-pho-hien",
+      "round": 28,
+      "kickoff": "2027-02-21T14:00:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "pho-hien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r28-ha-thanh-song-han",
+      "round": 28,
+      "kickoff": "2027-02-21T16:30:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "song-han",
+      "status": "scheduled"
+    },
+    {
+      "id": "r29-man-dan-co-do",
+      "round": 29,
+      "kickoff": "2027-02-27T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "co-do",
+      "status": "scheduled"
+    },
+    {
+      "id": "r29-bach-dang-hai-van",
+      "round": 29,
+      "kickoff": "2027-02-27T11:30:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "hai-van",
+      "status": "scheduled"
+    },
+    {
+      "id": "r29-tam-dao-phu-sa",
+      "round": 29,
+      "kickoff": "2027-02-27T14:00:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "phu-sa",
+      "status": "scheduled"
+    },
+    {
+      "id": "r29-vinh-ha-tay-ho",
+      "round": 29,
+      "kickoff": "2027-02-27T14:00:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "tay-ho",
+      "status": "scheduled"
+    },
+    {
+      "id": "r29-nui-chua-cuu-long",
+      "round": 29,
+      "kickoff": "2027-02-27T14:00:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "cuu-long",
+      "status": "scheduled"
+    },
+    {
+      "id": "r29-dong-thap-truong-son",
+      "round": 29,
+      "kickoff": "2027-02-27T16:30:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "truong-son",
+      "status": "scheduled"
+    },
+    {
+      "id": "r29-ca-mau-lam-vien",
+      "round": 29,
+      "kickoff": "2027-02-28T11:30:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "lam-vien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r29-hoang-lien-ben-nghe",
+      "round": 29,
+      "kickoff": "2027-02-28T11:30:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "ben-nghe",
+      "status": "scheduled"
+    },
+    {
+      "id": "r29-song-lam-ha-thanh",
+      "round": 29,
+      "kickoff": "2027-02-28T14:00:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "ha-thanh",
+      "status": "scheduled"
+    },
+    {
+      "id": "r29-pho-hien-song-han",
+      "round": 29,
+      "kickoff": "2027-02-28T16:30:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "song-han",
+      "status": "scheduled"
+    },
+    {
+      "id": "r30-hai-van-man-dan",
+      "round": 30,
+      "kickoff": "2027-03-06T11:30:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "man-dan",
+      "status": "scheduled"
+    },
+    {
+      "id": "r30-phu-sa-co-do",
+      "round": 30,
+      "kickoff": "2027-03-06T11:30:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "co-do",
+      "status": "scheduled"
+    },
+    {
+      "id": "r30-tay-ho-bach-dang",
+      "round": 30,
+      "kickoff": "2027-03-06T14:00:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "bach-dang",
+      "status": "scheduled"
+    },
+    {
+      "id": "r30-cuu-long-tam-dao",
+      "round": 30,
+      "kickoff": "2027-03-06T14:00:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "tam-dao",
+      "status": "scheduled"
+    },
+    {
+      "id": "r30-truong-son-vinh-ha",
+      "round": 30,
+      "kickoff": "2027-03-06T14:00:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "vinh-ha",
+      "status": "scheduled"
+    },
+    {
+      "id": "r30-lam-vien-nui-chua",
+      "round": 30,
+      "kickoff": "2027-03-06T16:30:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "nui-chua",
+      "status": "scheduled"
+    },
+    {
+      "id": "r30-ben-nghe-dong-thap",
+      "round": 30,
+      "kickoff": "2027-03-07T11:30:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "dong-thap",
+      "status": "scheduled"
+    },
+    {
+      "id": "r30-ha-thanh-ca-mau",
+      "round": 30,
+      "kickoff": "2027-03-07T11:30:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "ca-mau",
+      "status": "scheduled"
+    },
+    {
+      "id": "r30-song-han-hoang-lien",
+      "round": 30,
+      "kickoff": "2027-03-07T14:00:00.000Z",
+      "homeId": "song-han",
+      "awayId": "hoang-lien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r30-pho-hien-song-lam",
+      "round": 30,
+      "kickoff": "2027-03-07T16:30:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "song-lam",
+      "status": "scheduled"
+    },
+    {
+      "id": "r31-man-dan-phu-sa",
+      "round": 31,
+      "kickoff": "2027-03-13T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "phu-sa",
+      "status": "scheduled"
+    },
+    {
+      "id": "r31-hai-van-tay-ho",
+      "round": 31,
+      "kickoff": "2027-03-13T11:30:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "tay-ho",
+      "status": "scheduled"
+    },
+    {
+      "id": "r31-co-do-cuu-long",
+      "round": 31,
+      "kickoff": "2027-03-13T14:00:00.000Z",
+      "homeId": "co-do",
+      "awayId": "cuu-long",
+      "status": "scheduled"
+    },
+    {
+      "id": "r31-bach-dang-truong-son",
+      "round": 31,
+      "kickoff": "2027-03-13T14:00:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "truong-son",
+      "status": "scheduled"
+    },
+    {
+      "id": "r31-tam-dao-lam-vien",
+      "round": 31,
+      "kickoff": "2027-03-13T14:00:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "lam-vien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r31-vinh-ha-ben-nghe",
+      "round": 31,
+      "kickoff": "2027-03-13T16:30:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "ben-nghe",
+      "status": "scheduled"
+    },
+    {
+      "id": "r31-nui-chua-ha-thanh",
+      "round": 31,
+      "kickoff": "2027-03-14T11:30:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "ha-thanh",
+      "status": "scheduled"
+    },
+    {
+      "id": "r31-dong-thap-song-han",
+      "round": 31,
+      "kickoff": "2027-03-14T11:30:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "song-han",
+      "status": "scheduled"
+    },
+    {
+      "id": "r31-ca-mau-pho-hien",
+      "round": 31,
+      "kickoff": "2027-03-14T14:00:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "pho-hien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r31-hoang-lien-song-lam",
+      "round": 31,
+      "kickoff": "2027-03-14T16:30:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "song-lam",
+      "status": "scheduled"
+    },
+    {
+      "id": "r32-tay-ho-man-dan",
+      "round": 32,
+      "kickoff": "2027-03-20T11:30:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "man-dan",
+      "status": "scheduled"
+    },
+    {
+      "id": "r32-cuu-long-phu-sa",
+      "round": 32,
+      "kickoff": "2027-03-20T11:30:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "phu-sa",
+      "status": "scheduled"
+    },
+    {
+      "id": "r32-truong-son-hai-van",
+      "round": 32,
+      "kickoff": "2027-03-20T14:00:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "hai-van",
+      "status": "scheduled"
+    },
+    {
+      "id": "r32-lam-vien-co-do",
+      "round": 32,
+      "kickoff": "2027-03-20T14:00:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "co-do",
+      "status": "scheduled"
+    },
+    {
+      "id": "r32-ben-nghe-bach-dang",
+      "round": 32,
+      "kickoff": "2027-03-20T14:00:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "bach-dang",
+      "status": "scheduled"
+    },
+    {
+      "id": "r32-ha-thanh-tam-dao",
+      "round": 32,
+      "kickoff": "2027-03-20T16:30:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "tam-dao",
+      "status": "scheduled"
+    },
+    {
+      "id": "r32-song-han-vinh-ha",
+      "round": 32,
+      "kickoff": "2027-03-21T11:30:00.000Z",
+      "homeId": "song-han",
+      "awayId": "vinh-ha",
+      "status": "scheduled"
+    },
+    {
+      "id": "r32-pho-hien-nui-chua",
+      "round": 32,
+      "kickoff": "2027-03-21T11:30:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "nui-chua",
+      "status": "scheduled"
+    },
+    {
+      "id": "r32-song-lam-dong-thap",
+      "round": 32,
+      "kickoff": "2027-03-21T14:00:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "dong-thap",
+      "status": "scheduled"
+    },
+    {
+      "id": "r32-hoang-lien-ca-mau",
+      "round": 32,
+      "kickoff": "2027-03-21T16:30:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "ca-mau",
+      "status": "scheduled"
+    },
+    {
+      "id": "r33-man-dan-cuu-long",
+      "round": 33,
+      "kickoff": "2027-03-27T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "cuu-long",
+      "status": "scheduled"
+    },
+    {
+      "id": "r33-tay-ho-truong-son",
+      "round": 33,
+      "kickoff": "2027-03-27T11:30:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "truong-son",
+      "status": "scheduled"
+    },
+    {
+      "id": "r33-phu-sa-lam-vien",
+      "round": 33,
+      "kickoff": "2027-03-27T14:00:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "lam-vien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r33-hai-van-ben-nghe",
+      "round": 33,
+      "kickoff": "2027-03-27T14:00:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "ben-nghe",
+      "status": "scheduled"
+    },
+    {
+      "id": "r33-co-do-ha-thanh",
+      "round": 33,
+      "kickoff": "2027-03-27T14:00:00.000Z",
+      "homeId": "co-do",
+      "awayId": "ha-thanh",
+      "status": "scheduled"
+    },
+    {
+      "id": "r33-bach-dang-song-han",
+      "round": 33,
+      "kickoff": "2027-03-27T16:30:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "song-han",
+      "status": "scheduled"
+    },
+    {
+      "id": "r33-tam-dao-pho-hien",
+      "round": 33,
+      "kickoff": "2027-03-28T11:30:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "pho-hien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r33-vinh-ha-song-lam",
+      "round": 33,
+      "kickoff": "2027-03-28T11:30:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "song-lam",
+      "status": "scheduled"
+    },
+    {
+      "id": "r33-nui-chua-hoang-lien",
+      "round": 33,
+      "kickoff": "2027-03-28T14:00:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "hoang-lien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r33-dong-thap-ca-mau",
+      "round": 33,
+      "kickoff": "2027-03-28T16:30:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "ca-mau",
+      "status": "scheduled"
+    },
+    {
+      "id": "r34-truong-son-man-dan",
+      "round": 34,
+      "kickoff": "2027-04-03T11:30:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "man-dan",
+      "status": "scheduled"
+    },
+    {
+      "id": "r34-lam-vien-cuu-long",
+      "round": 34,
+      "kickoff": "2027-04-03T11:30:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "cuu-long",
+      "status": "scheduled"
+    },
+    {
+      "id": "r34-ben-nghe-tay-ho",
+      "round": 34,
+      "kickoff": "2027-04-03T14:00:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "tay-ho",
+      "status": "scheduled"
+    },
+    {
+      "id": "r34-ha-thanh-phu-sa",
+      "round": 34,
+      "kickoff": "2027-04-03T14:00:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "phu-sa",
+      "status": "scheduled"
+    },
+    {
+      "id": "r34-song-han-hai-van",
+      "round": 34,
+      "kickoff": "2027-04-03T14:00:00.000Z",
+      "homeId": "song-han",
+      "awayId": "hai-van",
+      "status": "scheduled"
+    },
+    {
+      "id": "r34-pho-hien-co-do",
+      "round": 34,
+      "kickoff": "2027-04-03T16:30:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "co-do",
+      "status": "scheduled"
+    },
+    {
+      "id": "r34-song-lam-bach-dang",
+      "round": 34,
+      "kickoff": "2027-04-04T11:30:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "bach-dang",
+      "status": "scheduled"
+    },
+    {
+      "id": "r34-hoang-lien-tam-dao",
+      "round": 34,
+      "kickoff": "2027-04-04T11:30:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "tam-dao",
+      "status": "scheduled"
+    },
+    {
+      "id": "r34-ca-mau-vinh-ha",
+      "round": 34,
+      "kickoff": "2027-04-04T14:00:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "vinh-ha",
+      "status": "scheduled"
+    },
+    {
+      "id": "r34-dong-thap-nui-chua",
+      "round": 34,
+      "kickoff": "2027-04-04T16:30:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "nui-chua",
+      "status": "scheduled"
+    },
+    {
+      "id": "r35-man-dan-lam-vien",
+      "round": 35,
+      "kickoff": "2027-04-10T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "lam-vien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r35-truong-son-ben-nghe",
+      "round": 35,
+      "kickoff": "2027-04-10T11:30:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "ben-nghe",
+      "status": "scheduled"
+    },
+    {
+      "id": "r35-cuu-long-ha-thanh",
+      "round": 35,
+      "kickoff": "2027-04-10T14:00:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "ha-thanh",
+      "status": "scheduled"
+    },
+    {
+      "id": "r35-tay-ho-song-han",
+      "round": 35,
+      "kickoff": "2027-04-10T14:00:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "song-han",
+      "status": "scheduled"
+    },
+    {
+      "id": "r35-phu-sa-pho-hien",
+      "round": 35,
+      "kickoff": "2027-04-10T14:00:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "pho-hien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r35-hai-van-song-lam",
+      "round": 35,
+      "kickoff": "2027-04-10T16:30:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "song-lam",
+      "status": "scheduled"
+    },
+    {
+      "id": "r35-co-do-hoang-lien",
+      "round": 35,
+      "kickoff": "2027-04-11T11:30:00.000Z",
+      "homeId": "co-do",
+      "awayId": "hoang-lien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r35-bach-dang-ca-mau",
+      "round": 35,
+      "kickoff": "2027-04-11T11:30:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "ca-mau",
+      "status": "scheduled"
+    },
+    {
+      "id": "r35-tam-dao-dong-thap",
+      "round": 35,
+      "kickoff": "2027-04-11T14:00:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "dong-thap",
+      "status": "scheduled"
+    },
+    {
+      "id": "r35-vinh-ha-nui-chua",
+      "round": 35,
+      "kickoff": "2027-04-11T16:30:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "nui-chua",
+      "status": "scheduled"
+    },
+    {
+      "id": "r36-ben-nghe-man-dan",
+      "round": 36,
+      "kickoff": "2027-04-17T11:30:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "man-dan",
+      "status": "scheduled"
+    },
+    {
+      "id": "r36-ha-thanh-lam-vien",
+      "round": 36,
+      "kickoff": "2027-04-17T11:30:00.000Z",
+      "homeId": "ha-thanh",
+      "awayId": "lam-vien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r36-song-han-truong-son",
+      "round": 36,
+      "kickoff": "2027-04-17T14:00:00.000Z",
+      "homeId": "song-han",
+      "awayId": "truong-son",
+      "status": "scheduled"
+    },
+    {
+      "id": "r36-pho-hien-cuu-long",
+      "round": 36,
+      "kickoff": "2027-04-17T14:00:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "cuu-long",
+      "status": "scheduled"
+    },
+    {
+      "id": "r36-song-lam-tay-ho",
+      "round": 36,
+      "kickoff": "2027-04-17T14:00:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "tay-ho",
+      "status": "scheduled"
+    },
+    {
+      "id": "r36-hoang-lien-phu-sa",
+      "round": 36,
+      "kickoff": "2027-04-17T16:30:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "phu-sa",
+      "status": "scheduled"
+    },
+    {
+      "id": "r36-ca-mau-hai-van",
+      "round": 36,
+      "kickoff": "2027-04-18T11:30:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "hai-van",
+      "status": "scheduled"
+    },
+    {
+      "id": "r36-dong-thap-co-do",
+      "round": 36,
+      "kickoff": "2027-04-18T11:30:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "co-do",
+      "status": "scheduled"
+    },
+    {
+      "id": "r36-nui-chua-bach-dang",
+      "round": 36,
+      "kickoff": "2027-04-18T14:00:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "bach-dang",
+      "status": "scheduled"
+    },
+    {
+      "id": "r36-vinh-ha-tam-dao",
+      "round": 36,
+      "kickoff": "2027-04-18T16:30:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "tam-dao",
+      "status": "scheduled"
+    },
+    {
+      "id": "r37-man-dan-ha-thanh",
+      "round": 37,
+      "kickoff": "2027-04-24T11:30:00.000Z",
+      "homeId": "man-dan",
+      "awayId": "ha-thanh",
+      "status": "scheduled"
+    },
+    {
+      "id": "r37-ben-nghe-song-han",
+      "round": 37,
+      "kickoff": "2027-04-24T11:30:00.000Z",
+      "homeId": "ben-nghe",
+      "awayId": "song-han",
+      "status": "scheduled"
+    },
+    {
+      "id": "r37-lam-vien-pho-hien",
+      "round": 37,
+      "kickoff": "2027-04-24T14:00:00.000Z",
+      "homeId": "lam-vien",
+      "awayId": "pho-hien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r37-truong-son-song-lam",
+      "round": 37,
+      "kickoff": "2027-04-24T14:00:00.000Z",
+      "homeId": "truong-son",
+      "awayId": "song-lam",
+      "status": "scheduled"
+    },
+    {
+      "id": "r37-cuu-long-hoang-lien",
+      "round": 37,
+      "kickoff": "2027-04-24T14:00:00.000Z",
+      "homeId": "cuu-long",
+      "awayId": "hoang-lien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r37-tay-ho-ca-mau",
+      "round": 37,
+      "kickoff": "2027-04-24T16:30:00.000Z",
+      "homeId": "tay-ho",
+      "awayId": "ca-mau",
+      "status": "scheduled"
+    },
+    {
+      "id": "r37-phu-sa-dong-thap",
+      "round": 37,
+      "kickoff": "2027-04-25T11:30:00.000Z",
+      "homeId": "phu-sa",
+      "awayId": "dong-thap",
+      "status": "scheduled"
+    },
+    {
+      "id": "r37-hai-van-nui-chua",
+      "round": 37,
+      "kickoff": "2027-04-25T11:30:00.000Z",
+      "homeId": "hai-van",
+      "awayId": "nui-chua",
+      "status": "scheduled"
+    },
+    {
+      "id": "r37-co-do-vinh-ha",
+      "round": 37,
+      "kickoff": "2027-04-25T14:00:00.000Z",
+      "homeId": "co-do",
+      "awayId": "vinh-ha",
+      "status": "scheduled"
+    },
+    {
+      "id": "r37-bach-dang-tam-dao",
+      "round": 37,
+      "kickoff": "2027-04-25T16:30:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "tam-dao",
+      "status": "scheduled"
+    },
+    {
+      "id": "r38-song-han-man-dan",
+      "round": 38,
+      "kickoff": "2027-05-01T11:30:00.000Z",
+      "homeId": "song-han",
+      "awayId": "man-dan",
+      "status": "scheduled"
+    },
+    {
+      "id": "r38-pho-hien-ha-thanh",
+      "round": 38,
+      "kickoff": "2027-05-01T11:30:00.000Z",
+      "homeId": "pho-hien",
+      "awayId": "ha-thanh",
+      "status": "scheduled"
+    },
+    {
+      "id": "r38-song-lam-ben-nghe",
+      "round": 38,
+      "kickoff": "2027-05-01T14:00:00.000Z",
+      "homeId": "song-lam",
+      "awayId": "ben-nghe",
+      "status": "scheduled"
+    },
+    {
+      "id": "r38-hoang-lien-lam-vien",
+      "round": 38,
+      "kickoff": "2027-05-01T14:00:00.000Z",
+      "homeId": "hoang-lien",
+      "awayId": "lam-vien",
+      "status": "scheduled"
+    },
+    {
+      "id": "r38-ca-mau-truong-son",
+      "round": 38,
+      "kickoff": "2027-05-01T14:00:00.000Z",
+      "homeId": "ca-mau",
+      "awayId": "truong-son",
+      "status": "scheduled"
+    },
+    {
+      "id": "r38-dong-thap-cuu-long",
+      "round": 38,
+      "kickoff": "2027-05-01T16:30:00.000Z",
+      "homeId": "dong-thap",
+      "awayId": "cuu-long",
+      "status": "scheduled"
+    },
+    {
+      "id": "r38-nui-chua-tay-ho",
+      "round": 38,
+      "kickoff": "2027-05-02T11:30:00.000Z",
+      "homeId": "nui-chua",
+      "awayId": "tay-ho",
+      "status": "scheduled"
+    },
+    {
+      "id": "r38-vinh-ha-phu-sa",
+      "round": 38,
+      "kickoff": "2027-05-02T11:30:00.000Z",
+      "homeId": "vinh-ha",
+      "awayId": "phu-sa",
+      "status": "scheduled"
+    },
+    {
+      "id": "r38-tam-dao-hai-van",
+      "round": 38,
+      "kickoff": "2027-05-02T14:00:00.000Z",
+      "homeId": "tam-dao",
+      "awayId": "hai-van",
+      "status": "scheduled"
+    },
+    {
+      "id": "r38-bach-dang-co-do",
+      "round": 38,
+      "kickoff": "2027-05-02T16:30:00.000Z",
+      "homeId": "bach-dang",
+      "awayId": "co-do",
+      "status": "scheduled"
+    }
+  ],
+  "reactions": [
+    {
+      "id": "r15-man-dan-truong-son-fan-1",
+      "matchId": "r15-man-dan-truong-son",
+      "author": "Tuấn \"Cổng B\"",
+      "mood": "furious",
+      "text": "Năm trận thua liền. Đội hình này đá như chưa từng gặp nhau trước giờ bóng lăn.",
+      "postedAt": "2026-11-21T13:20:00.000Z"
+    },
+    {
+      "id": "r15-man-dan-truong-son-fan-2",
+      "matchId": "r15-man-dan-truong-son",
+      "author": "Linh Fan Cứng",
+      "mood": "heartbroken",
+      "text": "Đi xe 3 tiếng lên sân, về nhà với 0 điểm và một cơn mưa. Vẫn mua vé trận sau.",
+      "postedAt": "2026-11-21T13:27:00.000Z"
+    },
+    {
+      "id": "r15-man-dan-truong-son-fan-3",
+      "matchId": "r15-man-dan-truong-son",
+      "author": "Bác Hùng 1978",
+      "mood": "numb",
+      "text": "Tôi xem Man Dan 48 năm. Không còn cảm giác gì nữa, chỉ còn thói quen.",
+      "postedAt": "2026-11-21T13:34:00.000Z"
+    },
+    {
+      "id": "r16-lam-vien-man-dan-fan-1",
+      "matchId": "r16-lam-vien-man-dan",
+      "author": "Tuấn \"Cổng B\"",
+      "mood": "furious",
+      "text": "Năm trận thua liền. Đội hình này đá như chưa từng gặp nhau trước giờ bóng lăn.",
+      "postedAt": "2026-11-28T13:20:00.000Z"
+    },
+    {
+      "id": "r16-lam-vien-man-dan-fan-2",
+      "matchId": "r16-lam-vien-man-dan",
+      "author": "Linh Fan Cứng",
+      "mood": "heartbroken",
+      "text": "Đi xe 3 tiếng lên sân, về nhà với 0 điểm và một cơn mưa. Vẫn mua vé trận sau.",
+      "postedAt": "2026-11-28T13:27:00.000Z"
+    },
+    {
+      "id": "r16-lam-vien-man-dan-fan-3",
+      "matchId": "r16-lam-vien-man-dan",
+      "author": "Bác Hùng 1978",
+      "mood": "numb",
+      "text": "Tôi xem Man Dan 48 năm. Không còn cảm giác gì nữa, chỉ còn thói quen.",
+      "postedAt": "2026-11-28T13:34:00.000Z"
+    },
+    {
+      "id": "r17-man-dan-ben-nghe-fan-1",
+      "matchId": "r17-man-dan-ben-nghe",
+      "author": "Tuấn \"Cổng B\"",
+      "mood": "furious",
+      "text": "Năm trận thua liền. Đội hình này đá như chưa từng gặp nhau trước giờ bóng lăn.",
+      "postedAt": "2026-12-05T13:20:00.000Z"
+    },
+    {
+      "id": "r17-man-dan-ben-nghe-fan-2",
+      "matchId": "r17-man-dan-ben-nghe",
+      "author": "Linh Fan Cứng",
+      "mood": "heartbroken",
+      "text": "Đi xe 3 tiếng lên sân, về nhà với 0 điểm và một cơn mưa. Vẫn mua vé trận sau.",
+      "postedAt": "2026-12-05T13:27:00.000Z"
+    },
+    {
+      "id": "r17-man-dan-ben-nghe-fan-3",
+      "matchId": "r17-man-dan-ben-nghe",
+      "author": "Bác Hùng 1978",
+      "mood": "numb",
+      "text": "Tôi xem Man Dan 48 năm. Không còn cảm giác gì nữa, chỉ còn thói quen.",
+      "postedAt": "2026-12-05T13:34:00.000Z"
+    },
+    {
+      "id": "r17-man-dan-ben-nghe-fan-4",
+      "matchId": "r17-man-dan-ben-nghe",
+      "author": "Mai Hậu Vệ Cánh",
+      "mood": "sarcastic",
+      "text": "Tin vui: chúng ta dẫn đầu giải về số lần chạm khung gỗ. Tin buồn: phần còn lại.",
+      "postedAt": "2026-12-05T13:41:00.000Z"
+    },
+    {
+      "id": "r17-man-dan-ben-nghe-fan-5",
+      "matchId": "r17-man-dan-ben-nghe",
+      "author": "Khoa Tifo",
+      "mood": "hopeful",
+      "text": "Còn 21 vòng. Đội áp chót chỉ hơn ta vài điểm. Chưa hết đâu, đứng dậy đi Man Dan!",
+      "postedAt": "2026-12-05T13:48:00.000Z"
+    }
+  ],
+  "pointDeductions": [
+    {
+      "teamId": "pho-hien",
+      "points": 4,
+      "reason": "Vi phạm quy định tài chính"
+    }
+  ]
+}
