@@ -72,6 +72,18 @@ Format per entry: **(1) prompt → (2) faulty output → (3) root cause → (4) 
    on outdated knowledge of the test environment.
 4. **Fix:** always replace both functions with spies in `tests/setup.ts`. Fix commit: `________`
 
+
+## F-06 · Revocation check made every real request fail with 401
+1. **Prompt:** "Verify Firebase ID tokens on the server with firebase-admin, using only the project id."
+2. **Faulty output:** `await auth.verifyIdToken(idToken, true);`
+3. **Root cause:** `checkRevoked = true` makes firebase-admin call `getUser()`, which needs
+   service-account credentials. The app is initialised with `{ projectId }` only, so every real token
+   would be rejected and the API would answer 401 to signed-in users. Unit tests did not catch it
+   because they inject a fake verifier; it was found by reading the firebase-admin source
+   (`base-auth.js › verifyDecodedJWTNotRevokedOrDisabled`) before the first live run.
+4. **Fix:** call `verifyIdToken(idToken)` (signature, audience, issuer and expiry are still checked).
+   Regression test: `server/tests/firebaseAdmin.test.ts` fails on the old call and passes on the fix.
+   Fix commit: `________`
 ---
 
 ## Patterns from the Lab 6 slides that the AI was explicitly prevented from generating

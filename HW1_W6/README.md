@@ -78,7 +78,7 @@ npm run dev                 # http://localhost:5173  (proxies /api → :4000)
 cd server && npm run typecheck && npm run lint && npm test && npm run build
 cd client && npm run typecheck && npm run lint && npm test && npm run build && npm run check:bundle
 ```
-Current status: server 65 tests, client 69 tests, 0 lint warnings, axe 0 violations in Chrome
+Current status: server 68 tests, client 69 tests, 0 lint warnings, axe 0 violations in Chrome
 (desktop, dialog, 375 px), no horizontal scroll at 375 px, all targets ≥ 44 px, 0 console warnings.
 
 ## API
