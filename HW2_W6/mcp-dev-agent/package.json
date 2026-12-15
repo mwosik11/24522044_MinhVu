@@ -1,0 +1,43 @@
+{
+  "name": "hw2-w6-mcp-dev-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom MCP v2 server (3 web-dev QA tools) + bounded ToolLoopAgent with human approval",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "mcp-dev-agent": "dist/server.js" },
+  "scripts": {
+    "server": "tsx src/server.ts",
+    "agent": "tsx src/agent/cli.ts",
+    "demo:setup": "tsx scripts/create-demo-workspace.ts",
+    "demo:serve": "tsx scripts/serve-demo.ts",
+    "inspect": "tsx scripts/inspect-tools.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "browsers": "playwright install chromium"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.120",
+    "@ai-sdk/google": "^4.0.139",
+    "@ai-sdk/mcp": "^2.0.115",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "ai": "^7.1.5",
+    "diff": "^9.0.0",
+    "ignore": "^7.0.17",
+    "playwright": "^1.66.0",
+    "typescript": "~6.0.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^22.19.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "tsx": "^4.23.16",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
