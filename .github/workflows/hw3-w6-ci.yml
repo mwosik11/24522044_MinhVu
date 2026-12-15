@@ -1,0 +1,115 @@
+# Quality gates for Lab 6 · Homework 3 (HW3_W6): Man Dan FC tracker.
+# GitHub only reads workflows from the repository root, so this file lives in
+# Practical_Web/.github/workflows/ but is scoped to the HW3_W6 folder:
+# it triggers only on HW3_W6 changes and every `run` step executes inside it.
+name: HW3 CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'HW3_W6/**'
+      - '.github/workflows/hw3-w6-ci.yml'
+  pull_request:
+    paths:
+      - 'HW3_W6/**'
+      - '.github/workflows/hw3-w6-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hw3-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: HW3_W6
+
+env:
+  # Never send CI noise to Sentry
+  VITE_SENTRY_DSN: ''
+
+jobs:
+  quality:
+    name: Typecheck, lint, Vitest, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: HW3_W6/package-lock.json
+
+      - name: Install exact dependencies
+        run: npm ci
+
+      - name: TypeScript strict check (tsc --noEmit via project references)
+        run: npm run typecheck
+
+      - name: ESLint (zero warnings, jsx-a11y strict)
+        run: npm run lint
+
+      - name: Vitest (streak-edge regressions, feed, observability, components)
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  e2e:
+    name: Playwright E2E + axe (WCAG 2.2 AA)
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: HW3_W6/package-lock.json
+      - run: npm ci
+      - name: Install Chromium and its system libraries (only the browser we test)
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end, real-time and accessibility tests (headless)
+        run: npm run e2e
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: hw3-playwright-report
+          path: HW3_W6/playwright-report/
+          retention-days: 14
+
+  lighthouse:
+    name: Lighthouse CI (accessibility >= 95)
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: HW3_W6/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Lighthouse (3 runs, median, assertions in lighthouserc.cjs)
+        run: npm run lighthouse
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: hw3-lighthouse
+          path: HW3_W6/.lighthouseci/
+          retention-days: 14
