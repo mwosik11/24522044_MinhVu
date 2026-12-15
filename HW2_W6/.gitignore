@@ -1,0 +1,18 @@
+# dependencies / build output
+node_modules
+dist/
+
+# secrets — only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# generated demo project (contains planted fake secrets on purpose)
+.demo-workspace/
+
+# tooling
+*.log
+coverage/
+playwright-report/
+test-results/
+.DS_Store
