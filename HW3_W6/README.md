@@ -11,7 +11,7 @@ Live dashboard for a **fictional** club in a fictional league:
 - **Real-time** — the season JSON is polled every 30 s (paused in background tabs, exponential back-off on errors);
   changes are announced to screen readers. `?feed=demo` replays a live match so the behaviour can be shown any day.
 
-**Live URL:** `https://<your-deployment>` ← replace after deploying (see below).
+**Live URL:** https://hw3w6.vercel.app (Vercel, root directory `HW3_W6`) · live-match demo: https://hw3w6.vercel.app/?feed=demo
 
 ## Architecture
 ```
