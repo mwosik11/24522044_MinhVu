@@ -31,3 +31,4 @@ Every rule names the check that enforces it, so breaking a rule fails a command,
 | R1 | No GridFS, no body-parser. | ESLint `no-restricted-imports` |
 | R2 | `.env` is never committed; `.env.example` documents every variable. | `.gitignore` |
 | R3 | Dependencies stay free of known high/critical advisories; installs come from `package-lock.json`. | `npm audit` in CI, `npm ci` |
+| R4 | Server code must load under Node's own ESM loader, not only under Vitest/Vite: import CommonJS packages' extras (e.g. `mongoose.models`) from the default export. | `server/src/runtimeImports.test.ts` |

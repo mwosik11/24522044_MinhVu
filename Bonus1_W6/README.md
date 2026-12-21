@@ -52,7 +52,7 @@ Design notes:
 ```bash
 npm run typecheck
 npm run lint
-npm test                          # 42 tests, no database or network needed
+npm test                          # 43 tests, no database or network needed
 npm run build
 npm audit                         # 0 vulnerabilities
 npx playwright install chromium
@@ -64,6 +64,7 @@ MONGODB_TEST_URI="mongodb://127.0.0.1:27017" npm run test:integration   # real M
 |---|---|
 | `server/src/services/postService.test.ts` | create vs replay, 409 on changed payload, E11000 race recovery, Pusher outage isolation |
 | `server/src/routes/posts.test.ts` | HTTP contract: 201 → 200 + header, 10 parallel → 1 row, 409, per-author scope, 400 details, malformed JSON, production ignores demo auth, no `requestHash` leak |
+| `server/src/runtimeImports.test.ts` | every server module loads under the **real Node ESM loader** (catches imports that Vitest tolerates but `npm run dev` rejects) |
 | `server/src/middleware/auth.test.ts` | Firebase token accepted / forged → 401, demo only outside production, Bearer beats demo |
 | `server/src/services/mongoosePostRepository.integration.test.ts` | **real MongoDB**: index `uniq_author_request` is unique, 20 concurrent identical writes → 1 document, raw duplicate → E11000 (runs in CI against a `mongo:8` service) |
 | `client/src/lib/offlineQueue.test.ts` | IndexedDB persistence, order, failure metadata, needs-attention flag, survives reload |

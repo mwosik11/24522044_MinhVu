@@ -1,4 +1,4 @@
-import { Schema, model, models } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
 const postSchema = new Schema(
   {
@@ -18,4 +18,7 @@ const postSchema = new Schema(
 postSchema.index({ authorUid: 1, clientRequestId: 1 }, { unique: true, name: 'uniq_author_request' });
 postSchema.index({ createdAt: -1 });
 
-export const PostModel = models.Post ?? model('Post', postSchema);
+// Mongoose 9's ESM entry only exports `Schema`, `model` and the default instance by name, so
+// `models` must be read from the default export (a named `import { models }` crashes at runtime
+// under Node ESM even though TypeScript accepts it).
+export const PostModel = mongoose.models.Post ?? mongoose.model('Post', postSchema);
