@@ -1,0 +1,58 @@
+name: Bonus1_W6 CI
+
+on:
+  push:
+    paths: ['Bonus1_W6/**', '.github/workflows/bonus1-w6-ci.yml']
+  pull_request:
+    paths: ['Bonus1_W6/**', '.github/workflows/bonus1-w6-ci.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bonus1-w6-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: Bonus1_W6
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      # Real MongoDB so the unique index (not just the in-memory fake) is proven in CI
+      mongo:
+        image: mongo:8
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Bonus1_W6/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:integration
+        env:
+          MONGODB_TEST_URI: mongodb://127.0.0.1:27017
+      - run: npm run build
+      - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+        env:
+          CI: 'true'
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bonus1-playwright-report
+          path: |
+            Bonus1_W6/playwright-report
+            Bonus1_W6/test-results
+          retention-days: 7
