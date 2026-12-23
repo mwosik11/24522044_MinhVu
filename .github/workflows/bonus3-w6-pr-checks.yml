@@ -1,0 +1,101 @@
+name: Bonus 3 PR Checks
+
+# UNTRUSTED stage: runs the proposed code (also from forks) with NO secrets and a read-only token.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ['Bonus3_W6/**', '.github/workflows/bonus3-w6-pr-checks.yml', '.github/workflows/bonus3-w6-pr-review.yml']
+  push:
+    branches: [main]
+    paths: ['Bonus3_W6/**', '.github/workflows/bonus3-w6-pr-checks.yml', '.github/workflows/bonus3-w6-pr-review.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bonus3-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  verify-and-preview:
+    name: Build, tests and preview audit (no secrets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Bonus3_W6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Bonus3_W6/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - name: Playwright E2E (preview audit against the bundled preview app)
+        run: npm run e2e
+
+      - name: Deploy ephemeral preview container
+        if: ${{ vars.PREVIEW_BASE_URL == '' }}
+        working-directory: .
+        env:
+          DOCKERFILE: ${{ vars.PREVIEW_DOCKERFILE || 'Bonus3_W6/preview-app/Dockerfile' }}
+          CONTEXT: ${{ vars.PREVIEW_CONTEXT || 'Bonus3_W6/preview-app' }}
+          CONTAINER_PORT: ${{ vars.PREVIEW_CONTAINER_PORT || '8080' }}
+        run: |
+          docker build --file "$DOCKERFILE" --tag "bonus3-preview:${GITHUB_RUN_ID}" "$CONTEXT"
+          docker run --detach --name "bonus3-preview-${GITHUB_RUN_ID}" \
+            --publish "127.0.0.1:4173:${CONTAINER_PORT}" \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --memory 512m --cpus 1 "bonus3-preview:${GITHUB_RUN_ID}"
+          echo "PREVIEW_BASE_URL=http://127.0.0.1:4173" >> "$GITHUB_ENV"
+      - name: Use externally hosted preview instead
+        if: ${{ vars.PREVIEW_BASE_URL != '' }}
+        env:
+          URL: ${{ vars.PREVIEW_BASE_URL }}
+        run: echo "PREVIEW_BASE_URL=$URL" >> "$GITHUB_ENV"
+      - name: Wait for the preview
+        run: |
+          for i in $(seq 1 45); do
+            curl --fail --silent --output /dev/null "$PREVIEW_BASE_URL" && exit 0
+            sleep 2
+          done
+          echo 'Preview did not become ready.' >&2
+          exit 1
+      - name: Playwright preview audit (ARIA snapshot, LCP/CLS/INP, Chrome DevTools trace)
+        env:
+          PREVIEW_AUDIT_PATH: artifacts/preview-audit.json
+        run: npm run preview:audit
+      - name: Upload preview evidence (data only, no secrets)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-audit-${{ env.HEAD_SHA }}
+          path: |
+            Bonus3_W6/artifacts/preview-audit.json
+            Bonus3_W6/artifacts/preview-trace.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bonus3-playwright-report-${{ github.run_id }}
+          path: |
+            Bonus3_W6/playwright-report
+            Bonus3_W6/test-results
+          retention-days: 7
+      - name: Stop preview container
+        if: always()
+        run: docker rm --force "bonus3-preview-${GITHUB_RUN_ID}" >/dev/null 2>&1 || true
