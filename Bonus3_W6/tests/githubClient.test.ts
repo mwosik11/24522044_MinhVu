@@ -24,4 +24,18 @@ describe('read-only GitHub client', () => {
     const client = new GitHubClient('t', 'https://api.github.test', (async () => json({ message: 'Not Found' }, 404)) as typeof fetch);
     await expect(client.getPullRequest('o', 'r', 1)).rejects.toBeInstanceOf(GitHubApiError);
   });
+
+  it('keeps only the newest check run per name (re-runs on the same commit)', async () => {
+    const runs = [
+      { id: 10, name: 'Build, tests and preview audit (no secrets)', status: 'completed', conclusion: 'failure' },
+      { id: 12, name: 'Vercel Preview Comments', status: 'completed', conclusion: 'success' },
+      { id: 15, name: 'Build, tests and preview audit (no secrets)', status: 'completed', conclusion: 'success' }
+    ];
+    const client = new GitHubClient('t', 'https://api.github.test', (async () => json({ check_runs: runs })) as typeof fetch);
+    const checks = await client.getCheckRuns('o', 'r', 'sha');
+    expect(checks).toEqual([
+      { name: 'Build, tests and preview audit (no secrets)', status: 'completed', conclusion: 'success', detailsUrl: null },
+      { name: 'Vercel Preview Comments', status: 'completed', conclusion: 'success', detailsUrl: null }
+    ]);
+  });
 });

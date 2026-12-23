@@ -100,18 +100,26 @@ export class GitHubClient implements GitHubReader {
     });
   }
   async getCheckRuns(owner: string, repo: string, sha: string): Promise<CheckRunSummary[]> {
-    const checkRuns: CheckRunSummary[] = [];
+    const checkRuns: Array<CheckRunSummary & { id: number }> = [];
     for (let page = 1; page <= 5; page += 1) {
       const raw = await this.getJson<any>(`repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commits/${encodeURIComponent(sha)}/check-runs?per_page=100&page=${page}`);
       const batch = raw.check_runs ?? [];
       checkRuns.push(...batch.map((run: any) => ({
+        id: typeof run.id === 'number' ? run.id : 0,
         name: String(run.name ?? 'unknown').slice(0, 300), status: String(run.status ?? 'unknown').slice(0, 100),
         conclusion: typeof run.conclusion === 'string' ? run.conclusion.slice(0, 100) : null,
         detailsUrl: typeof run.details_url === 'string' ? run.details_url.slice(0, 2_048) : null
       })));
       if (batch.length < 100) break;
     }
-    return checkRuns;
+    // A re-run or a second workflow run on the same commit (e.g. PR reopened) repeats the name:
+    // keep only the newest run per name (check-run ids increase monotonically).
+    const latest = new Map<string, CheckRunSummary & { id: number }>();
+    for (const run of checkRuns) {
+      const seen = latest.get(run.name);
+      if (!seen || run.id > seen.id) latest.set(run.name, run);
+    }
+    return [...latest.values()].map(({ id: _id, ...run }) => run);
   }
   async getPullRequestContext(owner: string, repo: string, pullNumber: number) {
     const [pullRequest, files] = await Promise.all([

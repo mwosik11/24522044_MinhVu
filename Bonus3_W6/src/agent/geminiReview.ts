@@ -45,7 +45,34 @@ function finalText(turn: InteractionTurn): string {
 }
 
 export interface ReviewRequest { owner: string; repo: string; pullNumber: number }
-export interface ReviewDependencies { interactions: InteractionsLike; callTool: ToolCaller; model: string }
+export interface RetryPolicy { attempts: number; baseDelayMs: number; sleep?: (ms: number) => Promise<void> }
+export const DEFAULT_RETRY: RetryPolicy = { attempts: 4, baseDelayMs: 2_000 };
+
+export interface ReviewDependencies { interactions: InteractionsLike; callTool: ToolCaller; model: string; retry?: RetryPolicy }
+
+/** 429 / 5xx and Gemini's "high demand" / UNAVAILABLE answers are temporary; anything else is not retried. */
+export function isTransientGeminiError(error: unknown): boolean {
+  const text = error instanceof Error ? error.message : String(error);
+  // A daily quota (free tier: N requests per day, "retry in 22h…") will not recover within seconds:
+  // retrying only burns more requests, so fail fast and keep the deterministic report.
+  if (/per day|PerDay|retry in \d+h/i.test(text)) return false;
+  const status = (error as { status?: unknown; code?: unknown } | null)?.status ?? (error as { code?: unknown } | null)?.code;
+  if (typeof status === 'number') return status === 429 || status >= 500;
+  const message = error instanceof Error ? error.message : String(error);
+  return /\b(429|500|502|503|504)\b|high demand|overloaded|UNAVAILABLE|RESOURCE_EXHAUSTED/i.test(message);
+}
+
+async function withRetry<T>(operation: () => Promise<T>, policy: RetryPolicy): Promise<T> {
+  const sleep = policy.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await operation();
+    } catch (error) {
+      if (attempt >= policy.attempts || !isTransientGeminiError(error)) throw error;
+      await sleep(policy.baseDelayMs * 2 ** (attempt - 1)); // 2 s, 4 s, 8 s
+    }
+  }
+}
 
 /**
  * Bounded Gemini Interactions function-calling loop over the MCP tools.
@@ -62,13 +89,13 @@ export async function createPullRequestReview(request: ReviewRequest, deps: Revi
   const history: Step[] = [{ type: 'user_input', content: [{ type: 'text', text: initialPrompt }] }];
 
   for (let round = 0; round < MAX_TOOL_ROUNDS; round += 1) {
-    const turn = await deps.interactions.create({
+    const turn = await withRetry(() => deps.interactions.create({
       model: deps.model,
       system_instruction: SYSTEM_INSTRUCTION,
       input: history,
       tools: TOOL_DECLARATIONS,
       store: false,
-    });
+    }), deps.retry ?? DEFAULT_RETRY);
     const generated = turn.steps ?? [];
     history.push(...generated);
     const calls = generated.filter((step): step is Step & FunctionCallStep => step.type === 'function_call');

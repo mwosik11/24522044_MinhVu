@@ -68,6 +68,13 @@ export async function auditPreview(url: string, options: AuditOptions = {}): Pro
         }
       }).observe({ type: 'event', buffered: true, durationThreshold: 16 } as PerformanceObserverInit);
     } catch { /* unsupported */ }
+    try {
+      // Event Timing only reports interactions >= 16 ms, so a fast page on a fast CI runner reported none
+      // (INP "n/a"). The first-input entry is always reported and gives the measured floor.
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as PerformanceEventTiming[]) metrics.inpMs = Math.max(metrics.inpMs ?? 0, entry.duration);
+      }).observe({ type: 'first-input', buffered: true });
+    } catch { /* unsupported */ }
   });
 
   let status: number | null;

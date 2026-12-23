@@ -34,7 +34,8 @@ describe('runReview', () => {
 
   it('a Gemini outage degrades to the deterministic report instead of failing the job', async () => {
     const interactions = { create: vi.fn(async () => { throw new Error('503 overloaded'); }) };
-    const md = await runReview({ owner: 'o', repo: 'r', pullNumber: 3, mcp: fakeMcp(), gemini: { interactions, model: 'm' } });
+    const md = await runReview({ owner: 'o', repo: 'r', pullNumber: 3, mcp: fakeMcp(), gemini: { interactions, model: 'm', retry: { attempts: 3, baseDelayMs: 0 } } });
+    expect(interactions.create).toHaveBeenCalledTimes(3); // retried, then degraded
     expect(md).toContain('Gemini review failed: 503 overloaded');
     expect(md).toContain('UNSAFE_HTML_SINK');
   });
