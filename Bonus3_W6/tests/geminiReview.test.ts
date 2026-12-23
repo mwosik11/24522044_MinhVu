@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { MAX_TOOL_ROUNDS, TOOL_DECLARATIONS, createPullRequestReview, type InteractionTurn, type InteractionsLike } from '../src/agent/geminiReview.js';
+import { MAX_TOOL_ROUNDS, TOOL_DECLARATIONS, createPullRequestReview, isTransientGeminiError, type InteractionTurn, type InteractionsLike } from '../src/agent/geminiReview.js';
 import { REVIEW_TOOL_NAMES } from '../src/mcp/tools.js';
 
 const request = { owner: 'uit', repo: 'web', pullNumber: 7 };
@@ -59,5 +59,28 @@ describe('Gemini Interactions loop over MCP tools', () => {
     const interactions = { create: vi.fn(async () => loop) };
     await expect(createPullRequestReview(request, { interactions, callTool: vi.fn(async () => ({})), model: 'm' })).rejects.toThrow(/round tool-call budget/);
     expect(interactions.create).toHaveBeenCalledTimes(MAX_TOOL_ROUNDS);
+  });
+
+  it('retries Gemini "high demand" 503s with exponential backoff, then succeeds', async () => {
+    const overloaded = Object.assign(new Error('503 gemini-3.8-flash is currently experiencing high demand'), { status: 503 });
+    const create = vi.fn()
+      .mockRejectedValueOnce(overloaded)
+      .mockRejectedValueOnce(overloaded)
+      .mockResolvedValueOnce({ output_text: 'review after retry' });
+    const delays: number[] = [];
+    const text = await createPullRequestReview(request, {
+      interactions: { create }, callTool: vi.fn(), model: 'm',
+      retry: { attempts: 4, baseDelayMs: 2_000, sleep: async (ms) => void delays.push(ms) }
+    });
+    expect(text).toBe('review after retry');
+    expect(delays).toEqual([2_000, 4_000]);
+  });
+
+  it('does not retry permanent errors such as an invalid API key', async () => {
+    const create = vi.fn().mockRejectedValue(Object.assign(new Error('API key not valid'), { status: 400 }));
+    await expect(createPullRequestReview(request, { interactions: { create }, callTool: vi.fn(), model: 'm', retry: { attempts: 4, baseDelayMs: 0 } })).rejects.toThrow(/API key/);
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(isTransientGeminiError(new Error('429 RESOURCE_EXHAUSTED'))).toBe(true);
+    expect(isTransientGeminiError(new Error('schema mismatch'))).toBe(false);
   });
 });
