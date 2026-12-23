@@ -68,7 +68,7 @@ Get a Firebase ID token from the front end (`await auth.currentUser.getIdToken()
 
 ## See it work end to end
 
-1. `docker compose up -d`, then `npm run db:deploy && npm run db:seed` and `npm run dev` (see above).
+1. Start **Docker Desktop**, run `docker compose up -d` and wait until `docker compose ps` shows the three services as `healthy`; then `npm run db:deploy && npm run db:seed` and `npm run dev` (see above). If a service is unreachable, `npm run dev` stops with `[startup] could not reach <service>`. If `docker compose up -d` reports `address already in use`, another local service owns that port: set `POSTGRES_PORT`, `MONGO_PORT` or `REDIS_PORT` in `.env` (e.g. `MONGO_PORT=27018`) and use the same port in the matching URL.
 2. Open `demo/realtime-viewer.html` in a browser, enter the **public** `PUSHER_KEY` and cluster from `.env` (or pass `?key=…&cluster=ap1`), click **Connect**.
 3. In another terminal: `npm run smoke -- --write` (uses `MONGODB_URI` from `.env`; plain `npm run smoke` runs only the HTTP checks).
    - every check prints `PASS`, and the smoke script writes one post straight into MongoDB;
