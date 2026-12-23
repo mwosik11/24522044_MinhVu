@@ -1,0 +1,81 @@
+/* The shell is a size container: the activity panel becomes a side column when it is open and there is
+   room, and a sliding drawer otherwise (Lab 1 @container sliding drawer). */
+.shell { container: shell / inline-size; min-height: 100vh; display: flex; flex-direction: column; }
+.skip {
+  position: absolute; left: var(--space-2); top: -100px; z-index: 10; background: var(--focus-on-ink); color: var(--ink);
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius); font-weight: 700;
+}
+.skip:focus { top: var(--space-2); }
+
+/* Header: an ink signage bar. */
+.header {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-2) var(--space-6);
+  padding: 0 var(--space-6); background: var(--ink); color: var(--on-ink);
+}
+.brand {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 4rem;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.625rem; letter-spacing: 0.01em;
+  color: var(--on-ink); text-decoration: none;
+}
+.mark { width: 1.75rem; height: 1.75rem; flex: none; }
+.mark rect { fill: var(--club); }
+.mark path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.nav { list-style: none; display: flex; gap: var(--space-1); margin: 0; padding: 0; }
+.nav a {
+  --marker: var(--on-ink);
+  position: relative; display: inline-flex; align-items: center; min-height: 4rem; padding: 0 var(--space-3);
+  font-family: var(--font-display); font-weight: 600; font-size: 1.1875rem; letter-spacing: 0.01em;
+  color: var(--on-ink-2); text-decoration: none;
+}
+.nav a[data-track-nav='club'] { --marker: var(--club-bright); }
+.nav a[data-track-nav='civic'] { --marker: var(--signal-ok); }
+.nav a:hover { color: var(--on-ink); }
+.nav a.active { color: var(--on-ink); }
+/* The active page is marked by shape (a bar) and by aria-current from NavLink, not by colour alone. */
+.nav a.active::after {
+  content: ''; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 0; height: 4px; background: var(--marker);
+}
+.tools { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; padding: var(--space-2) 0; }
+
+.body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); position: relative; }
+.main { padding: var(--space-8) var(--space-6) var(--space-12); max-width: 76rem; width: 100%; margin: 0 auto; }
+.main:focus { outline: none; }
+
+.drawer {
+  position: fixed; inset: 0 0 0 auto; width: min(22rem, 88vw); background: var(--sheet); border-left: 1px solid var(--rule);
+  padding: var(--space-5); overflow-y: auto; transform: translateX(100%); transition: transform 200ms ease; z-index: 5;
+}
+.drawer[data-open='true'] { transform: none; box-shadow: -16px 0 40px rgb(22 32 42 / 0.18); }
+.drawerHeader { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+.drawerHeader h2 { margin: 0; font-size: var(--step-1); }
+.activity { list-style: none; margin: 0; padding: 0; }
+.activity li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--rule); }
+.activity time { color: var(--ink-2); font-size: var(--step--1); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-6);
+  padding: var(--space-6); background: var(--ink); color: var(--on-ink-2); font-size: var(--step--1);
+}
+.footer a { color: var(--on-ink); }
+.footBrand { margin: 0; }
+.footMeta { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; padding: 0; }
+
+/* Narrow: brand and tools on one row, the navigation scrolls on its own row underneath. */
+@container shell (max-width: 60rem) {
+  .header { grid-template-columns: 1fr auto; padding: 0 var(--space-4); }
+  .header nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-2); }
+  .brand { min-height: 3.5rem; }
+  .nav a { min-height: 3rem; white-space: nowrap; }
+  .main { padding: var(--space-6) var(--space-4) var(--space-8); }
+}
+@container shell (max-width: 30rem) {
+  .header { grid-template-columns: 1fr; }
+  .tools { justify-content: flex-start; padding-top: 0; }
+}
+
+/* Wide and open: the panel takes its own column (only then, so no empty gutter is reserved). */
+@container shell (min-width: 75rem) {
+  .body:has(.drawer[data-open='true']) { grid-template-columns: minmax(0, 1fr) 20rem; }
+  .drawer[data-open='true'] { position: static; transform: none; box-shadow: none; width: auto; }
+}
