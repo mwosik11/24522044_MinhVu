@@ -1,0 +1,36 @@
+/* Reels sit on a dark "screening" stage; the upload form is a quiet sheet beside them. */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem); gap: var(--space-8); align-items: start; }
+.side { position: sticky; top: var(--space-4); }
+.grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+
+.reel { background: var(--ink); color: var(--on-ink); border-radius: var(--radius); border-top: var(--strip) solid var(--civic); overflow: hidden; }
+.reel h2 { font-size: var(--step-1); margin: 0; padding: var(--space-4) var(--space-5) var(--space-3); }
+.stage { position: relative; background: #000; aspect-ratio: 9 / 16; max-height: 70vh; }
+.video { width: 100%; height: 100%; object-fit: cover; }
+/* The reticle follows recoil telemetry via CSS custom properties written from the frame callback. */
+.reticle {
+  --pitch: 0; --yaw: 0; position: absolute; left: 50%; top: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px;
+  border: 2px solid var(--signal-warn); border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(0 0 0 / 0.5);
+  transform: translate(calc(var(--yaw) * 4px), calc(var(--pitch) * -4px)); will-change: transform;
+}
+.reticle::before, .reticle::after { content: ''; position: absolute; background: var(--signal-warn); }
+.reticle::before { left: 50%; top: -9px; bottom: -9px; width: 2px; margin-left: -1px; }
+.reticle::after { top: 50%; left: -9px; right: -9px; height: 2px; margin-top: -1px; }
+
+/* HUD: three instrument readouts, numbers in the condensed scoreboard face. */
+.hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.hud div { padding: var(--space-3) var(--space-4) var(--space-4); }
+.hud div + div { border-left: 1px solid rgb(185 195 205 / 0.25); }
+.hud dt { color: var(--on-ink-2); font-size: 0.8125rem; line-height: 1.3; }
+.hud dd {
+  margin: var(--space-1) 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.1;
+  font-variant-numeric: tabular-nums; color: var(--on-ink);
+}
+.hud dd[data-healthy='true'] { color: var(--signal-ok); }
+.hud dd[data-healthy='false'] { color: var(--signal-warn); }
+
+@container shell (max-width: 60rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; }
+}
