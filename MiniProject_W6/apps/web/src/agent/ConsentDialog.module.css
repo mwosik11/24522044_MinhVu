@@ -1,0 +1,6 @@
+.dialog { width: min(30rem, 92vw); }
+.dialog h2 { font-size: var(--step-2); }
+.tool { color: var(--ink-2); }
+.tool code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95em; color: var(--ink); background: var(--paper); padding: 0.1em 0.35em; border-radius: 2px; }
+.dialog ul { padding-left: var(--space-5); }
+.actions { display: flex; gap: var(--space-3); justify-content: flex-end; margin-top: var(--space-6); flex-wrap: wrap; }
