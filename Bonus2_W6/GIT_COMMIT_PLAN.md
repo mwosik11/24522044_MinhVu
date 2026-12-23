@@ -117,3 +117,19 @@ git commit -m "docs(bonus2): document architecture, verification and AI failure 
 Before each commit, `git diff --cached --name-only` must list exactly the files above.
 
 After the last commit: `git push`, check *Bonus 2 Polyglot Bridge CI* in GitHub Actions, then record the fix hashes in `AI_FAILURE_AUDIT.md` and commit `docs(bonus2): record fix commit hashes in AI failure audit`.
+
+## Follow-up: end-to-end proof (after commits 1–14 are on `main`)
+
+```bash
+npm run lint && npm test
+
+git add scripts/smoke.mjs package.json ../.github/workflows/bonus2-w6-ci.yml
+git commit -m "test(smoke): boot the real server in production mode in CI and verify the Change Stream log"
+
+git add demo/realtime-viewer.html
+git commit -m "feat(demo): live viewer for Change Stream deltas on the Pusher content channels"
+
+git add README.md TASK_DECOMPOSITION.md GIT_COMMIT_PLAN.md
+git commit -m "docs(bonus2): document the end-to-end demo and smoke test"
+```
+

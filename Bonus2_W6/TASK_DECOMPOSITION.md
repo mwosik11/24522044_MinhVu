@@ -12,6 +12,7 @@
 | T6 | Redis rate limit: **atomic sliding window INCR and EXPIRE** securing **`/api/v2/media/sign`** | Quota + signed upload | `src/services/mediaRateLimiter.ts` (Lua), `src/services/mediaSigner.ts`, `src/routes/media.ts` | `rateLimiter.test.ts`, `redis.int.test.ts` (10 of 50 concurrent), `http.test.ts` (429/503), `mediaSigner.test.ts` |
 | T7 | Redis optional (in-memory store) | Dev fallback, fail closed in production | `createMemoryMediaQuota`, `createFailClosedQuota`, `loadConfig` | `env.test.ts`, `rateLimiter.test.ts` |
 | T8 | Run and verify everything | Composition, local services, CI | `src/app.ts`, `src/server.ts`, `docker-compose.yml`, `.github/workflows/bonus2-w6-ci.yml` | CI job "Lint, unit and live-database tests" |
+| T9 | Show the bridge working end to end | Smoke test of the real server + live Pusher viewer | `scripts/smoke.mjs` (`npm run smoke`), `demo/realtime-viewer.html`, CI step "Smoke test the real server" | CI: `npm start` in production mode → smoke checks → `[change-stream:posts] insert` logged → graceful SIGTERM |
 
 ## Acceptance checklist
 - [x] `npm ci`, lint, typecheck, build, `npm audit` (0 vulnerabilities)
@@ -19,3 +20,4 @@
 - [x] PostgreSQL + Redis + API integration tests against live PostgreSQL 16 and Redis 7 (local run)
 - [x] MongoDB Change Stream integration tests — 4/4 in CI (MongoDB 8 replica set)
 - [x] `db:drift` — "No difference detected" in CI
+- [ ] Real server smoke test (production mode, live services, Change Stream log, SIGTERM) — CI step "Smoke test the real server"

@@ -66,6 +66,19 @@ npm run dev                        # http://127.0.0.1:4100/healthz
 
 Get a Firebase ID token from the front end (`await auth.currentUser.getIdToken()`) and call the API with `Authorization: Bearer <token>`. Every insert/update in `posts`, `reels`, `streaks` is logged as `[change-stream:…]` without Pusher, or sent to the Pusher channels when `PUSHER_*` is set.
 
+## See it work end to end
+
+1. `docker compose up -d`, then `npm run db:deploy && npm run db:seed` and `npm run dev` (see above).
+2. Open `demo/realtime-viewer.html` in a browser, enter the **public** `PUSHER_KEY` and cluster from `.env` (or pass `?key=…&cluster=ap1`), click **Connect**.
+3. In another terminal: `npm run smoke -- --write` (uses `MONGODB_URI` from `.env`; plain `npm run smoke` runs only the HTTP checks).
+   - every check prints `PASS`, and the smoke script writes one post straight into MongoDB;
+   - the API terminal logs `[change-stream:posts] insert <id>` and the viewer shows the post in the **Posts** column within a second — the `fullDocument` Change Stream piped to the Pusher channel `content-posts`.
+4. With a Firebase ID token (`await auth.currentUser.getIdToken()` in a signed-in front end) the protected routes work too, e.g.
+   `curl -X POST http://127.0.0.1:4100/api/v2/media/sign -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"mimeType":"image/png","size":1024}'`
+   returns a presigned R2 `PUT` URL; uploading with the returned headers puts the file behind `CDN_PUBLIC_BASE_URL`.
+
+CI runs the same smoke test against the real `src/server.ts` in **production mode** (Redis required, memory quota disabled) and checks the Change Stream log line and a clean SIGTERM shutdown.
+
 ## Verification
 
 | Command | Needs | Proves |
@@ -74,8 +87,9 @@ Get a Firebase ID token from the front end (`await auth.currentUser.getIdToken()
 | `npm test` (60 tests) | — | 401/403 boundaries, strict payloads, idempotent replay, CDN-only media URLs, signed headers, sliding-window math + 429/503, Change Stream bridge (resume token, poison event, history lost, backoff, close), config validation, provisioning guard |
 | `npm run db:validate` · `npm run db:drift` | PostgreSQL + `SHADOW_DATABASE_URL` | the migration SQL equals `schema.prisma` |
 | `npm run test:integration` | the three URLs (each suite is skipped when its URL is unset) | **PostgreSQL**: RBAC joins, FK/PK/RESTRICT, parameterized INSERT with hostile text, UPDATE/DELETE/TRUNCATE rejected, planner uses `(target_id, action_timestamp)`; **Redis**: exactly 10 of 50 concurrent requests admitted, per-user keys, TTL, sliding, unavailable store; **MongoDB**: concurrent retries → 1 document, insert and `$inc` update arrive with `fullDocument`, one streak per match; **API**: real RBAC/audit/quota over HTTP |
+| `npm run smoke [-- --write]` | a running server (`--write` / `SMOKE_MONGODB_URI` also writes one post to MongoDB) | `/healthz` with PostgreSQL/MongoDB/Redis up, public reads, 400 on bad input, 401 without/with a forged token on every protected route, `/api/v1` not served, a MongoDB write served by the API (and pushed through the Change Stream) |
 
-GitHub Actions (`.github/workflows/bonus2-w6-ci.yml`) runs all of the above with PostgreSQL 17, Redis 7 and a MongoDB 8 replica set.
+GitHub Actions (`.github/workflows/bonus2-w6-ci.yml`) runs all of the above with PostgreSQL 17, Redis 7 and a MongoDB 8 replica set, then boots the real server for the smoke test.
 
 ## Security notes
 
@@ -89,4 +103,4 @@ GitHub Actions (`.github/workflows/bonus2-w6-ci.yml`) runs all of the above with
 
 ## Files
 
-`TASK_DECOMPOSITION.md` (slide 37 → task → proof) · `project-rules.md` · `AGENTS.md` · `AI_FAILURE_AUDIT.md` (defects found and fixed) · `GIT_COMMIT_PLAN.md`.
+`demo/realtime-viewer.html` (live Pusher viewer) · `scripts/smoke.mjs` · `TASK_DECOMPOSITION.md` (slide 37 → task → proof) · `project-rules.md` · `AGENTS.md` · `AI_FAILURE_AUDIT.md` (defects found and fixed) · `GIT_COMMIT_PLAN.md`.
