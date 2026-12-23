@@ -74,7 +74,7 @@ npm run e2e
 |---|---|
 | `tests/httpServer.test.ts` | 403 without/with foreign Origin and for a rebound Host, 401, -32020 for each header/body mismatch, -32022 for `initialize` and unknown revisions, 4 read-only snake_case tools, findings with line numbers, `..` owner/repo rejected, 405 on GET |
 | `tests/mcpClient.test.ts` | the official v2 client pinned to 2026-07-28 works end to end; wrong Origin or token cannot connect |
-| `tests/geminiReview.test.ts` | snake_case declarations = MCP tools, `store:false`, PR identity forced server-side, non-allow-listed tool refused, tool errors survive, 5-round budget |
+| `tests/geminiReview.test.ts` | snake_case declarations = MCP tools, `store:false`, PR identity forced server-side, non-allow-listed tool refused, tool errors survive, 5-round budget, transient 503/429 retried with backoff (permanent errors not) |
 | `tests/reviewPullRequest.test.ts` | report without a key, with Gemini, and when Gemini fails |
 | `tests/postReviewComment.test.ts` | one sticky comment (create → edit), human look-alikes ignored, no review/merge endpoints |
 | `tests/previewTool.test.ts` | valid artifact accepted (also when the workspace path is a symlink, as on macOS); traversal, symlink escape and invalid JSON refused |

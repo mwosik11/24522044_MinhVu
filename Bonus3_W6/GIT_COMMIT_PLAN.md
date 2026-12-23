@@ -125,3 +125,23 @@ git commit -m "docs(bonus3): document architecture, GitHub setup and AI failure 
 After the last commit: `git push`, check *Bonus 3 PR Checks* in GitHub Actions, then record the fix hashes in `AI_FAILURE_AUDIT.md` and commit `docs(bonus3): record fix commit hashes in AI failure audit`.
 
 To see the reviewer working, open a small pull request that touches `Bonus3_W6/**` (for example a branch adding `el.innerHTML = x` to a file): *PR Checks* runs, then *Read-only AI PR Review* posts the table as a comment.
+
+## Follow-up fixes found by the first real run (PR #1)
+
+Commits 1–15 are on `main`. The demo pull request exposed three problems (F-17…F-19); fix them with four more commits:
+
+```bash
+npm run typecheck && npm run lint && npm test && npm run e2e
+
+git add src/preview/runPreviewAudit.ts
+git commit -m "fix(preview): fall back to the first-input entry so INP is measured on fast CI runners"
+
+git add src/agent/geminiReview.ts src/agent/reviewPullRequest.ts tests/geminiReview.test.ts tests/reviewPullRequest.test.ts
+git commit -m "fix(agent): retry transient Gemini 429/503 errors with exponential backoff"
+
+git add src/github/githubClient.ts tests/githubClient.test.ts
+git commit -m "fix(github): keep only the newest check run per name in the review table"
+
+git add AI_FAILURE_AUDIT.md README.md GIT_COMMIT_PLAN.md
+git commit -m "docs(bonus3): record the PR #1 review run and the follow-up fixes"
+```
