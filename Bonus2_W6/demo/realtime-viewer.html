@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bonus2_W6 — Change Stream → Pusher live viewer</title>
+  <!-- Public Pusher client only: the app key and cluster are public values; the secret never leaves the server. -->
+  <script src="https://js.pusher.com/8.4.0/pusher.min.js"></script>
+  <style>
+    :root { color-scheme: light dark; --ok: #1a7f37; --muted: #6e7781; font-family: system-ui, sans-serif; }
+    body { margin: 0 auto; max-width: 960px; padding: 24px; line-height: 1.45; }
+    h1 { font-size: 1.35rem; margin: 0 0 4px; }
+    p.lead { color: var(--muted); margin: 0 0 20px; }
+    form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 16px; }
+    label { display: grid; gap: 4px; font-size: .85rem; }
+    input { font: inherit; padding: 8px 10px; min-width: 220px; border: 1px solid #8c959f; border-radius: 6px; }
+    button { font: inherit; padding: 9px 16px; border-radius: 6px; border: 0; background: #0969da; color: #fff; cursor: pointer; min-height: 40px; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #fb8500; outline-offset: 2px; }
+    #status { font-size: .9rem; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    section { border: 1px solid #d0d7de; border-radius: 8px; padding: 12px; min-height: 120px; }
+    section h2 { font-size: 1rem; margin: 0 0 8px; }
+    section h2 code { font-size: .8rem; color: var(--muted); }
+    ol { margin: 0; padding-left: 18px; }
+    li { margin-bottom: 8px; font-size: .85rem; word-break: break-word; }
+    .op { font-weight: 600; color: var(--ok); text-transform: uppercase; font-size: .75rem; }
+    .meta { color: var(--muted); font-size: .75rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>MongoDB Change Streams → Pusher channels</h1>
+    <p class="lead">
+      Every insert / update / replace in <code>posts</code>, <code>reels</code> and <code>streaks</code> is read by the API's
+      <code>fullDocument</code> Change Stream listener and published as <code>content-changed</code>.
+      Open this page, connect with the <strong>public</strong> Pusher key of the server's <code>.env</code>, then run
+      <code>npm run smoke</code> (or create content through the API).
+    </p>
+
+    <form id="connect">
+      <label>Pusher key <input id="key" name="key" autocomplete="off" required placeholder="PUSHER_KEY" /></label>
+      <label>Cluster <input id="cluster" name="cluster" value="ap1" required /></label>
+      <button type="submit">Connect</button>
+    </form>
+    <div id="status" role="status" aria-live="polite">Not connected.</div>
+
+    <div class="grid">
+      <section aria-labelledby="h-posts"><h2 id="h-posts">Posts <code>content-posts</code></h2><ol id="posts"></ol></section>
+      <section aria-labelledby="h-reels"><h2 id="h-reels">Reels <code>content-reels</code></h2><ol id="reels"></ol></section>
+      <section aria-labelledby="h-streaks"><h2 id="h-streaks">Streaks <code>content-streaks</code></h2><ol id="streaks"></ol></section>
+    </div>
+  </main>
+
+  <script>
+    const COLLECTIONS = ['posts', 'reels', 'streaks'];
+    const status = document.getElementById('status');
+    const params = new URLSearchParams(location.search);
+    if (params.get('key')) document.getElementById('key').value = params.get('key');
+    if (params.get('cluster')) document.getElementById('cluster').value = params.get('cluster');
+    let pusher;
+
+    // Everything from the channel is rendered with textContent: event payloads are data, never HTML.
+    function render(collection, event) {
+      const list = document.getElementById(collection);
+      const item = document.createElement('li');
+      const op = document.createElement('span');
+      op.className = 'op';
+      op.textContent = `${event.operation} `;
+      const summary = document.createElement('span');
+      const doc = event.document;
+      summary.textContent = doc
+        ? (doc.caption ?? doc.title ?? (doc.teamName ? `${doc.teamName}: ${doc.consecutiveLosses} losses, #${doc.leaguePosition}` : event.id))
+        : `${event.id} (document too large or deleted — refetch)`;
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = `id ${event.id} · ${new Date(event.emittedAt).toLocaleTimeString()}`;
+      item.append(op, summary, meta);
+      list.prepend(item);
+      while (list.children.length > 20) list.lastElementChild.remove();
+    }
+
+    document.getElementById('connect').addEventListener('submit', (submit) => {
+      submit.preventDefault();
+      const key = document.getElementById('key').value.trim();
+      const cluster = document.getElementById('cluster').value.trim();
+      if (pusher) pusher.disconnect();
+      pusher = new Pusher(key, { cluster });
+      pusher.connection.bind('state_change', ({ current }) => { status.textContent = `Pusher: ${current}`; });
+      for (const collection of COLLECTIONS) {
+        pusher.subscribe(`content-${collection}`).bind('content-changed', (event) => render(collection, event));
+      }
+    });
+  </script>
+</body>
+</html>
