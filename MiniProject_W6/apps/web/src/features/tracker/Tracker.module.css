@@ -1,0 +1,84 @@
+/* ---------- Scoreboard: the one loud element of the product ---------- */
+.board {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-6) var(--space-8);
+  align-items: end; padding: var(--space-6) var(--space-8) var(--space-8);
+  background: var(--ink); color: var(--on-ink); border-radius: var(--radius); border-top: var(--strip) solid var(--club);
+}
+.counter { display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: var(--space-4); }
+.big {
+  grid-row: 1 / span 2; font-family: var(--font-display); font-weight: 800; font-size: var(--step-big);
+  line-height: 0.8; color: var(--club-bright); font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+}
+.counterLabel { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.05; align-self: end; max-width: 9ch; }
+.form { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: var(--space-3) 0 0; padding: 0; }
+.form li {
+  display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 2px;
+  background: var(--club); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+}
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); margin: 0; }
+.facts div { border-top: 1px solid rgb(185 195 205 / 0.35); padding-top: var(--space-2); }
+.facts dt { color: var(--on-ink-2); font-size: var(--step--1); }
+.facts dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); line-height: 1.2; }
+
+@container shell (max-width: 52rem) {
+  .board { grid-template-columns: 1fr; padding: var(--space-5); }
+}
+@container shell (max-width: 26rem) {
+  .facts { grid-template-columns: 1fr; }
+}
+
+/* ---------- League table ---------- */
+.tableWrap { overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); }
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.table caption {
+  text-align: left; padding: var(--space-4) var(--space-5) var(--space-3);
+  font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); color: var(--ink);
+}
+.table th, .table td { padding: var(--space-3) var(--space-3); text-align: right; border-top: 1px solid var(--rule); white-space: nowrap; }
+.table th[scope='row'], .table thead th:nth-child(2) { text-align: left; width: 100%; white-space: normal; }
+.table thead th { font-size: var(--step--1); font-weight: 600; color: var(--ink-2); border-top: 0; border-bottom: 1.5px solid var(--ink); }
+.table th:first-child, .table td:first-child { padding-left: var(--space-5); text-align: left; }
+.table th:last-child, .table td:last-child { padding-right: var(--space-5); }
+.pos { color: var(--ink-2); width: 3rem; }
+.team { font-weight: 600; }
+.pts { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; }
+/* The drop: a red band, a heavy line where the relegation zone starts, and the words "Relegation zone". */
+.relegated { background: var(--club-tint); }
+.zoneLine td, .zoneLine th { border-top: 2px dashed var(--club); }
+.tracked th[scope='row'], .tracked td { font-weight: 700; }
+.tracked td:first-child { box-shadow: inset 6px 0 0 var(--club); color: var(--ink); }
+.tag {
+  display: inline-block; white-space: nowrap; margin-left: var(--space-2); padding: 0 var(--space-2); border-radius: 2px;
+  font-size: 0.8125rem; font-weight: 600; color: var(--club); border: 1px solid currentColor; line-height: 1.5; vertical-align: 0.1em;
+}
+
+/* ---------- Fan reactions ---------- */
+.reactions { display: grid; grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); gap: var(--space-4) var(--space-8); align-items: start; }
+.reactions > h2 { grid-column: 1 / -1; margin: 0; }
+.composerCol { position: sticky; top: var(--space-4); }
+.feedCol { min-width: 0; }
+@container shell (max-width: 52rem) {
+  .reactions { grid-template-columns: minmax(0, 1fr); }
+  .composerCol { position: static; }
+}
+
+.feed { list-style: none; margin: 0; padding: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); }
+.feed li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4) var(--space-5); }
+.feed li + li { border-top: 1px solid var(--rule); }
+.feed li[aria-busy='true'] { opacity: 0.7; }
+.monogram {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: var(--paper); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 1rem; border: 1px solid var(--rule);
+}
+.author { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); font-weight: 600; margin: 0 0 var(--space-1); }
+.when { color: var(--ink-2); font-weight: 400; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.body { margin: 0; overflow-wrap: anywhere; }
+
+/* Narrow: the table scrolls sideways; zone tags drop under the team name instead of breaking up. */
+@container shell (max-width: 40rem) {
+  .table th, .table td { padding: var(--space-3) var(--space-2); }
+  .table th:first-child, .table td:first-child { padding-left: var(--space-4); }
+  .table th[scope='row'] { min-width: 10rem; }
+  .team { display: block; }
+  .tag { margin: var(--space-1) var(--space-1) 0 0; }
+}
