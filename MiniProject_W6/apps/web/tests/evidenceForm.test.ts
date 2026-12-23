@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evidenceFormReducer, initialEvidenceForm, issuesToFields, validateEvidence } from '../src/features/dossiers/evidenceForm';
+import { evidenceFormReducer, initialEvidenceForm, issuesToFields, validateEvidence } from '../src/features/dossiers/evidenceFormMachine';
 import { uuid } from './fixtures';
 
 describe('evidence form state machine', () => {

@@ -29,7 +29,7 @@ MiniProject_W6/                       (slide 43 tree: s3t-pulse-capstone/)
 
 | Scorecard | Evidence |
 |---|---|
-| **1 Frontend, TS strict & a11y** | `createRoot` in `main.tsx`; zero `any` (ESLint + `check_guardrails`); Zod on every response (`lib/api.ts`) and form (`evidenceForm.ts`); axe WCAG 2.2 AA = 0 violations on every route (desktop + mobile); 44 px targets test; **Lighthouse accessibility 100** on all 5 routes |
+| **1 Frontend, TS strict & a11y** | `createRoot` in `main.tsx`; zero `any` (ESLint + `check_guardrails`); Zod on every response (`lib/api.ts`) and form (`evidenceFormMachine.ts`); axe WCAG 2.2 AA = 0 violations on every route (desktop + mobile); 44 px targets test; **Lighthouse accessibility 100** on all 5 routes |
 | **2 Signed media & API** | `POST /api/media/sign` → browser uploads straight to R2 (no bytes through the API, `multer` banned); Express 5 + Mongoose models; 401 on all 6 mutating routes (unit tests + CI probe of the running server) |
 | **3 Dual agents** | 4 WebMCP tools, 2 mutating behind a native consent dialog (unit + E2E); MCP Server v2 with 4 read-only tools; ToolLoopAgent `stopWhen: [hasToolCall('final_report'), isStepCount(10)]`; tool schemas and limits in `AGENTS.md` |
 | **4 CI, Sentry, audit** | 3-stage workflow (verify → MongoDB integration + probe → Playwright + Lighthouse); Sentry ErrorBoundary + route `errorElement` + CWV tracing; `AI_FAILURE_AUDIT.md` |
@@ -74,7 +74,7 @@ The tracker, streak counter and activity drawer update live through the `pulse-t
 | Command | Proves |
 |---|---|
 | `npm run lint && npm run typecheck` | ESLint 10 (strict TS, jsx-a11y strict, integrity bans) and strict TypeScript in 4 workspaces |
-| `npm test` | 85 unit tests: contracts, API (401 × 6 routes, idempotency, contract guard, CORS incl. Sentry trace headers, zero-RAM), Change Stream bridge, tracker maths, web reducer/API client/WebMCP consent/components, MCP tools + agent `stopWhen` |
+| `npm test` | 86 unit tests: contracts, API (401 × 6 routes, idempotency, contract guard, CORS incl. Sentry trace headers, zero-RAM), Change Stream bridge, tracker maths, web reducer/API client/WebMCP consent/components/file-name casing, MCP tools + agent `stopWhen` |
 | `npm run test:integration` (needs `MONGODB_TEST_URI`) | transactions, 20 concurrent signatures counted once, rollback, idempotent posts/evidence/matches, Change Stream deltas |
 | `npm run build:e2e -w apps/web && npm run e2e` | 27 Playwright tests: axe on every route (desktop + mobile), skip link, 44 px targets, no overflow, tracker, optimistic post, petition, evidence form, 404s, real fps HUD, WebMCP consent (Deny / Approve / Esc) |
 | `npm run lighthouse` | accessibility ≥ 95 (currently 100) on `/`, `/tracker`, `/reels`, `/dossiers`, `/dossier/:id` |

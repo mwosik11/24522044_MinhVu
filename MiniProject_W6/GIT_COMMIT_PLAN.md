@@ -275,4 +275,19 @@ git add README.md \
 git commit -m "docs(capstone): document architecture, rubric evidence, deployment and AI failure audit"
 ```
 
+### 19. fix(web) — added after the 18 commits above, found by the pre-push check on macOS
+```bash
+npm run lint && npm run typecheck && npm test
+git add apps/web/src/features/dossiers/evidenceForm.ts \
+  apps/web/src/features/dossiers/evidenceFormMachine.ts \
+  apps/web/src/features/dossiers/EvidenceForm.tsx \
+  apps/web/tests/evidenceForm.test.ts \
+  apps/web/tests/fileNames.test.ts \
+  AI_FAILURE_AUDIT.md \
+  README.md \
+  GIT_COMMIT_PLAN.md
+git commit -m "fix(web): rename the evidence form state machine so macOS resolves ./EvidenceForm to the component"
+```
+(`git add` of the old path stages its removal; Git records the pair as a rename.)
+
 After the last commit: `git push`, check **MiniProject S3T Pulse CI** in GitHub Actions (3 jobs), then record the fix hashes in `AI_FAILURE_AUDIT.md` and commit `docs(capstone): record fix commit hashes in AI failure audit`.

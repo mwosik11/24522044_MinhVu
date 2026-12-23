@@ -2,7 +2,7 @@ import { createContext, use, useId, useReducer, type Dispatch, type FormEvent, t
 import { EvidenceSchema, type Evidence } from '@s3t/contracts';
 import { useAuthActions, useAuthState } from '../../auth/useAuth';
 import { api, ApiRequestError } from '../../lib/api';
-import { evidenceFormReducer, initialEvidenceForm, issuesToFields, validateEvidence, type EvidenceFormEvent, type EvidenceFormState } from './evidenceForm';
+import { evidenceFormReducer, initialEvidenceForm, issuesToFields, validateEvidence, type EvidenceFormEvent, type EvidenceFormState } from './evidenceFormMachine';
 import formStyles from './Dossiers.module.css';
 
 /** FormContext: fields read state and send events without prop drilling. */
