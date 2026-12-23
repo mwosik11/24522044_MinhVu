@@ -1,0 +1,56 @@
+/* S3T Pulse design tokens — "matchday bulletin": municipal signage meets a stadium scoreboard.
+   Two storyline colours carry meaning everywhere: civic green = Track A (dossiers, reels),
+   club red = Track B (Man Dan FC). Every text/background pair below is >= 4.5:1 (WCAG 2.2 AA);
+   ratios measured with the WCAG relative-luminance formula. */
+:root {
+  color-scheme: light;
+
+  /* Paper and ink */
+  --paper: #eef1f4;        /* page background */
+  --sheet: #ffffff;        /* surfaces */
+  --ink: #16202a;          /* text, header, scoreboard: 14.5:1 on --paper */
+  --ink-2: #4b5867;        /* secondary text: 6.4:1 on --paper, 7.3:1 on --sheet */
+  --rule: #cfd6dd;         /* decorative dividers only (never the only cue) */
+  --control: #6b7785;      /* form-control borders: 4.6:1 on --sheet (WCAG 1.4.11 needs 3:1) */
+
+  /* Storylines */
+  --civic: #0b6b50;        /* Track A: 6.5:1 on --sheet, 5.7:1 on --paper */
+  --civic-tint: #e3f1ec;
+  --club: #b4122f;         /* Track B: 6.8:1 on --sheet, 5.9:1 on --club-tint */
+  --club-tint: #fbe9ec;
+  --club-bright: #ff6b7d;  /* club red on the dark scoreboard: 6.0:1 on --ink */
+
+  /* On dark (header, scoreboard, reel stage) */
+  --on-ink: #f4f6f8;       /* 15.2:1 on --ink */
+  --on-ink-2: #b9c3cd;     /* 9.2:1 on --ink */
+  --signal-ok: #5ee0a0;    /* HUD healthy: 9.9:1 on --ink */
+  --signal-warn: #ffd166;  /* HUD degraded: 11.4:1 on --ink */
+
+  --danger: #b4122f;
+  --focus: #1747c9;        /* 7.5:1 on --sheet; switched to gold on dark surfaces */
+  --focus-on-ink: #ffd166;
+
+  /* Type: one family in two widths. Condensed for signage, numbers and headings; regular for reading. */
+  --font: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --step-big: clamp(5.5rem, 3rem + 12vw, 11rem);
+
+  /* Space and shape */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --radius: 4px;           /* signage: crisp, nearly square */
+  --strip: 6px;            /* the storyline colour bar on top of a section */
+  --touch: 44px;           /* WCAG 2.5.8 target size, used for every control */
+  --measure: 68ch;
+}
