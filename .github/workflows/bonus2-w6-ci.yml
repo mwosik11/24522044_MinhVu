@@ -97,6 +97,34 @@ jobs:
       - name: Live integration tests (PostgreSQL, MongoDB Change Streams, Redis)
         run: npm run test:integration
 
+      # Boots the real composition root (src/server.ts) in production mode against the live services:
+      # Firebase verifier, PostgreSQL RBAC, MongoDB Change Streams, Redis quota, graceful SIGTERM.
+      - name: Smoke test the real server
+        env:
+          NODE_ENV: production
+          PORT: '4100'
+          FIREBASE_PROJECT_ID: demo-bonus2-ci
+          S3_ENDPOINT: https://ci-account.r2.cloudflarestorage.com
+          S3_BUCKET: ci-bucket
+          S3_ACCESS_KEY_ID: ci-access-key
+          S3_SECRET_ACCESS_KEY: ci-secret-key
+          CDN_PUBLIC_BASE_URL: https://cdn.example.test
+        run: |
+          node --import tsx src/server.ts > server.log 2>&1 &
+          SERVER_PID=$!
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:4100/healthz > /dev/null && break; sleep 1; done
+          SMOKE_MONGODB_URI="$MONGODB_URI" npm run smoke
+          for i in $(seq 1 20); do grep -q '\[change-stream:posts\] insert' server.log && break; sleep 0.5; done
+          grep '\[change-stream:posts\] insert' server.log
+          kill -TERM "$SERVER_PID"
+          wait "$SERVER_PID"
+          grep 'SIGTERM: shutting down' server.log
+          echo "--- server log ---"; cat server.log
+
+      - name: Server log (on failure)
+        if: failure()
+        run: cat server.log 2>/dev/null || echo "no server log"
+
       - name: Stop MongoDB
         if: always()
         working-directory: .
