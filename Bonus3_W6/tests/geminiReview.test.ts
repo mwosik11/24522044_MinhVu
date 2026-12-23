@@ -83,4 +83,15 @@ describe('Gemini Interactions loop over MCP tools', () => {
     expect(isTransientGeminiError(new Error('429 RESOURCE_EXHAUSTED'))).toBe(true);
     expect(isTransientGeminiError(new Error('schema mismatch'))).toBe(false);
   });
+
+  it('fails fast on an exhausted daily quota instead of burning more requests', async () => {
+    const daily = Object.assign(
+      new Error('429 Rate limit exceeded for model gemini-3.8-flash (limit: 20 requests per day on Free Tier). Please retry in 22h49m15s'),
+      { status: 429 }
+    );
+    const create = vi.fn().mockRejectedValue(daily);
+    await expect(createPullRequestReview(request, { interactions: { create }, callTool: vi.fn(), model: 'm', retry: { attempts: 4, baseDelayMs: 0 } })).rejects.toThrow(/per day/);
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(isTransientGeminiError(Object.assign(new Error('429 too many requests, retry in 2s'), { status: 429 }))).toBe(true);
+  });
 });

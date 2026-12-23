@@ -52,6 +52,10 @@ export interface ReviewDependencies { interactions: InteractionsLike; callTool: 
 
 /** 429 / 5xx and Gemini's "high demand" / UNAVAILABLE answers are temporary; anything else is not retried. */
 export function isTransientGeminiError(error: unknown): boolean {
+  const text = error instanceof Error ? error.message : String(error);
+  // A daily quota (free tier: N requests per day, "retry in 22h…") will not recover within seconds:
+  // retrying only burns more requests, so fail fast and keep the deterministic report.
+  if (/per day|PerDay|retry in \d+h/i.test(text)) return false;
   const status = (error as { status?: unknown; code?: unknown } | null)?.status ?? (error as { code?: unknown } | null)?.code;
   if (typeof status === 'number') return status === 429 || status >= 500;
   const message = error instanceof Error ? error.message : String(error);
