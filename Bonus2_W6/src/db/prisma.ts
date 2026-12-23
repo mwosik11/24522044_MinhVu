@@ -7,6 +7,7 @@ export type Db = PrismaClient;
 export function createPrismaClient(databaseUrl: string): PrismaClient {
   return new PrismaClient({
     adapter: new PrismaPg({ connectionString: databaseUrl }),
-    log: ['warn', 'error']
+    // Errors are thrown to the caller (and handled there); logging them here too would print them twice.
+    log: ['warn']
   });
 }

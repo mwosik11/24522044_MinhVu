@@ -14,11 +14,19 @@ import { createFailClosedQuota, createMemoryMediaQuota, createRedisMediaQuota } 
 import { createS3MediaSigner } from './services/mediaSigner.js';
 import { createRbacService } from './services/rbac.js';
 
+/** $connect() is lazy with driver adapters: run one query to prove PostgreSQL answers. */
+async function startupPrisma(prisma: ReturnType<typeof createPrismaClient>): Promise<void> {
+  await prisma.$executeRawUnsafe('SELECT 1');
+}
+
 async function main(): Promise<void> {
   const config = loadConfig();
   const prisma = createPrismaClient(config.databaseUrl);
   let redis: RedisClient | undefined;
   let bridge: BridgeHandle | undefined;
+
+  // Which dependency is being contacted, so a startup failure names it instead of a bare driver error.
+  let stage = 'PostgreSQL (DATABASE_URL)';
 
   const closeAll = async () => {
     await bridge?.close();
@@ -26,10 +34,13 @@ async function main(): Promise<void> {
   };
 
   try {
-    await prisma.$connect();
+    await startupPrisma(prisma);
+    stage = 'MongoDB replica set (MONGODB_URI)';
     const mongoose = await connectMongo(config.mongodbUri);
     await ensureContentIndexes();
+    stage = 'Redis (REDIS_URL)';
     if (config.redisUrl) redis = await connectRedis(config.redisUrl);
+    stage = 'API startup';
 
     const quotaOptions = { limit: config.mediaRateLimit, windowMs: config.mediaRateWindowMs };
     const mediaQuota = redis
@@ -81,11 +92,30 @@ async function main(): Promise<void> {
     process.once('SIGTERM', () => shutdown('SIGTERM'));
   } catch (error) {
     await closeAll();
-    throw error;
+    throw new StartupError(stage, error);
+  }
+}
+
+class StartupError extends Error {
+  constructor(readonly stage: string, cause: unknown) {
+    // Driver errors can span many lines (Prisma prints an invocation banner): keep the last informative line.
+    const text = cause instanceof Error ? cause.message : String(cause);
+    super(text.split('\n').map((line) => line.trim()).filter(Boolean).at(-1) ?? text);
+    this.name = 'StartupError';
   }
 }
 
 main().catch((error: unknown) => {
-  console.error('[startup] failed:', error instanceof Error ? error.message : error);
+  if (error instanceof StartupError) {
+    console.error(`[startup] could not reach ${error.stage}: ${error.message}`);
+    if (error.stage !== 'API startup') {
+      console.error(
+        '[startup] Local services run in Docker: start Docker Desktop, then `docker compose up -d` and wait until `docker compose ps` shows "healthy".'
+      );
+    }
+  } else {
+    // Invalid configuration (loadConfig) lands here; its message lists the variables, never their values.
+    console.error('[startup] failed:', error instanceof Error ? error.message : error);
+  }
   process.exitCode = 1;
 });
