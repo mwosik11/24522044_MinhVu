@@ -17,5 +17,5 @@
 - [x] `npm ci`, lint, typecheck, build, `npm audit` (0 vulnerabilities)
 - [x] 60 unit tests
 - [x] PostgreSQL + Redis + API integration tests against live PostgreSQL 16 and Redis 7 (local run)
-- [ ] MongoDB Change Stream integration tests — run by CI (MongoDB 8 replica set) and by `docker compose` locally
-- [ ] `db:drift` — run by CI
+- [x] MongoDB Change Stream integration tests — 4/4 in CI (MongoDB 8 replica set)
+- [x] `db:drift` — "No difference detected" in CI
