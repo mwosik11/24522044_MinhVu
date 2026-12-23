@@ -1,4 +1,6 @@
 # Local dependencies for Bonus2_W6. Ports are published on 127.0.0.1 only (dev passwords, no Redis auth).
+# Host ports come from .env (docker compose reads it automatically): POSTGRES_PORT, MONGO_PORT, REDIS_PORT.
+# Change one when another local service already uses it, and keep DATABASE_URL / MONGODB_URI / REDIS_URL in step.
 services:
   postgres:
     image: postgres:17-alpine
@@ -6,7 +8,7 @@ services:
       POSTGRES_USER: s3t
       POSTGRES_PASSWORD: s3t_dev_password
       POSTGRES_DB: s3t_polyglot
-    ports: ["127.0.0.1:5432:5432"]
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]
     volumes: ["postgres_data:/var/lib/postgresql/data"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U s3t -d s3t_polyglot"]
@@ -17,22 +19,24 @@ services:
   mongo:
     image: mongo:8
     # Change Streams need an oplog, so MongoDB runs as the one-node replica set rs0.
-    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
-    ports: ["127.0.0.1:27017:27017"]
+    # mongod listens on the SAME port inside and outside the container: the replica-set member address
+    # (127.0.0.1:MONGO_PORT) is what drivers connect to after discovery, so it must be valid from the host too.
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "${MONGO_PORT:-27017}"]
+    ports: ["127.0.0.1:${MONGO_PORT:-27017}:${MONGO_PORT:-27017}"]
     volumes: ["mongo_data:/data/db"]
     healthcheck:
-      # Initiates rs0 on first start (member host 127.0.0.1 works both inside the container and from the host).
+      # Initiates rs0 on first start.
       test:
         - CMD-SHELL
         - >-
-          mongosh --quiet --eval 'try { rs.status().ok } catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "127.0.0.1:27017"}]}).ok }' | grep -q 1
+          mongosh --quiet --port ${MONGO_PORT:-27017} --eval 'try { rs.status().ok } catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "127.0.0.1:${MONGO_PORT:-27017}"}]}).ok }' | grep -q 1
       interval: 5s
       timeout: 10s
       retries: 20
 
   redis:
     image: redis:7-alpine
-    ports: ["127.0.0.1:6379:6379"]
+    ports: ["127.0.0.1:${REDIS_PORT:-6379}:6379"]
     volumes: ["redis_data:/data"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
