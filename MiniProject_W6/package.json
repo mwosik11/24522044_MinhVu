@@ -1,0 +1,43 @@
+{
+  "name": "s3t-pulse-capstone",
+  "private": true,
+  "version": "1.0.0",
+  "description": "S3T Pulse — Verified Civic & Media Hub: Lab 6 capstone mini project (UIT S3T)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "packages/contracts",
+    "apps/api",
+    "apps/web",
+    "packages/mcp-audit"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --max-warnings=0",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build -w apps/web && npm run build -w apps/api",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "seed": "npm run seed -w apps/api",
+    "test:integration": "npm run test:integration -w apps/api",
+    "e2e": "playwright test",
+    "lighthouse": "node tests/lighthouse/run-lighthouse.mjs",
+    "audit:agent": "npm run agent -w packages/mcp-audit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
+    "lighthouse": "^13.9.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

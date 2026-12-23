@@ -1,0 +1,28 @@
+{
+  "name": "@s3t/mcp-audit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Custom MCP Server v2 (read-only capstone QA & code-review tools) + Gemini ToolLoopAgent bounded by stopWhen predicates",
+  "type": "module",
+  "scripts": {
+    "server": "tsx src/server.ts",
+    "agent": "tsx src/agent/cli.ts",
+    "check": "tsx src/cli/check.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.148",
+    "@ai-sdk/mcp": "^2.0.121",
+    "@axe-core/playwright": "^4.14.1",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "ai": "^7.1.18",
+    "playwright": "^1.66.1",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@ai-sdk/provider": "^4.0.43",
+    "vitest": "^5.1.2"
+  }
+}
