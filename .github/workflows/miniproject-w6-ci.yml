@@ -1,0 +1,122 @@
+name: MiniProject S3T Pulse CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['MiniProject_W6/**', '.github/workflows/miniproject-w6-ci.yml']
+  pull_request:
+    paths: ['MiniProject_W6/**', '.github/workflows/miniproject-w6-ci.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: miniproject-w6-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: MiniProject_W6
+
+jobs:
+  # Stage 1 — static gates and unit tests (no services, no secrets).
+  verify:
+    name: Lint, types, unit tests, integrity gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: MiniProject_W6/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Integrity gates (MCP audit tools, no model)
+        run: |
+          npm run check -w packages/mcp-audit -- guardrails
+          npm run check -w packages/mcp-audit -- secrets
+      - run: npm run build -w apps/web
+      - run: npm audit --audit-level=high
+
+  # Stage 2 — the API against a real MongoDB 8 replica set (transactions + Change Streams).
+  integration:
+    name: API on MongoDB replica set + Bearer-guard probe
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27017/s3t_pulse_ci?replicaSet=rs0
+      MONGODB_TEST_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Start MongoDB 8 replica set rs0
+        working-directory: .
+        run: |
+          docker run -d --name mongo -p 27017:27017 mongo:8 mongod --replSet rs0 --bind_ip_all
+          for i in $(seq 1 30); do docker exec mongo mongosh --quiet --eval 'db.runCommand({ping:1}).ok' 2>/dev/null | grep -q 1 && break; sleep 2; done
+          docker exec mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27017"}]})'
+          for i in $(seq 1 30); do docker exec mongo mongosh --quiet --eval 'rs.status().myState' | grep -q '^1$' && exit 0; sleep 2; done
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: MiniProject_W6/package-lock.json
+      - run: npm ci
+      - name: Integration tests (transactions, atomic $inc, idempotency, Change Streams)
+        run: npm run test:integration
+      - name: Boot the real API and probe every mutating route for HTTP 401
+        env:
+          FIREBASE_PROJECT_ID: demo-s3t-pulse-ci
+        run: |
+          npm run seed
+          npm start -w apps/api > api.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:4000/api/health && break; sleep 1; done
+          npm run check -w packages/mcp-audit -- probe http://127.0.0.1:4000
+          curl -fs http://127.0.0.1:4000/api/tracker | grep -q '"teamId":"man-dan-fc"'
+          kill %1
+      - name: API log (on failure)
+        if: failure()
+        run: cat api.log || true
+      - name: Stop MongoDB
+        if: always()
+        working-directory: .
+        run: docker rm -f mongo || true
+
+  # Stage 3 — Playwright headless accessibility & flow suites + Lighthouse accessibility >= 95.
+  e2e:
+    name: Playwright a11y/flows + Lighthouse
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: MiniProject_W6/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - name: Lighthouse accessibility gate (>= 95 on every route)
+        run: npm run lighthouse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: miniproject-e2e-${{ github.sha }}
+          path: |
+            MiniProject_W6/playwright-report
+            MiniProject_W6/.lighthouse
+          if-no-files-found: ignore
+          retention-days: 14
