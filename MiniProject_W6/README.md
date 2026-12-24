@@ -74,7 +74,7 @@ The tracker, streak counter and activity drawer update live through the `pulse-t
 | Command | Proves |
 |---|---|
 | `npm run lint && npm run typecheck` | ESLint 10 (strict TS, jsx-a11y strict, integrity bans) and strict TypeScript in 4 workspaces |
-| `npm test` | 86 unit tests: contracts, API (401 × 6 routes, idempotency, contract guard, CORS incl. Sentry trace headers, zero-RAM), Change Stream bridge, tracker maths, web reducer/API client/WebMCP consent/components/file-name casing, MCP tools + agent `stopWhen` |
+| `npm test` | 88 unit tests: contracts, API (401 × 6 routes, idempotency, contract guard, CORS incl. Sentry trace headers, zero-RAM, R2 presign without default checksum), Change Stream bridge, tracker maths, web reducer/API client/WebMCP consent/components/file-name casing, MCP tools + agent `stopWhen` |
 | `npm run test:integration` (needs `MONGODB_TEST_URI`) | transactions, 20 concurrent signatures counted once, rollback, idempotent posts/evidence/matches, Change Stream deltas |
 | `npm run build:e2e -w apps/web && npm run e2e` | 27 Playwright tests: axe on every route (desktop + mobile), skip link, 44 px targets, no overflow, tracker, optimistic post, petition, evidence form, 404s, real fps HUD, WebMCP consent (Deny / Approve / Esc) |
 | `npm run lighthouse` | accessibility ≥ 95 (currently 100) on `/`, `/tracker`, `/reels`, `/dossiers`, `/dossier/:id` |

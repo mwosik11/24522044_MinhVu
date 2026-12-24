@@ -290,4 +290,15 @@ git commit -m "fix(web): rename the evidence form state machine so macOS resolve
 ```
 (`git add` of the old path stages its removal; Git records the pair as a rename.)
 
+### 20. fix(api) — found while configuring R2 CORS for the deploy
+```bash
+npm run lint && npm run typecheck && npm test
+git add apps/api/src/services/mediaSigner.ts \
+  apps/api/tests/mediaSigner.test.ts \
+  AI_FAILURE_AUDIT.md \
+  README.md \
+  GIT_COMMIT_PLAN.md
+git commit -m "fix(api): presign R2 uploads without the SDK default CRC32 checksum"
+```
+
 After the last commit: `git push`, check **MiniProject S3T Pulse CI** in GitHub Actions (3 jobs), then record the fix hashes in `AI_FAILURE_AUDIT.md` and commit `docs(capstone): record fix commit hashes in AI failure audit`.

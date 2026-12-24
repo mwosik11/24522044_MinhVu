@@ -12,6 +12,10 @@ export function createS3MediaSigner(config: { endpoint: string; region: string; 
     region: config.region,
     endpoint: config.endpoint,
     forcePathStyle: true,
+    // SDK ≥ 3.729 adds x-amz-checksum-crc32 (of an EMPTY body) to presigned PUTs by default; the browser then uploads
+    // the real file and R2 rejects it as a checksum mismatch. Only add checksums when an operation requires them.
+    requestChecksumCalculation: 'WHEN_REQUIRED',
+    responseChecksumValidation: 'WHEN_REQUIRED',
     credentials: { accessKeyId: config.accessKeyId, secretAccessKey: config.secretAccessKey }
   });
   return {
